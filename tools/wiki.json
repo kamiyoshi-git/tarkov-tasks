@@ -1,4 +1,10 @@
-{"keys": {
+{"hideout": {
+"note": {"stash": "最初のレベルは購入したエディションで決まる(Standard: 1、Left Behind: 2、Prepare for Escape: 3、Edge of Darkness / The Unheard: 4)", "cultist-circle": "The Unheard Edition は最初から建設済み", "christmas-tree": "クリスマスの期間だけ現れる", "defective-wall": "Lv.1は、医療ステーションと集水器がLv.1になってから約30分後に現れる。Lv.2〜5では、任意の床掃除をするたびにフリースの生地が1つ必要"},
+"min": {"stash": 1},
+"edition": ["stash", "cultist-circle"],
+"hours": {"rest-space 3": 10, "cultist-circle 1": 6}
+},
+"keys": {
 "Customs": ["Company director's room key", "Dorm guard desk key", "Dorm overseer key", "Dorm room 103 key", "Dorm room 104 key", "Dorm room 105 key", "Dorm room 108 key", "Dorm room 110 key", "Dorm room 114 key", "Dorm room 118 key", "Dorm room 203 key", "Dorm room 204 key", "Dorm room 206 key", "Dorm room 214 key", "Dorm room 218 key", "Dorm room 220 key", "Dorm room 303 key", "Dorm room 306 key", "Dorm room 308 key", "Dorm room 314 marked key", "Dorm room 315 key", "Folding car key", "Gas station office key", "Gas station storage room key", "Machinery key", "Military checkpoint key", "Portable bunkhouse key", "Portable cabin key", "Security post key", "Tarcone Director's office key", "Reshala's bunkhouse key", "Trailer park portable cabin key", "Unknown key", "USEC stash key", "ZB-1013 key"],
 "Factory": ["Factory emergency exit key", "TerraGroup storage room keycard"],
 "Ground Zero": ["TerraGroup science office key", "Underground parking utility room key", "Unity Credit Bank cash register key"],
@@ -1355,7 +1361,9 @@
   "69c26c07683c9831020018c7": "Icebreaker のレベル1で、インターホンから科学者と話す",
   "5c51aac186f77432ea65c552": "Prapor、Therapist、Skier、Peacekeeper、Mechanic、Ragman、Jaeger がすべて LL4。Fence の信頼度(Scav カルマ)+3 以上"
  },
+ "pos": {"59675d6c86f7740a842fc482": {"2": [["woods", 144, 724, 0, ""]]}},
  "override": {
+  "675c15fbf7da9792a4059871": {"l": 10, "p": [["66058cb5ae4719735349b9e8", ["active", "complete"]]]},
   "67d03be712fb5f8fd2096332": {
    "o": [
     {

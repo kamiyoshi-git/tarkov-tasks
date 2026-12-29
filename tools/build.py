@@ -2,7 +2,7 @@
 """tarkov.dev の JSON API に wiki.json(Wiki 由来の廃止・追加・解放条件)を重ねて ../tasks.json と ../maps.json、../maps/*.svg を生成する。  使い方: python3 tools/build.py"""
 import json, os, re, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
-FILES = 'tasks tasks_ja tasks_en traders traders_ja maps maps_ja maps_en items_ja items_en'.split()
+FILES = 'tasks tasks_ja tasks_en traders traders_ja maps maps_ja maps_en items_ja items_en hideout hideout_ja hideout_en'.split()
 GH = 'https://raw.githubusercontent.com/the-hideout/'
 def fetch(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'task-list-builder'}), timeout=60).read()
@@ -54,7 +54,7 @@ def objective(o, d, maps, item, foes):
     # 地図上の位置: [地図, 横, 縦, 階の番号, 階の名前]
     z = [[z['map'], z['position']] for z in o.get('zones') or []] + [[l['map'], p] for l in o.get('possibleLocations') or [] for p in l['positions']]
     z = [[maps[i].key] + maps[i].pin(p) for i, p in z if i in maps]
-    z = [list(p) for p in dict.fromkeys(map(tuple, z)) if inside(p)]
+    z = [list(p) for p in sorted(set(map(tuple, z))) if inside(p)]   # 元データの順番は毎回変わるので、並べ直して差分を減らす
     if z: r['z'] = z
     # 必要な鍵: [[いずれか1本でよい鍵, ...], ...] / 倒す相手(ボスなど特定の敵だけ)
     if o.get('requiredKeys'): r['k'] = [[[i, item(i)] for i in g] for g in o['requiredKeys']]
@@ -76,6 +76,7 @@ def merge(api):
         if not t['p']: t['p'] = W['prev'].get(t['id'], [])
         if t['id'] in W['note']: t['nt'] = W['note'][t['id']]
         t.update(W['override'].get(t['id'], {}))
+        for i, z in W['pos'].get(t['id'], {}).items(): t['o'][int(i)]['z'] = z   # 地図上の位置の訂正(目標の番号ごと)
         m = re.search(r'New_Beginning_\(Prestige_(\d)\)', urllib.parse.unquote(t['w']))
         if m: t['n'] = t['e'] = f'New Beginning (Prestige {m[1]})'
     # API 側に正式追加されたタスクは API を優先し、進捗を引き継ぐため旧 ID を was に残す
@@ -99,7 +100,7 @@ ALSO = {'ExUsec': 'exUsecFree', 'sectantWarrior': 'sectantPriest'}   # タスク
 VARIANT = {'factory': '昼', 'night-factory': '夜', 'ground-zero-21': 'レベル21以上'}
 PLACE = {('reserve', 'Glukhar'): 'Wikiでは White Queen にも出現(位置のデータなし)', ('factory', 'Tagilla'): 'マップのどこにでもいる可能性がある',
          ('factory', 'カルト'): 'マップのどこにでもいる可能性がある', ('ground-zero', 'カルト'): 'マップのどこにでもいる可能性がある',
-         ('terminal', 'Glukhar'): '護衛はWikiでは3人', ('terminal', 'Reshala'): '護衛はWikiでは3人'}   # マップごとの補足(Wikiによる)
+         ('terminal', 'Glukhar'): '護衛はWikiでは3人'}   # マップごとの補足(Wikiによる)
 NAMED = ('followerBigPipe', 'followerBirdEye', 'followerBoarClose1', 'followerBoarClose2')
 def leaders(api):
     """タスクで倒す相手の内部名 → 地図での表示名。護衛は、そのボスの名前にする"""
@@ -151,7 +152,7 @@ def enemies(m, api, base, D):
         note = '。'.join(x for x in ('ボスは1レイドに1人だけ出現' if m.key == 'terminal' and MOB[e['mob']][1] == 'boss' else MOB[e['mob']][2], PLACE.get((m.key, n), '')) if x)
         floor = m.pin(mid)[2:] if len({m.pin(p)[2] for p in ps}) == 1 else [-1, '複数の階']
         out.append([MOB[e['mob']][1], n, chance([(v, e) for v, e, _ in es], end), round(z['chance'] * 100), note, guards([e for _, e, _ in es], D), *m.at(mid), *floor, [m.at(p) for p in ps]])
-    return out, [f'{n} {chance(es, end)}' for n, es in roam.items()]
+    return sorted(out, key=lambda b: (b[0], b[1], b[6:8])), [f'{n} {chance(es, end)}' for n, es in sorted(roam.items())]
 def doors(m, api, base, D, item, mapname):
     """鍵で開く扉: [種類, 鍵のid, 鍵の名前, 英語名, Wikiに載っているか, 横, 縦, 階の番号, 階の名前]"""
     en = lambda i: D['items_en'].get(i + ' Name', '')
@@ -194,6 +195,26 @@ def write_maps(charts, api, base, D, mapname, item):
     with open(os.path.join(root, 'maps.json'), 'w', encoding='utf-8') as f:
         f.write('[\n' + ',\n'.join(json.dumps(m, ensure_ascii=False, separators=(',', ':')) for m in out) + '\n]\n')
     print(len(out), 'maps')
+MONEY = ('5449016a4bdc2d6f028b456f', '569668774bdc2da2298b4568', '5696686a4bdc2da3298b456a')
+def write_hideout(D, item, slug, trader):
+    """hideout.json: items = {id: [日本語名, 英語名, お金なら1]}、st = 設備。lv[n] が Lv.n+1 の条件(i 素材 [id, 個数, レイド内発見か]、s 設備、q LL、k スキル、h 建設の秒数)"""
+    ja, en, H, W = D['hideout_ja'], D['hideout_en'], D['hideout'], WIKI['hideout']
+    items, out = {}, []
+    for s in H.values():
+        k, lv = s['normalizedName'], []
+        assert [l['level'] for l in s['levels']] == list(range(1, len(s['levels']) + 1)), k
+        for l in s['levels']:
+            for r in l['itemRequirements']: items[r['item']] = [item(r['item']), D['items_en'].get(r['item'] + ' Name', '')] + [1] * (r['item'] in MONEY)
+            lv.append(dict(i=[[r['item'], r['count'], int(bool(r['attributes'].get('foundInRaid')))] for r in sorted(l['itemRequirements'], key=lambda r: (r['item'] in MONEY, -r['count']))],
+                s=[[H[r['station']]['normalizedName'], r['level']] for r in l['stationLevelRequirements'] if r['station'] != s['id']],
+                q=[[slug(r['trader']), trader(r['trader']), r['value']] for r in l['traderRequirements']],
+                k=[[ja.get(r['skill'], r['skill']), r['level']] for r in l['skillRequirements']], h=l['constructionTime'], w=W['hours'].get(f"{k} {l['level']}", 0)))
+        out.append(dict(k=k, n=ja.get(s['name']) or en[s['name']], e=en[s['name']], min=W['min'].get(k, 0), ed=int(k in W['edition']), nt=W['note'].get(k, ''), lv=lv))
+    out.sort(key=lambda s: s['k'] == 'christmas-tree')
+    J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
+    with open(os.path.join(HERE, '..', 'hideout.json'), 'w', encoding='utf-8') as f:
+        f.write('{"items":' + J(items) + ',"st":[\n' + ',\n'.join(map(J, out)) + '\n]}\n')
+    print(len(out), 'hideout stations', sum(len(s['lv']) for s in out), 'levels')
 def main():
     with ThreadPoolExecutor(8) as ex: D = dict(zip(FILES, ex.map(get, FILES)))
     ja, en, items = D['tasks_ja'], D['tasks_en'], D['items_ja']
@@ -243,5 +264,6 @@ def main():
         f.write(head + ', "tasks": [\n' + ',\n'.join(json.dumps(t, ensure_ascii=False, separators=(',', ':')) for t in out) + '\n]}\n')
     print(len(out), 'tasks', os.path.getsize(p), 'bytes')
     write_maps(charts, api, base, D, mapname, item)
+    write_hideout(D, item, slug, trader)
     for d in {o['d'] for t in out for o in t['o'] if not re.search('[ぁ-んァ-ヶ一-龠]', o['d'])}: print('未翻訳:', d)
 main()

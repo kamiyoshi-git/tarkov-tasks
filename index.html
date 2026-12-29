@@ -51,11 +51,14 @@ a{color:var(--acc)}.d a{display:inline-block;padding-block:12px}.dim{color:var(-
 #set{padding-block:4px 28px;display:grid;gap:0 40px}#set section{margin-bottom:12px}
 label.f{display:grid;font-size:15px;gap:2px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}.g>*{width:100%}.g select,.g input{width:100%}
 #set p{margin:8px 0;font-size:15px}#set .btns{display:grid;gap:8px;margin-top:10px}
-nav{position:fixed;inset:auto 0 0;z-index:3;background:var(--band);height:var(--nav);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,1fr)}
-nav button{border:0;border-top:4px solid transparent;background:none;color:#b9b4a5;border-radius:0;min-height:60px;padding:0}
+nav{position:fixed;inset:auto 0 0;z-index:3;background:var(--band);height:var(--nav);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:1fr 1fr 1fr 1.7fr 1fr}
+nav button{border:0;border-top:4px solid transparent;background:none;color:#b9b4a5;border-radius:0;min-height:60px;padding:0;white-space:nowrap;font-size:min(16px,4.1vw)}
 nav [aria-pressed=true]{color:var(--bone);border-top-color:#ff7061;font-weight:700}
 #toast{position:fixed;left:12px;right:12px;bottom:calc(var(--nav) + 12px);z-index:4;margin:auto;max-width:520px;background:var(--band);color:var(--bone);padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid #6b6c64;line-height:1.4}
 #toast[hidden],[hidden]{display:none!important}#toast button{background:var(--bone);color:#121311;flex:none}#toast span{padding-block:8px}
+.hs{background:var(--row);margin-bottom:6px;padding:10px 14px 12px}.hh{display:flex;gap:12px;align-items:center;justify-content:space-between}.hh h3{margin:0;font-size:17px;line-height:1.35}.hh h3 small{display:block;color:var(--dim);font-size:13px;font-weight:500}.hl{display:flex;align-items:center;gap:8px;flex:none;white-space:nowrap}.hl button{width:46px;padding:0;font-size:22px;line-height:1}.hl button:disabled{opacity:.3;cursor:default}.hl b{min-width:46px;text-align:center}
+.hs h4{margin:8px 0 2px;font-size:15px}.hs .st{margin-left:8px;font-weight:500}.open h4 .st{font-weight:700}.hs ul{list-style:none;margin:4px 0;padding:0}.hs li{display:flex;gap:10px;padding:3px 0;line-height:1.45;overflow-wrap:anywhere}.hs li>b{flex:none;min-width:44px;text-align:right}.hs p{margin:4px 0 0;font-size:14px;color:var(--dim);line-height:1.5}.hs p .ng{color:var(--acc);font-weight:700}.hs h4~h4{border-top:1px solid var(--line);padding-top:8px}
+#hide .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#hq{flex:1.2;width:100%}#hr{flex:1;width:100%}#hn{margin:10px 0;font-size:15px;color:var(--dim)}
 #map{padding-block:10px 0}#map select{flex:1;width:100%}#gf{gap:6px;margin:8px 0}#gf button{flex:none;min-height:44px;padding:2px 12px}#gf [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#gf i{flex:none;width:1px;background:var(--line);margin:6px 2px}
 #gv{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;background:#31332e;min-height:220px;margin-inline:calc(-1*max(16px,env(safe-area-inset-left))) calc(-1*max(16px,env(safe-area-inset-right)))}
 #gl{position:absolute;left:0;top:0;transform-origin:0 0;--k:1}#gi{display:block;width:100%;height:100%;pointer-events:none}
@@ -79,13 +82,15 @@ nav [aria-pressed=true]{color:var(--bone);border-top-color:#ff7061;font-weight:7
 <div id="map" hidden><div class="row"><select id="gm" aria-label="マップ"></select><select id="gs" aria-label="地図に出すタスク"><option value="open">受注可能・要確認</option><option value="todo">未完了すべて</option></select></div>
 <div class="scroll" id="gf" role="group" aria-label="階と表示の切り替え"></div>
 <div id="gv" role="group" aria-label="地図"><div id="gl"><img id="gi" alt="" draggable="false"><div id="gp"></div></div><div id="gz"><button data-z="1.6" aria-label="拡大">+</button><button data-z="0.625" aria-label="縮小">−</button><button data-z="0">全体</button></div><div id="gr"><i class="pn"></i>表示中の階 <i class="pn up"></i>別の階(白)<br>紫◆ ボス ・ 黒◆ ほかの敵 ・ 黄 鍵の扉<br>地図: Shebuka / tarkov.dev(CC BY-NC-SA)</div><div id="gc" aria-live="polite" hidden></div></div></div>
+<div id="hide" hidden><div class="bar"><div class="seg" id="hv" role="group" aria-label="表示の切り替え"><button data-h="st">設備ごと</button><button data-h="it">素材の合計</button></div><div class="row"><input id="hq" type="search" enterkeyhint="search" autocomplete="off" placeholder="素材・設備の名前" aria-label="素材や設備を検索"><select id="hr" aria-label="どこまでの素材を出すか"><option value="next">次のレベル</option><option value="ready">前提を満たした設備</option><option value="all">最大レベルまで</option></select></div></div>
+<p id="hn"></p><div id="hl"></div></div>
 <div id="set" hidden>
 <section><h2>キャラクター</h2><div class="g"><label class="f">PMCレベル<input id="lv" type="number" inputmode="numeric" min="1" max="79"></label><label class="f">陣営<select id="fac"><option>USEC</option><option>BEAR</option></select></label></div></section>
 <section><h2>トレーダーのLL</h2><div class="g" id="ll"></div></section>
 <section><h2>進捗のバックアップ</h2><p>進捗はこの端末の中だけに保存されます。機種変更やデータ消去に備えて、ときどき保存してください。</p><div class="btns"><button id="backup">バックアップを保存</button><button id="restore">バックアップから復元</button><button id="wipe">完了のチェックをすべて外す</button></div><input id="file" type="file" accept=".json,application/json" aria-label="バックアップファイル" hidden></section>
-<section><h2>このアプリについて</h2><p id="ver"></p><p>受注可否は、レベル・LL・陣営・前提タスク・同じLLのタスクの完了数から判定した目安です。「要確認」は、ストーリーの進行やプレステージなど、このアプリでは判定できない条件が残っているタスクです。</p><p>解放順は、前提タスク・LL・レベル・同じLLのタスクの完了数から計算した目安です。LLは、必要なPMCレベルに達すれば上がるものとして数えています(信頼度と取引額は含みません)。</p><p>公式の日本語訳がない目標はAIが翻訳し、英語の原文を添えています。</p><p>データ: <a href="https://tarkov.dev/">tarkov.dev</a>、<a href="https://escapefromtarkov.fandom.com/wiki/Quests">Escape from Tarkov Wiki</a>(<a href="https://www.fandom.com/licensing">CC BY-NC-SA</a>、翻訳・編集あり)。地図: Shebukaほか <a href="https://github.com/the-hideout/tarkov-dev-svg-maps">tarkov-dev-svg-maps</a>(<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a>)。The Labは位置を独自に合わせたため、数mずれることがあります。ボスの出現率と出現位置、鍵の扉の位置はtarkov.devのデータで、公式の発表ではありません。非公式のファンツールで、Battlestate Gamesとは関係ありません。</p></section>
+<section><h2>このアプリについて</h2><p id="ver"></p><p>受注可否は、レベル・LL・陣営・前提タスク・同じLLのタスクの完了数から判定した目安です。「要確認」は、ストーリーの進行やプレステージなど、このアプリでは判定できない条件が残っているタスクです。</p><p>解放順は、前提タスク・LL・レベル・同じLLのタスクの完了数から計算した目安です。LLは、必要なPMCレベルに達すれば上がるものとして数えています(信頼度と取引額は含みません)。</p><p>公式の日本語訳がない目標はAIが翻訳し、英語の原文を添えています。</p><p>データ: <a href="https://tarkov.dev/">tarkov.dev</a>、<a href="https://escapefromtarkov.fandom.com/wiki/Quests">Escape from Tarkov Wiki</a>(<a href="https://www.fandom.com/licensing">CC BY-NC-SA</a>、翻訳・編集あり)。地図: Shebukaほか <a href="https://github.com/the-hideout/tarkov-dev-svg-maps">tarkov-dev-svg-maps</a>(<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a>)。The Labは位置を独自に合わせたため、数mずれることがあります。ボスの出現率と出現位置、鍵の扉の位置はtarkov.devのデータで、公式の発表ではありません。非公式のファンツールで、Battlestate Gamesとは関係ありません。</p><p>ハイドアウト: 素材と前提はtarkov.devと<a href="https://escapefromtarkov.fandom.com/wiki/Hideout">Wiki</a>で照合しています。レベルは進捗と一緒にこの端末に保存され、バックアップにも入ります。</p></section>
 </div></main>
-<nav id="nav" aria-label="画面"><button data-v="tasks">タスク</button><button data-v="map">マップ</button><button data-v="items">納品</button><button data-v="set">設定</button></nav>
+<nav id="nav" aria-label="画面"><button data-v="tasks">タスク</button><button data-v="map">マップ</button><button data-v="items">納品</button><button data-v="hide">ハイドアウト</button><button data-v="set">設定</button></nav>
 <div id="toast" role="status" hidden><span></span><button></button></div>
 <script>
 {
@@ -95,8 +100,8 @@ const L={open:'受注可能',cond:'要確認',lock:'未解放',done:'完了',fai
 const rank=t=>{const i=ORD.indexOf(t);return i<0?99:i},num=n=>Number(n).toLocaleString('ja-JP');
 const F0={tr:'',q:'',st:'',mp:'',so:'t',ka:false},obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
 // 保存データやバックアップは、形を確かめてから使う
-const norm=p=>{p=obj(p);const done={},ll={};for(const[k,v]of Object.entries(obj(p.done)))if(v&&/^[\w-]{1,80}$/.test(k))done[k]=1;for(const[k,v]of Object.entries(obj(p.ll)))if(ORD.includes(k)&&[1,2,3,4].includes(+v))ll[k]=+v;return{done,ll,lv:Math.min(79,Math.max(1,Math.round(+p.lv)||1)),fac:p.fac==='BEAR'?'BEAR':'USEC'}};
-let T=[],by={},next={},S={},N={},LV={},G={},Q={},open=new Set(),P=norm(),F={...F0,v:'tasks',gm:'customs',gs:'open',gp:true,gk:false,gb:true,ge:false,gd:false},M=[],undo=null,tt=0,qt=0;
+const norm=p=>{p=obj(p);const done={},ll={},hide={};for(const[k,v]of Object.entries(obj(p.done)))if(v&&/^[\w-]{1,80}$/.test(k))done[k]=1;for(const[k,v]of Object.entries(obj(p.ll)))if(ORD.includes(k)&&[1,2,3,4].includes(+v))ll[k]=+v;for(const[k,v]of Object.entries(obj(p.hide)))if(/^[a-z-]{1,40}$/.test(k)&&+v>=1)hide[k]=Math.min(9,Math.floor(+v));return{done,ll,hide,lv:Math.min(79,Math.max(1,Math.round(+p.lv)||1)),fac:p.fac==='BEAR'?'BEAR':'USEC'}};
+let T=[],by={},next={},S={},N={},LV={},G={},Q={},open=new Set(),P=norm(),F={...F0,v:'tasks',gm:'customs',gs:'open',gp:true,gk:false,gb:true,ge:false,gd:false,hv:'st',hr:'next',hq:''},M=[],undo=null,tt=0,qt=0;
 const load=()=>{try{const s=obj(JSON.parse(localStorage[KEY]||'{}'));P=norm(s.P);const f=obj(s.F);for(const k in F)if(typeof f[k]===typeof F[k])F[k]=f[k]}catch{}};
 const save=()=>{try{localStorage[KEY]=JSON.stringify({P,F});return true}catch{toast('保存できませんでした。端末の空き容量を確認してください。');return false}};
 const mine=t=>t.f==='Any'||t.f.toUpperCase()===P.fac,need=t=>typeof t.c==='object'?t.c[P.fac]||0:t.c||0;
@@ -126,14 +131,14 @@ function detail(t){const r=t.r;return `<div class="d"><div>${ul('目標',t.o.map
 const mapn=t=>t.m.length?t.m.length>2?`${t.m[0]} ほか${t.m.length-1}`:t.m.join('、'):'マップ指定なし';
 const lv=t=>[t.l&&'Lv.'+t.l,...t.q.filter(q=>q[2]==='level').map(q=>(q[0]===t.t?'':q[1]+' ')+'LL'+q[4])].filter(Boolean).join(' ');
 function row(t){const s=S[t.id],o=open.has(t.id),i=esc(t.id);return `<article class="t ${s}" id="t-${i}"><div class="h"><label><input type="checkbox" id="c-${i}" data-c="${i}" aria-label="${esc(t.n)}を完了にする"${s==='done'?' checked':''}></label><button id="b-${i}" data-o="${i}" aria-expanded="${o}"><span class="nm"><b>${esc(t.n)}</b>${t.k?'<span class="tag">Kappa</span>':''}${t.pr?'<span class="tag">プレステージ</span>':''}${t.f!=='Any'?`<span class="tag">${esc(t.f)}</span>`:''}${t.tag?`<span class="tag">${esc(t.tag)}</span>`:''}${t.e&&t.e!==t.n?`<small>${esc(t.e)}</small>`:''}</span><span class="mp">${esc([F.so!=='t'&&!F.tr&&t.tn,lv(t),mapn(t)].filter(Boolean).join(' ・ '))}</span><span class="st">${L[s]}</span></button></div>${o?detail(t):''}</article>`}
-function draw(){calc();order();const a=T.filter(mine),cnt=(b,s)=>b.filter(t=>S[t.id]===s).length,k=a.filter(t=>t.k),fo=document.activeElement?.id,set=F.v==='set',map=F.v==='map';
+function draw(){calc();order();const a=T.filter(mine),cnt=(b,s)=>b.filter(t=>S[t.id]===s).length,k=a.filter(t=>t.k),fo=document.activeElement?.id,set=F.v==='set',map=F.v==='map',hide=F.v==='hide';
  $('sum').innerHTML=`<span>完了 <b>${cnt(a,'done')}</b> / ${a.length}</span><span>Kappa <b>${cnt(k,'done')}</b> / ${k.length}</span><span>受注可能 <b>${cnt(a,'open')}</b></span>`;
  const trs=[['','すべて'],...[...new Map(T.map(t=>[t.t,t.tn]))].sort((x,y)=>rank(x[0])-rank(y[0]))],sx=$('tr').scrollLeft;
  $('tr').innerHTML=trs.map(([i,n])=>{const b=a.filter(t=>!i||t.t===i),c=cnt(b,'done');return `<button id="tr-${esc(i)}" data-t="${esc(i)}" aria-pressed="${F.tr===i}">${esc(n)}<small>${c} / ${b.length}</small><i><b style="width:${b.length?c/b.length*100:0}%"></b></i></button>`}).join('');$('tr').scrollLeft=sx;
  const ss=$('st').scrollLeft;$('st').innerHTML=STS.map(([i,n])=>`<button id="st-${i}" data-s="${i}" aria-pressed="${F.st===i}">${n}</button>`).join('');$('st').scrollLeft=ss;
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===F.v));
- for(const i of['tr','bar','cnt','list'])$(i).hidden=set||map;$('set').hidden=!set;$('map').hidden=!map;$('st').hidden=F.v==='items';$('fb').classList.toggle('on',!!(F.mp||F.ka||F.so!=='t'));
- if(map)drawMap();if(set||map)return;
+ for(const i of['tr','bar','cnt','list'])$(i).hidden=set||map||hide;$('hide').hidden=!hide;$('set').hidden=!set;$('map').hidden=!map;$('st').hidden=F.v==='items';$('fb').classList.toggle('on',!!(F.mp||F.ka||F.so!=='t'));
+ if(map)drawMap();if(hide){drawHide();if(fo&&document.activeElement?.id!==fo)$(fo)?.focus({preventScroll:true})}if(set||map||hide)return;
  const p=pick0(),c=(x,y)=>x.n.localeCompare(y.n,'ja'),u=(x,y)=>Q[x.id][0]-Q[y.id][0];let h='';
  if(F.v==='items'){const m=new Map();for(const t of p)if(/open|lock|cond/.test(S[t.id]))for(const[n,alt,c,fir]of t.i){const k=n+'|'+alt+fir,e=m.get(k)||{n,alt,fir,c:0,ts:[]};e.c+=c;e.ts.push(t.n);m.set(k,e)}
   const v=[...m.values()].sort((x,y)=>y.c-x.c);$('cnt').textContent=`未完了タスクに必要な納品 ${v.length} 種類`;
@@ -146,7 +151,7 @@ function draw(){calc();order();const a=T.filter(mine),cnt=(b,s)=>b.filter(t=>S[t
  if(fo&&document.activeElement?.id!==fo)$(fo)?.focus({preventScroll:true})}
 // 納品一覧では、隠れている状態の絞り込みを効かせない
 const pick0=()=>{if(F.v!=='items')return pick();const s=F.st;F.st='';const p=pick();F.st=s;return p};
-const fill=()=>{$('lv').value=P.lv;$('fac').value=P.fac;for(const i of['q','mp','so'])$(i).value=F[i];$('ka').checked=F.ka;for(const e of $('ll').querySelectorAll('select'))e.value=P.ll[e.dataset.l]||1};
+const fill=()=>{$('lv').value=P.lv;$('fac').value=P.fac;for(const i of['q','mp','so','hq','hr'])$(i).value=F[i];$('ka').checked=F.ka;for(const e of $('ll').querySelectorAll('select'))e.value=P.ll[e.dataset.l]||1};
 function toast(m,label,fn){$('toast').firstElementChild.textContent=m;const b=$('toast').lastElementChild;b.hidden=!fn;b.textContent=label||'';undo=fn||null;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,fn?8000:5000)}
 const put=(p,m)=>{const old=P;P=p;if(!save()){P=old;fill();draw();return}fill();draw();if(m)toast(m,'元に戻す',()=>{P=old;save();fill();draw()})};
 function tick(id,on){const done={...P.done};let n=-1;if(on){const go=i=>{const t=by[i];if(!t||!mine(t)||done[i])return;done[i]=1;n++;t.p.forEach(([j,s])=>{if(s.length===1&&s[0]==='complete')go(j)})};go(id)}else delete done[id];
@@ -207,6 +212,34 @@ function drawMap(){if(!M.length){$('gf').textContent='地図データを読み�
  g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.z){const r=+d.z;if(r)zoom(r,g.clientWidth/2,g.clientHeight/2);else V={x:0,y:0,z:1};place(1)}if(b.id==='gx')hit([]);if(d.go)show(d.go);if(d.ft){gt=d.ft;draw()}if(d.p&&!e.detail)hit([pins[d.p]])};
  $('gm').onchange=e=>{gt='';view({gm:e.target.value})};$('gs').onchange=e=>view({gs:e.target.value});
  addEventListener('resize',()=>{if(F.v==='map'&&M.length){size();place(1)}})}
+// ---- ハイドアウト ----
+// HO={items:{id:[日本語名,英語名,お金か]},st:[設備]}。P.hide={設備:いまのレベル}
+let HO=null;const HS={open:'あとは素材だけ',cond:'スキルを確認',lock:'前提が足りない',done:'最大レベル'};
+const hx=k=>HO.st.find(h=>h.k===k),hlv=(h,o=P.hide)=>Math.min(h.lv.length,Math.max(h.min,o[h.k]||0));
+// 前提: [表示, 満たしているか]。スキルは記録していないので判定できない(null)
+const reqs=l=>[...l.s.map(([k,n])=>[`${hx(k).n} Lv.${n}`,hlv(hx(k))>=n]),...l.q.map(([t,n,v])=>[`${n} LL${v}`,(P.ll[t]||1)>=v]),...l.k.map(([n,v])=>[`スキル「${n}」Lv.${v}`,null])];
+const hst=h=>{const l=h.lv[hlv(h)];if(!l)return'done';const r=reqs(l).map(x=>x[1]);return r.includes(false)?'lock':r.includes(null)?'cond':'open'};
+const cnt=n=>n>=1e4&&n%1e4===0?num(n/1e4)+'万':num(n),hours=s=>{const h=Math.round(s/360)/10;return h?h>=48?`${h}時間(約${num(Math.round(h/2.4)/10)}日)`:h+'時間':'すぐ完了'};
+function level(h,i){const l=h.lv[i],now=i===hlv(h),r=reqs(l),s=now?hst(h):'';return `<h4>Lv.${i+1} に必要な素材${s?`<span class="st">${s==='open'&&!l.i.length?'すぐ建設できる':HS[s]}</span>`:''}</h4>${l.i.length?`<ul>${l.i.map(([id,n,f])=>`<li><b>${cnt(n)}</b><span>${esc(HO.items[id][0])}${f?'<span class="tag">レイド内発見</span>':''}</span></li>`).join('')}</ul>`:'<p>素材は不要です。</p>'}${r.length?`<p>前提: ${r.map(([t,ok])=>ok===false?`<span class="ng">✕ ${esc(t)}</span>`:`${ok?'✓ ':''}${esc(t)}`).join(' ・ ')}</p>`:''}<p>建設時間: ${hours(l.h)}${l.w?` <span>(Wikiでは${l.w}時間)</span>`:''}</p>`}
+function drawHide(){for(const b of $('hv').children)b.setAttribute('aria-pressed',b.dataset.h===F.hv);if(!HO){$('hn').textContent='ハイドアウトのデータを読み込めませんでした。通信できる場所で開き直してください。';$('hl').innerHTML='';return}
+ const q=F.hq.trim().toLowerCase().split(/\s+/).filter(Boolean),has=(...a)=>{const s=a.join(' ').toLowerCase();return q.every(w=>s.includes(w))},it=id=>HO.items[id].slice(0,2).join(' ');
+ const A=HO.st.map(h=>({h,c:hlv(h),s:hst(h)})),B=A.filter(x=>F.hr!=='ready'||x.s==='open'||x.s==='cond'),sum=f=>A.reduce((n,x)=>n+f(x),0);
+ let h='',n=`建設済み ${sum(x=>x.c)} / ${sum(x=>x.h.lv.length)} レベル ・ 前提を満たした設備 ${sum(x=>x.s==='open'||x.s==='cond'?1:0)}`;
+ if(!Object.keys(P.hide).length)n+='<br>＋ を押して、いまのレベルに合わせてください。その設備の前提も自動で合わせます。';
+ if(F.hv==='it'){const m=new Map();for(const{h,c,s}of B)if(s!=='done')for(let i=c;i<(F.hr==='all'?h.lv.length:c+1);i++)for(const[id,k,f]of h.lv[i].i){const e=m.get(id)||{id,c:0,f:0,at:[]};e.c+=k;if(f)e.f+=k;e.at.push(`${h.n} Lv.${i+1}(${cnt(k)})`);m.set(id,e)}
+  const v=[...m.values()].filter(e=>has(it(e.id),...e.at)).sort((x,y)=>(HO.items[x.id][2]||0)-(HO.items[y.id][2]||0)||y.c-x.c);n+=`<br>必要な素材 ${v.length} 種類`;
+  h=v.map(e=>`<div class="it"><strong>${cnt(e.c)}</strong><p><b>${esc(HO.items[e.id][0])}</b>${e.f?`<span class="tag">${e.f===e.c?'レイド内発見':`うち${cnt(e.f)}個はレイド内発見`}</span>`:''}<br><span class="dim">${esc(e.at.join('、'))}</span></p></div>`).join('')}
+ else h=B.map(({h,c,s})=>{const own=has(h.n,h.e),L=h.lv.map((l,i)=>i).filter(i=>i>=c&&(own?i===c||F.hr==='all':(i===c||q.length||F.hr==='all')&&has(h.n,h.e,...h.lv[i].i.map(x=>it(x[0])))));if(!L.length&&!(own&&s==='done'))return'';
+  return `<article class="hs ${s}"><div class="hh"><h3>${esc(h.n)}<small>${esc(h.e)}</small></h3><div class="hl"><button id="hm-${h.k}" data-k="${h.k}" data-n="${c-1}" aria-label="${esc(h.n)}のレベルを下げる"${c<=h.min?' disabled':''}>−</button><b>Lv.${c}<span class="dim">/${h.lv.length}</span></b><button id="hp-${h.k}" data-k="${h.k}" data-n="${c+1}" aria-label="${esc(h.n)}のレベルを上げる"${s==='done'?' disabled':''}>＋</button></div></div>${s==='done'?`<p>${HS.done}です。</p>`:L.map(i=>level(h,i)).join('')}${h.nt?`<p>※ ${esc(h.nt)}</p>`:''}</article>`}).join('');
+ $('hn').innerHTML=n;$('hl').innerHTML=h||`<p class="no">${A.every(x=>x.s==='done')&&!q.length?'すべて最大レベルです。必要な素材はもうありません。':'条件に合うものがありません。'}</p>`}
+// レベルを上げると、前提の設備も必要なレベルまで上げる(エディションで最初から上がっている設備は除く)
+function setHide(k,n){const h=hx(k),hide={...P.hide},from=hlv(h);let c=0;const up=(h,n)=>{const a=hlv(h,hide);if(a>=n)return;hide[h.k]=n;c++;if(!h.ed)for(let i=a;i<n;i++)for(const[j,m]of h.lv[i].s)up(hx(j),m)};
+ if(n>from)up(h,n);else hide[k]=n;put({...P,hide},`「${h.n}」を Lv.${n} にしました${c>1?`(前提の設備 ${c-1} か所も変更)`:''}`);navigator.storage?.persist?.().catch(()=>{})}
+$('hl').onclick=e=>{const b=e.target.closest('button[data-k]');if(b)setHide(b.dataset.k,+b.dataset.n)};
+$('hv').onclick=e=>{const h=e.target.dataset.h;if(h){view({hv:h});scrollTo(0,0)}};
+$('hr').onchange=e=>view({hr:e.target.value});
+$('hq').oninput=e=>{F.hq=e.target.value;clearTimeout(qt);qt=setTimeout(()=>{save();draw()},150)};
+$('hq').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('tr').onclick=e=>{const b=e.target.closest('button');if(b){view({tr:b.dataset.t});top0()}};
 $('st').onclick=e=>{const b=e.target.closest('button');if(b){view({st:b.dataset.s});top0()}};
 $('nav').onclick=e=>{const v=e.target.dataset.v;if(v){view({v});scrollTo(0,0)}};
@@ -225,15 +258,15 @@ $('backup').onclick=async()=>{const d=new Date(),name=`タルコフ進捗-${d.ge
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
 $('restore').onclick=()=>$('file').click();
 $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;let d;try{d=JSON.parse(await f.text());if(d?.app!=='tarkov-tasks'||!d.done)throw 0}catch{$('file').value='';return toast('このファイルは復元に使えません。バックアップで保存したファイルを選んでください。')}
- $('file').value='';const p=norm(d);put(p,`完了 ${Object.keys(p.done).length} 件の進捗を復元しました`)};
+ $('file').value='';const p=norm(d);if(!d.hide)p.hide=P.hide;put(p,`完了 ${Object.keys(p.done).length} 件の進捗を復元しました`)};
 addEventListener('storage',e=>{if(e.key===KEY&&T.length){load();fill();draw()}});
-(async()=>{load();const mp=fetch('maps.json').then(r=>r.ok?r.json():[]).catch(()=>[]);let D;try{const r=await fetch('tasks.json');if(!r.ok)throw 0;D=await r.json()}catch{$('sum').textContent='タスクデータを読み込めませんでした。通信できる場所で開き直してください。';return}
+(async()=>{load();const mp=fetch('maps.json').then(r=>r.ok?r.json():[]).catch(()=>[]),hp=fetch('hideout.json').then(r=>r.ok?r.json():null).catch(()=>null);let D;try{const r=await fetch('tasks.json');if(!r.ok)throw 0;D=await r.json()}catch{$('sum').textContent='タスクデータを読み込めませんでした。通信できる場所で開き直してください。';return}
  T=D.tasks;LV=obj(D.ll);$('ver').textContent=`パッチ ${D.patch} のタスク ${T.length} 件(${D.date} 確認、PvP)。Arenaで進めるタスク、デイリー/ウィークリー、ストーリーチャプターは含みません。`;
  for(const t of T){by[t.id]=t;t.s=[t.n,t.e,t.tn,t.tag,...t.m,...t.o.flatMap(o=>[o.d,o.e,o.k&&keys(o)]),...t.i.map(i=>i[0])].join(' ').toLowerCase();for(const[p]of t.p)(next[p]||=[]).push(t.id)}
  for(const t of T)if(t.was&&P.done[t.was]){P.done[t.id]=1;delete P.done[t.was]}
  $('mp').insertAdjacentHTML('beforeend',[...new Set(T.flatMap(t=>t.m))].sort((a,b)=>a.localeCompare(b,'ja')).map(m=>`<option>${esc(m)}</option>`).join('')+'<option value="-">マップ指定なし</option>');
  $('ll').innerHTML=[...new Map(T.flatMap(t=>t.q.filter(q=>q[2]==='level')).map(q=>[q[0],q[1]]))].sort((a,b)=>rank(a[0])-rank(b[0])).map(([i,n])=>`<label class="f">${esc(n)}<select id="ll-${esc(i)}" data-l="${esc(i)}">${[1,2,3,4].map(v=>`<option value="${v}">LL${v}</option>`).join('')}</select></label>`).join('');
- M=await mp;for(const m of M)for(const k of['b','br','d','du'])m[k]||=[];fill();draw()})();
+ M=await mp;for(const m of M)for(const k of['b','br','d','du'])m[k]||=[];HO=await hp;fill();draw()})();
 if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
  navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='updated')toast('新しい版があります','更新',()=>location.reload())})}
 }
