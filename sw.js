@@ -1,7 +1,8 @@
 // オフラインでも開けるように、アプリのファイルを端末に置いておく。
 // 開くときは手元の版をすぐ表示し、裏で新しい版を取りに行く。中身が変わっていたら画面に知らせる。
-const CACHE = 'tarkov-tasks-v1';
-const FILES = ['./', 'tasks.json', 'manifest.webmanifest', 'chakra-petch-latin-500-normal.woff2', 'chakra-petch-latin-700-normal.woff2', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
+const CACHE = 'tarkov-tasks-v2';
+const FILES = ['./', 'tasks.json', 'manifest.webmanifest', 'chakra-petch-latin-500-normal.woff2', 'chakra-petch-latin-700-normal.woff2', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
+  'maps.json', ...['Customs', 'Factory', 'GroundZero', 'Interchange', 'Labs', 'Lighthouse', 'Reserve', 'Shoreline', 'StreetsOfTarkov', 'Terminal', 'Woods'].map(m => `maps/${m}.svg`)];
 const URLS = FILES.map(f => new URL(f, self.registration.scope).href);
 
 self.addEventListener('install', e => {

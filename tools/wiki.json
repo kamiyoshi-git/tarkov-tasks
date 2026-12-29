@@ -1,5 +1,17 @@
-{
- "version": "1.4.0.0",
+{"exits": {
+"customs": ["Administration Gate", "Boiler Room Basement (Co-op)", "Crossroads", "Dorms V-Ex", "Gate Near Medblock", "Old Gas Station", "Railroad Passage (Flare)", "Railroad to Port", "Railroad to Reserve", "Railroad to Tarkov", "Reserve Checkpoint", "Smugglers' Boat", "Smugglers' Bunker (ZB-1012)", "Trailer Park", "UN Checkpoint", "ZB-1011", "ZB-1013"],
+"factory": ["Camera Bunker Door", "Cellars", "Courtyard Gate", "Gate 0", "Gate 3", "Med Tent Gate", "Office Window", "Smugglers' Passage"],
+"ground-zero": ["Emercom Checkpoint", "Mira Ave (Flare)", "Nakatani Basement Stairs", "Police Cordon V-Ex", "Scav Checkpoint (Co-op)", "Tartowers Sales Office"],
+"interchange": ["Path to River (Flare)", "Power Station V-Ex", "Railway Exfil", "Saferoom Exfil", "Scav Camp (Co-Op)", "Smugglers' Tunnel", "UN Checkpoint"],
+"lighthouse": ["Armored Train", "Hideout Under the Landing Stage", "Industrial Zone Gates", "Mountain Pass", "Passage by the Lake", "Path to Shoreline", "Road to Reserve V-Ex", "Scav Hideout at the Grotto", "Side Tunnel (Co-Op)", "Southern Road", "Southern Road Landslide", "UN Checkpoint North"],
+"reserve": ["Armored Train", "Bunker Hermetic Door", "Checkpoint Fence", "Cliff Descent", "D-2", "Depot Hermetic Door", "Exit to Woods", "Heating Pipe", "Hole in the Wall by the Mountains", "Scav Lands (Co-Op)", "Sewer Manhole"],
+"shoreline": ["Admin Basement", "Climber's Trail", "East Wing Gym Entrance", "Lighthouse", "Mountain Bunker", "Path to Lighthouse", "Pier Boat", "Railway Bridge", "Road to Customs", "Road to North V-Ex", "Ruined Road", "Smugglers' Path (Co-op)", "Tunnel", "UN Checkpoint"],
+"streets-of-tarkov": ["Cardinal Parking", "Collapsed Crane", "Courtyard", "Crash Site", "Damaged House", "Entrance to Catacombs", "Klimov Shopping Mall Exfil", "Klimov Street (Flare)", "Near Kamchatskaya Arch", "Pinewood Basement (Co-Op)", "Primorsky Ave Taxi V-Ex", "Sewer Manhole", "Sewer River", "Smugglers' Basement", "Stylobate Building Elevator", "UN Expo Checkpoint", "Ventilation Shaft"],
+"terminal": ["Zubr Boat"],
+"the-lab": ["Cargo Elevator", "Hangar Gate", "Main Elevator", "Medical Block Elevator", "Parking Gate", "Sewage Conduit", "Ventilation Shaft"],
+"woods": ["Boat", "Bridge V-Ex", "Dead Man's Place", "Eastern Rocks", "Friendship Bridge (Co-Op)", "Mountain Stash", "Old Railway Depot", "Outskirts", "Power Line Passage (Flare)", "RUAF Gate", "RUAF Roadblock", "Railway Bridge to Tarkov", "Scav Bunker", "Scav House", "UN Roadblock North", "UN Roadblock South", "ZB-014", "ZB-016"]
+},
+"version": "1.4.0.0",
  "checked": "2026-12-29",
  "removed": {
   "596a204686f774576d4c95de": "Sanitary Standards - Part 2",

@@ -51,11 +51,22 @@ a{color:var(--acc)}.d a{display:inline-block;padding-block:12px}.dim{color:var(-
 #set{padding-block:4px 28px;display:grid;gap:0 40px}#set section{margin-bottom:12px}
 label.f{display:grid;font-size:15px;gap:2px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}.g>*{width:100%}.g select,.g input{width:100%}
 #set p{margin:8px 0;font-size:15px}#set .btns{display:grid;gap:8px;margin-top:10px}
-nav{position:fixed;inset:auto 0 0;z-index:3;background:var(--band);height:var(--nav);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(3,1fr)}
+nav{position:fixed;inset:auto 0 0;z-index:3;background:var(--band);height:var(--nav);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,1fr)}
 nav button{border:0;border-top:4px solid transparent;background:none;color:#b9b4a5;border-radius:0;min-height:60px;padding:0}
 nav [aria-pressed=true]{color:var(--bone);border-top-color:#ff7061;font-weight:700}
 #toast{position:fixed;left:12px;right:12px;bottom:calc(var(--nav) + 12px);z-index:4;margin:auto;max-width:520px;background:var(--band);color:var(--bone);padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid #6b6c64;line-height:1.4}
 #toast[hidden],[hidden]{display:none!important}#toast button{background:var(--bone);color:#121311;flex:none}#toast span{padding-block:8px}
+#map{padding-block:10px 0}#map select{flex:1;width:100%}#gf{gap:6px;margin:8px 0}#gf button{flex:none;min-height:44px;padding:2px 12px}#gf [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#gf i{flex:none;width:1px;background:var(--line);margin:6px 2px}
+#gv{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;background:#31332e;min-height:220px;margin-inline:calc(-1*max(16px,env(safe-area-inset-left))) calc(-1*max(16px,env(safe-area-inset-right)))}
+#gl{position:absolute;left:0;top:0;transform-origin:0 0;--k:1}#gi{display:block;width:100%;height:100%;pointer-events:none}
+#gp>*{position:absolute;transform:translate(-50%,-50%) scale(var(--k));pointer-events:none}
+.pn{width:20px;height:20px;min-height:0;padding:0;border:2px solid #fff;border-radius:50%;background:#d0301f;box-shadow:0 0 0 1px #000}.pn.up{background:#fff;border-color:#d0301f}.pn.on{outline:4px solid #ffd84a;z-index:3}
+.px{width:16px;height:16px;border:2px solid #fff;background:#1c7f4c;box-shadow:0 0 0 1px #000}.px.scav{background:#c07a00}.px.transit{background:#3767a8}
+.px b,.pl{font-size:12px;line-height:1.2;color:#fff;white-space:nowrap;text-shadow:0 0 3px #000,0 0 3px #000,0 0 2px #000}.px b{position:absolute;left:18px;top:-2px;font-weight:700}.pl{opacity:.8}.few .px b,.none .pl{display:none}.few .pn,#gr .pn{width:15px;height:15px}.few .px{width:13px;height:13px}#gr .pn{display:inline-block;vertical-align:-3px;margin:0 4px 0 6px}
+#gz{position:absolute;right:10px;top:10px;display:grid;gap:6px;z-index:2}#gz button{width:48px;min-height:46px;padding:0;font-size:15px}#gz button:not(:last-child){font-size:24px;line-height:1}
+#gr{position:absolute;left:8px;bottom:4px;font-size:11px;color:#e4dfd1;opacity:.85;pointer-events:none}
+#gc{position:absolute;inset:auto 0 0;z-index:3;max-height:60%;overflow-y:auto;touch-action:pan-y;user-select:text;-webkit-user-select:text;cursor:auto;background:var(--row);border-top:3px solid var(--acc);padding:4px 60px 10px 16px;line-height:1.45}#gc section{padding-block:8px}#gc section+section{border-top:1px solid var(--line)}#gc p{margin:2px 0;font-size:15px}#gc h3{margin:0;font-size:16px}#gc section button{margin-top:4px;min-height:44px}#gc li button,.mb{min-height:44px}#gc ul{margin:4px 0;padding-left:18px}#gc li button{border:0;background:none;padding:4px 0;text-decoration:underline;text-align:left}#gx{position:sticky;float:right;top:4px;margin-right:-50px;width:44px;min-height:44px;padding:0}
+.mb{margin:6px 8px 0 0}
 @media(min-width:760px){.nm{grid-column:auto}.h>button{grid-template-columns:minmax(0,1fr) minmax(0,220px) 76px}.st{text-align:right}.d{grid-template-columns:3fr 2fr;padding-left:52px}#fl{grid-template-columns:repeat(3,1fr)}#set{grid-template-columns:1fr 1fr}#set .btns{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <header><div class="in"><h1>タルコフ タスク一覧</h1><p class="sum" id="sum">タスクを読み込んでいます</p>
@@ -64,13 +75,16 @@ nav [aria-pressed=true]{color:var(--bone);border-top-color:#ff7061;font-weight:7
 <div id="fl" hidden><select id="mp" aria-label="マップ"><option value="">すべてのマップ</option></select><select id="so" aria-label="並び順"><option value="t">トレーダー別(解放順)</option><option value="l">全体の解放順</option><option value="n">名前順</option></select><label class="ck"><input id="ka" type="checkbox">Kappa必須</label><button id="clr">条件をリセット</button></div>
 <div class="scroll" id="st" role="group" aria-label="状態"></div></div></div>
 <main class="in"><p id="cnt" aria-live="polite"></p><div id="list"></div>
+<div id="map" hidden><div class="row"><select id="gm" aria-label="マップ"></select><select id="gs" aria-label="地図に出すタスク"><option value="open">受注可能・要確認</option><option value="todo">未完了すべて</option></select></div>
+<div class="scroll" id="gf" role="group" aria-label="階と表示の切り替え"></div>
+<div id="gv" role="group" aria-label="地図"><div id="gl"><img id="gi" alt="" draggable="false"><div id="gp"></div></div><div id="gz"><button data-z="1.6" aria-label="拡大">+</button><button data-z="0.625" aria-label="縮小">−</button><button data-z="0">全体</button></div><div id="gr"><i class="pn"></i>表示中の階 <i class="pn up"></i>別の階<br>地図: Shebuka / tarkov.dev(CC BY-NC-SA)</div><div id="gc" aria-live="polite" hidden></div></div></div>
 <div id="set" hidden>
 <section><h2>キャラクター</h2><div class="g"><label class="f">PMCレベル<input id="lv" type="number" inputmode="numeric" min="1" max="79"></label><label class="f">陣営<select id="fac"><option>USEC</option><option>BEAR</option></select></label></div></section>
 <section><h2>トレーダーのLL</h2><div class="g" id="ll"></div></section>
 <section><h2>進捗のバックアップ</h2><p>進捗はこの端末の中だけに保存されます。機種変更やデータ消去に備えて、ときどき保存してください。</p><div class="btns"><button id="backup">バックアップを保存</button><button id="restore">バックアップから復元</button><button id="wipe">完了のチェックをすべて外す</button></div><input id="file" type="file" accept=".json,application/json" aria-label="バックアップファイル" hidden></section>
-<section><h2>このアプリについて</h2><p id="ver"></p><p>受注可否は、レベル・LL・陣営・前提タスク・同じLLのタスクの完了数から判定した目安です。「要確認」は、ストーリーの進行やプレステージなど、このアプリでは判定できない条件が残っているタスクです。</p><p>解放順は、前提タスク・LL・レベル・同じLLのタスクの完了数から計算した目安です。LLは、必要なPMCレベルに達すれば上がるものとして数えています(信頼度と取引額は含みません)。</p><p>公式の日本語訳がない目標はAIが翻訳し、英語の原文を添えています。</p><p>データ: <a href="https://tarkov.dev/">tarkov.dev</a>、<a href="https://escapefromtarkov.fandom.com/wiki/Quests">Escape from Tarkov Wiki</a>(<a href="https://www.fandom.com/licensing">CC BY-NC-SA</a>、翻訳・編集あり)。非公式のファンツールで、Battlestate Gamesとは関係ありません。</p></section>
+<section><h2>このアプリについて</h2><p id="ver"></p><p>受注可否は、レベル・LL・陣営・前提タスク・同じLLのタスクの完了数から判定した目安です。「要確認」は、ストーリーの進行やプレステージなど、このアプリでは判定できない条件が残っているタスクです。</p><p>解放順は、前提タスク・LL・レベル・同じLLのタスクの完了数から計算した目安です。LLは、必要なPMCレベルに達すれば上がるものとして数えています(信頼度と取引額は含みません)。</p><p>公式の日本語訳がない目標はAIが翻訳し、英語の原文を添えています。</p><p>データ: <a href="https://tarkov.dev/">tarkov.dev</a>、<a href="https://escapefromtarkov.fandom.com/wiki/Quests">Escape from Tarkov Wiki</a>(<a href="https://www.fandom.com/licensing">CC BY-NC-SA</a>、翻訳・編集あり)。地図: Shebukaほか <a href="https://github.com/the-hideout/tarkov-dev-svg-maps">tarkov-dev-svg-maps</a>(<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a>)。The Labは位置を独自に合わせたため、数mずれることがあります。非公式のファンツールで、Battlestate Gamesとは関係ありません。</p></section>
 </div></main>
-<nav id="nav" aria-label="画面"><button data-v="tasks">タスク</button><button data-v="items">納品アイテム</button><button data-v="set">設定</button></nav>
+<nav id="nav" aria-label="画面"><button data-v="tasks">タスク</button><button data-v="map">マップ</button><button data-v="items">納品</button><button data-v="set">設定</button></nav>
 <div id="toast" role="status" hidden><span></span><button></button></div>
 <script>
 {
@@ -81,7 +95,7 @@ const rank=t=>{const i=ORD.indexOf(t);return i<0?99:i},num=n=>Number(n).toLocale
 const F0={tr:'',q:'',st:'',mp:'',so:'t',ka:false},obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
 // 保存データやバックアップは、形を確かめてから使う
 const norm=p=>{p=obj(p);const done={},ll={};for(const[k,v]of Object.entries(obj(p.done)))if(v&&/^[\w-]{1,80}$/.test(k))done[k]=1;for(const[k,v]of Object.entries(obj(p.ll)))if(ORD.includes(k)&&[1,2,3,4].includes(+v))ll[k]=+v;return{done,ll,lv:Math.min(79,Math.max(1,Math.round(+p.lv)||1)),fac:p.fac==='BEAR'?'BEAR':'USEC'}};
-let T=[],by={},next={},S={},N={},LV={},G={},Q={},open=new Set(),P=norm(),F={...F0,v:'tasks'},undo=null,tt=0,qt=0;
+let T=[],by={},next={},S={},N={},LV={},G={},Q={},open=new Set(),P=norm(),F={...F0,v:'tasks',gm:'customs',gs:'open',gp:true,gk:false},M=[],undo=null,tt=0,qt=0;
 const load=()=>{try{const s=obj(JSON.parse(localStorage[KEY]||'{}'));P=norm(s.P);const f=obj(s.F);for(const k in F)if(typeof f[k]===typeof F[k])F[k]=f[k]}catch{}};
 const save=()=>{try{localStorage[KEY]=JSON.stringify({P,F});return true}catch{toast('保存できませんでした。端末の空き容量を確認してください。');return false}};
 const mine=t=>t.f==='Any'||t.f.toUpperCase()===P.fac,need=t=>typeof t.c==='object'?t.c[P.fac]||0:t.c||0;
@@ -104,18 +118,18 @@ function order(){if(G[P.fac])return Q=G[P.fac];Q=G[P.fac]={};const c=(x,y)=>x.n.
 const pick=()=>{const q=F.q.trim().toLowerCase().split(/\s+/).filter(Boolean);return T.filter(t=>mine(t)&&(!F.tr||t.t===F.tr)&&(!F.st||(F.st==='todo'?/open|lock|cond/.test(S[t.id]):S[t.id]===F.st))&&(!F.mp||(F.mp==='-'?!t.m.length:t.m.includes(F.mp)))&&(!F.ka||t.k)&&q.every(w=>t.s.includes(w)))};
 const link=(i,s)=>{const t=by[i];return t?`<li><button data-go="${esc(i)}">${esc(t.n)}</button> <span class="dim">${esc(t.tn)} ・ ${L[S[i]]}${s&&!s.includes('complete')?s.includes('active')?' ・ 受注で可':' ・ 失敗が条件':''}</span></li>`:''};
 const ul=(h,a)=>{a=a.filter(Boolean);return a.length?`<h3>${h}</h3><ul>${a.join('')}</ul>`:''};
-function detail(t){const r=t.r;return `<div class="d"><div>${ul('目標',t.o.map(o=>`<li>${esc(o.d)}${o.c>1?` <b>×${num(o.c)}</b>`:''}${o.q?' <span class="dim">(任意)</span>':''}${o.e?`<small lang="en">${esc(o.e)}</small>`:''}</li>`))}${ul('報酬',[t.x&&`<li>経験値 ${num(t.x)}</li>`,...r.s.map(s=>`<li>${esc(s[0])} 信頼度 ${s[1]>0?'+':''}${esc(s[1])}</li>`),...r.i.map(i=>`<li>${esc(i[0])} ×${num(i[1])}</li>`),...r.u.map(u=>`<li>購入解放: ${esc(u[2])} <span class="dim">${esc(u[0])} LL${esc(u[1])}</span></li>`),...(r.z||[]).map(z=>`<li>${esc(z)}</li>`),...r.c.map(c=>`<li>クラフト解放: ${esc(c)}</li>`),...r.t.map(c=>`<li>トレーダー解放: ${esc(c)}</li>`)])}</div><div>${ul('受注条件',[t.l&&`<li>PMCレベル ${t.l}</li>`,...t.q.map(q=>`<li>${esc(q[1])} ${q[2]==='level'?'LL'+q[4]:'信頼度 '+q[4]+({'<=':' 以下','<':' 未満','>=':' 以上','>':' 超'}[q[3]]||'')}</li>`),t.pr&&'<li>プレステージの条件あり</li>',need(t)&&`<li>${esc(t.tn)} LL${t.gl} のタスクを${need(t)}件完了${t.gl<4?`、または LL${t.gl+1} に到達`:''} <span class="dim">(現在 ${N[t.t+t.gl]||0} 件)</span></li>`,t.nt&&`<li>${esc(t.nt)}</li>`,t.g&&`<li>${esc(t.tn)} との会話で解放</li>`])}${ul('前提タスク',t.p.map(p=>link(...p)))}${ul('次に解放されるタスク',(next[t.id]||[]).map(i=>link(i)))}${ul('完了すると失敗になる原因',t.a.map(i=>link(i)))}${/^https:\/\//.test(t.w||'')?`<a href="${esc(t.w)}" target="_blank" rel="noopener">Wikiで攻略を見る(英語)</a>`:''}</div></div>`}
+function detail(t){const r=t.r;return `<div class="d"><div>${ul('目標',t.o.map(o=>`<li>${esc(o.d)}${o.c>1?` <b>×${num(o.c)}</b>`:''}${o.q?' <span class="dim">(任意)</span>':''}${o.e?`<small lang="en">${esc(o.e)}</small>`:''}</li>`))}${M.filter(m=>t.o.some(o=>o.z?.some(z=>z[0]===m.k))).map(m=>`<button class="mb" data-mk="${m.k}" data-mt="${esc(t.id)}">地図で見る(${esc(m.n)})</button>`).join('')}${ul('報酬',[t.x&&`<li>経験値 ${num(t.x)}</li>`,...r.s.map(s=>`<li>${esc(s[0])} 信頼度 ${s[1]>0?'+':''}${esc(s[1])}</li>`),...r.i.map(i=>`<li>${esc(i[0])} ×${num(i[1])}</li>`),...r.u.map(u=>`<li>購入解放: ${esc(u[2])} <span class="dim">${esc(u[0])} LL${esc(u[1])}</span></li>`),...(r.z||[]).map(z=>`<li>${esc(z)}</li>`),...r.c.map(c=>`<li>クラフト解放: ${esc(c)}</li>`),...r.t.map(c=>`<li>トレーダー解放: ${esc(c)}</li>`)])}</div><div>${ul('受注条件',[t.l&&`<li>PMCレベル ${t.l}</li>`,...t.q.map(q=>`<li>${esc(q[1])} ${q[2]==='level'?'LL'+q[4]:'信頼度 '+q[4]+({'<=':' 以下','<':' 未満','>=':' 以上','>':' 超'}[q[3]]||'')}</li>`),t.pr&&'<li>プレステージの条件あり</li>',need(t)&&`<li>${esc(t.tn)} LL${t.gl} のタスクを${need(t)}件完了${t.gl<4?`、または LL${t.gl+1} に到達`:''} <span class="dim">(現在 ${N[t.t+t.gl]||0} 件)</span></li>`,t.nt&&`<li>${esc(t.nt)}</li>`,t.g&&`<li>${esc(t.tn)} との会話で解放</li>`])}${ul('前提タスク',t.p.map(p=>link(...p)))}${ul('次に解放されるタスク',(next[t.id]||[]).map(i=>link(i)))}${ul('完了すると失敗になる原因',t.a.map(i=>link(i)))}${/^https:\/\//.test(t.w||'')?`<a href="${esc(t.w)}" target="_blank" rel="noopener">Wikiで攻略を見る(英語)</a>`:''}</div></div>`}
 const mapn=t=>t.m.length?t.m.length>2?`${t.m[0]} ほか${t.m.length-1}`:t.m.join('、'):'マップ指定なし';
 const lv=t=>[t.l&&'Lv.'+t.l,...t.q.filter(q=>q[2]==='level').map(q=>(q[0]===t.t?'':q[1]+' ')+'LL'+q[4])].filter(Boolean).join(' ');
 function row(t){const s=S[t.id],o=open.has(t.id),i=esc(t.id);return `<article class="t ${s}" id="t-${i}"><div class="h"><label><input type="checkbox" id="c-${i}" data-c="${i}" aria-label="${esc(t.n)}を完了にする"${s==='done'?' checked':''}></label><button id="b-${i}" data-o="${i}" aria-expanded="${o}"><span class="nm"><b>${esc(t.n)}</b>${t.k?'<span class="tag">Kappa</span>':''}${t.pr?'<span class="tag">プレステージ</span>':''}${t.f!=='Any'?`<span class="tag">${esc(t.f)}</span>`:''}${t.tag?`<span class="tag">${esc(t.tag)}</span>`:''}${t.e&&t.e!==t.n?`<small>${esc(t.e)}</small>`:''}</span><span class="mp">${esc([F.so!=='t'&&!F.tr&&t.tn,lv(t),mapn(t)].filter(Boolean).join(' ・ '))}</span><span class="st">${L[s]}</span></button></div>${o?detail(t):''}</article>`}
-function draw(){calc();order();const a=T.filter(mine),cnt=(b,s)=>b.filter(t=>S[t.id]===s).length,k=a.filter(t=>t.k),fo=document.activeElement?.id,set=F.v==='set';
+function draw(){calc();order();const a=T.filter(mine),cnt=(b,s)=>b.filter(t=>S[t.id]===s).length,k=a.filter(t=>t.k),fo=document.activeElement?.id,set=F.v==='set',map=F.v==='map';
  $('sum').innerHTML=`<span>完了 <b>${cnt(a,'done')}</b> / ${a.length}</span><span>Kappa <b>${cnt(k,'done')}</b> / ${k.length}</span><span>受注可能 <b>${cnt(a,'open')}</b></span>`;
  const trs=[['','すべて'],...[...new Map(T.map(t=>[t.t,t.tn]))].sort((x,y)=>rank(x[0])-rank(y[0]))],sx=$('tr').scrollLeft;
  $('tr').innerHTML=trs.map(([i,n])=>{const b=a.filter(t=>!i||t.t===i),c=cnt(b,'done');return `<button id="tr-${esc(i)}" data-t="${esc(i)}" aria-pressed="${F.tr===i}">${esc(n)}<small>${c} / ${b.length}</small><i><b style="width:${b.length?c/b.length*100:0}%"></b></i></button>`}).join('');$('tr').scrollLeft=sx;
  const ss=$('st').scrollLeft;$('st').innerHTML=STS.map(([i,n])=>`<button id="st-${i}" data-s="${i}" aria-pressed="${F.st===i}">${n}</button>`).join('');$('st').scrollLeft=ss;
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===F.v));
- for(const i of['tr','bar','cnt','list'])$(i).hidden=set;$('set').hidden=!set;$('st').hidden=F.v==='items';$('fb').classList.toggle('on',!!(F.mp||F.ka||F.so!=='t'));
- if(set)return;
+ for(const i of['tr','bar','cnt','list'])$(i).hidden=set||map;$('set').hidden=!set;$('map').hidden=!map;$('st').hidden=F.v==='items';$('fb').classList.toggle('on',!!(F.mp||F.ka||F.so!=='t'));
+ if(map)drawMap();if(set||map)return;
  const p=pick0(),c=(x,y)=>x.n.localeCompare(y.n,'ja'),u=(x,y)=>Q[x.id][0]-Q[y.id][0];let h='';
  if(F.v==='items'){const m=new Map();for(const t of p)if(/open|lock|cond/.test(S[t.id]))for(const[n,alt,c,fir]of t.i){const k=n+'|'+alt+fir,e=m.get(k)||{n,alt,fir,c:0,ts:[]};e.c+=c;e.ts.push(t.n);m.set(k,e)}
   const v=[...m.values()].sort((x,y)=>y.c-x.c);$('cnt').textContent=`未完了タスクに必要な納品 ${v.length} 種類`;
@@ -133,11 +147,52 @@ function toast(m,label,fn){$('toast').firstElementChild.textContent=m;const b=$(
 const put=(p,m)=>{const old=P;P=p;if(!save()){P=old;fill();draw();return}fill();draw();if(m)toast(m,'元に戻す',()=>{P=old;save();fill();draw()})};
 function tick(id,on){const done={...P.done};let n=-1;if(on){const go=i=>{const t=by[i];if(!t||!mine(t)||done[i])return;done[i]=1;n++;t.p.forEach(([j,s])=>{if(s.length===1&&s[0]==='complete')go(j)})};go(id)}else delete done[id];
  put({...P,done},on?`「${by[id].n}」を完了にしました${n>0?`(前提 ${n} 件も完了)`:''}`:`「${by[id].n}」を未完了に戻しました`);navigator.storage?.persist?.().catch(()=>{})}
+const show=id=>{open.add(id);if(F.v!=='tasks'||!pick().some(t=>t.id===id))Object.assign(F,F0,{v:'tasks'});fill();save();draw();$('t-'+id)?.scrollIntoView();$('b-'+id)?.focus({preventScroll:true})};
 const view=f=>{Object.assign(F,f);fill();save();draw()},top0=()=>{const y=$('bar').offsetTop;if(scrollY>y)scrollTo(0,y)};
 $('list').onchange=e=>{const i=e.target.dataset.c;if(i)tick(i,e.target.checked)};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{o,go}=b.dataset;
  if(o){open.has(o)?open.delete(o):open.add(o);const n=document.createElement('div');n.innerHTML=row(by[o]);$('t-'+o).replaceWith(n.firstChild);$('b-'+o).focus({preventScroll:true})}
- if(go){open.add(go);if(!pick().some(t=>t.id===go))Object.assign(F,F0);fill();save();draw();$('t-'+go)?.scrollIntoView();$('b-'+go)?.focus({preventScroll:true})}};
+ if(go)show(go);
+ if(b.dataset.mk){gt=b.dataset.mt;gk='';view({v:'map',gm:b.dataset.mk});scrollTo(0,0)}};
+// ---- 地図 ----
+// gt=1つだけ表示中のタスク gk=いま表示している地図(変わったら位置を決め直す) V=左上の位置と倍率 zc=絵を描き直した倍率
+let gt='',gk='',fl=0,V={x:0,y:0,z:1},zc=1,W0=1,H0=1,pins=[],near=[],url='',rq=0,ct=0;const svg={},pt=new Map();
+const spots=(m,ts)=>ts.flatMap(t=>t.o.flatMap(o=>(o.z||[]).filter(z=>z[0]===m.k).map(z=>({t,o,x:z[1],y:z[2],f:z[3],n:z[4]}))));
+const shown=()=>gt?[by[gt]].filter(Boolean):T.filter(t=>mine(t)&&(F.gs==='todo'?/open|cond|lock/:/open|cond/).test(S[t.id]));
+async function pic(m){const my=++rq,key=m.k+fl;if($('gi').dataset.k===key)return;let s;try{s=svg[m.s]||=await fetch('maps/'+m.s).then(r=>{if(!r.ok)throw 0;return r.text()})}catch{return toast('地図を読み込めませんでした。通信できる場所で開き直してください。')}
+ if(my!==rq)return;const d=new DOMParser().parseFromString(s,'image/svg+xml'),e=d.documentElement;e.setAttribute('width',m.w);e.setAttribute('height',m.h);
+ for(const g of[...e.children])if(g.tagName==='g'){const i=m.f.findIndex(x=>x[1]===g.id);if(i===0){if(fl)g.setAttribute('opacity','.4')}else if(i!==fl)g.remove()}
+ if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(d)],{type:'image/svg+xml'}));$('gi').src=url;$('gi').dataset.k=key}
+function place(done){const w=W0*V.z,h=H0*V.z,a=$('gv').clientWidth,b=$('gv').clientHeight,c=(v,s,p)=>s<=p?(p-s)/2:Math.min(48,Math.max(p-s-48,v));V.x=c(V.x,w,a);V.y=c(V.y,h,b);
+ if(done){zc=V.z;$('gl').style.width=w+'px';$('gl').style.height=h+'px';const m=M.find(m=>m.k===F.gm);$('gl').className=(w*h/(m.x.length||1)<9000?'few ':'')+(w*h/(m.l.length||1)<14000?'none':'')}
+ $('gl').style.transform=`translate(${V.x}px,${V.y}px) scale(${V.z/zc})`;$('gl').style.setProperty('--k',zc/V.z);clearTimeout(ct);if(!done)ct=setTimeout(()=>place(1),180)}
+const zoom=(r,x,y)=>{const z=Math.min(10,Math.max(1,V.z*r));V.x=x-(x-V.x)*z/V.z;V.y=y-(y-V.y)*z/V.z;V.z=z};
+function size(){const m=M.find(m=>m.k===F.gm),g=$('gv');g.style.height=Math.max(220,innerHeight-g.getBoundingClientRect().top-scrollY-$('nav').offsetHeight)+'px';const a=g.clientWidth,b=g.clientHeight,s=Math.min(a/m.w,b/m.h);W0=m.w*s;H0=m.h*s}
+// 1つのタスクなら全地点が入る大きさ、それ以外は画面いっぱいの大きさで、ピンの中心から始める
+function home(){const a=$('gv').clientWidth,b=$('gv').clientHeight,xs=pins.map(p=>p.x/1000*W0),ys=pins.map(p=>p.y/1000*H0),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),n=xs.length;
+ V.z=Math.min(10,Math.max(1,gt&&n?Math.min(a*.6/Math.max(x1-x0,1),b*.45/Math.max(y1-y0,1),4):Math.max(a/W0,b/H0)));V.x=a/2-(n?(x0+x1)/2:W0/2)*V.z;V.y=b*(gt?.4:.5)-(n?(y0+y1)/2:H0/2)*V.z;place(1)}
+function card(h){$('gc').hidden=!h;if(h){$('gc').innerHTML='<button id="gx" aria-label="閉じる">✕</button>'+h;$('gc').scrollTop=0}}
+function hit(a){near=a;$('gp').querySelectorAll('.on').forEach(e=>e.classList.remove('on'));for(const p of a)p.el?.classList.add('on');if(!a.length)return card('');const g=new Map();for(const p of a){if(!p.t){g.set(p,null);continue}g.has(p.t)||g.set(p.t,new Map());g.get(p.t).set(p.o,p)}
+ card([...g].map(([t,os])=>os?`<section><h3>${esc(t.n)}</h3><p class="dim">${esc(t.tn)} ・ ${L[S[t.id]]}</p>${[...os].map(([o,p])=>`<p>${p.n?`<b>[${esc(p.n)}]</b> `:''}${esc(o.d)}${o.c>1?` <b>×${num(o.c)}</b>`:''}${o.q?' <span class="dim">(任意)</span>':''}${(n=>n>1?` <span class="dim">(地図上に ${n} か所)</span>`:'')(o.z.filter(z=>z[0]===F.gm).length)}</p>`).join('')}<button data-go="${esc(t.id)}">タスクを開く</button>${gt?'':` <button data-ft="${esc(t.id)}">このタスクだけ表示</button>`}</section>`:`<section><h3>${esc(t.a==='transit'?t.n+' への移動':t.n)}</h3><p class="dim">${{pmc:'PMCの脱出地点',scav:'Scavの脱出地点',shared:'PMC・Scav共通の脱出地点',transit:'別のマップへの移動地点'}[t.a]}${t.fn?` ・ ${esc(t.fn)}`:''}${t.j?`<br>日本語版での表記: ${esc(t.j)}`:''}</p></section>`).join(''))}
+function drawMap(){if(!M.length){$('gf').textContent='地図データを読み込めませんでした。通信できる場所で開き直してください。';return}
+ const m=M.find(m=>m.k===F.gm)||M[0];F.gm=m.k;const ts=shown(),key=m.k+gt;if(gk!==key){fl=0;$('gc').hidden=true}
+ $('gm').innerHTML=M.map(m=>`<option value="${m.k}">${esc(m.n)}(${new Set(spots(m,ts).map(p=>p.t)).size}件)</option>`).join('');$('gm').value=m.k;$('gs').value=F.gs;$('gs').disabled=!!gt;
+ pins=spots(m,ts);if(gk!==key&&gt&&pins.length&&pins.every(p=>p.f===pins[0].f))fl=pins[0].f;
+ const ex=m.x.filter(e=>e[0]==='scav'?F.gk:e[0]==='shared'?F.gp||F.gk:F.gp).map(e=>({a:e[0],n:e[1],j:e[2],x:e[3],y:e[4],f:e[5],fn:e[6]})),no=ts.filter(t=>t.m.includes(m.n)&&!pins.some(p=>p.t===t)),b=(d,on,l)=>`<button ${d} aria-pressed="${on}">${l}</button>`,sx=$('gf').scrollLeft;
+ $('gf').innerHTML=(gt?b('data-all="1"',true,`「${esc(by[gt].n)}」だけ表示中 ✕`):'')+(m.f.length>1?m.f.map((f,i)=>b(`data-f="${i}"`,fl===i,f[0])).join('')+'<i></i>':'')+b('data-x="gp"',F.gp,'PMC脱出')+b('data-x="gk"',F.gk,'Scav脱出')+(no.length||m.u.length?b('data-no="1"',false,`地図にないタスク ${no.length}`):'');$('gf').scrollLeft=gk!==key?0:sx;
+ $('gf').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.all){gt='';draw()}if(d.f){fl=+d.f;draw()}if(d.x)view({[d.x]:!F[d.x]});if(d.no)hit([]),card(`<section>${no.length?`<h3>${esc(m.n)}のタスクで、決まった場所がないもの</h3><p class="dim">敵を倒す、脱出するなどの目標です。</p><ul>${no.map(t=>`<li><button data-go="${esc(t.id)}">${esc(t.n)}</button></li>`).join('')}</ul>`:''}${m.u.length?`<p>位置のデータがない脱出地点: ${esc(m.u.join('、'))}</p>`:''}</section>`)};
+ $('gp').innerHTML=m.l.map(l=>`<span class="pl" style="left:${l[1]/10}%;top:${l[2]/10}%">${esc(l[0])}</span>`).join('')+ex.map(e=>`<span class="px ${e.a}" style="left:${e.x/10}%;top:${e.y/10}%"><b>${e.a==='transit'?'→ ':''}${esc(e.n)}</b></span>`).join('')+pins.map((p,i)=>`<button class="pn${p.f===fl?'':' up'}" data-p="${i}" style="left:${p.x/10}%;top:${p.y/10}%" aria-label="${esc(p.t.n+' '+p.o.d)}"></button>`).join('');
+ $('gp').querySelectorAll('.pn').forEach((e,i)=>pins[i].el=e);$('gp').querySelectorAll('.px').forEach((e,i)=>ex[i].el=e);pins.push(...ex);
+ size();pic(m);if(gk!==key){gk=key;const all=pins;pins=all.filter(p=>p.t);home();pins=all}else place(1);
+ if(!$('gc').hidden)hit(near.map(a=>pins.find(p=>p.t?p.t===a.t&&p.o===a.o&&p.x===a.x&&p.y===a.y:p.a===a.a&&p.n===a.n)).filter(Boolean))}
+{const g=$('gv'),mid=()=>{const a=[...pt.values()],n=a.length,x=a.reduce((s,p)=>s+p.x,0)/n,y=a.reduce((s,p)=>s+p.y,0)/n;return{x,y,d:n>1?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0}},at=e=>{const r=g.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};let mv=0;
+ g.onpointerdown=e=>{if(e.target.closest('#gz,#gc')||e.button)return;if(!pt.size)mv=0;pt.set(e.pointerId,at(e));try{g.setPointerCapture(e.pointerId)}catch{}if(pt.size>1)mv=99};
+ g.onpointermove=e=>{if(!pt.has(e.pointerId))return;const a=mid();pt.set(e.pointerId,at(e));const b=mid();mv+=Math.hypot(b.x-a.x,b.y-a.y);if(mv<6)return;V.x+=b.x-a.x;V.y+=b.y-a.y;if(a.d&&b.d)zoom(b.d/a.d,b.x,b.y);place()};
+ g.onpointerup=g.onpointercancel=e=>{if(!pt.delete(e.pointerId)||pt.size)return;if(mv>=6||e.type!=='pointerup')return place(1);const q=at(e),D=p=>Math.hypot(V.x+p.x/1000*W0*V.z-q.x,V.y+p.y/1000*H0*V.z-q.y);hit(pins.filter(p=>D(p)<22).sort((a,b)=>D(a)-D(b)))};
+ g.addEventListener('wheel',e=>{if(e.target.closest('#gc'))return;e.preventDefault();const q=at(e);zoom(Math.exp(-e.deltaY*.002),q.x,q.y);place()},{passive:false});
+ g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.z){const r=+d.z;if(r)zoom(r,g.clientWidth/2,g.clientHeight/2);else V={x:0,y:0,z:1};place(1)}if(b.id==='gx')hit([]);if(d.go)show(d.go);if(d.ft){gt=d.ft;draw()}if(d.p&&!e.detail)hit([pins[d.p]])};
+ $('gm').onchange=e=>{gt='';view({gm:e.target.value})};$('gs').onchange=e=>view({gs:e.target.value});
+ addEventListener('resize',()=>{if(F.v==='map'&&M.length){size();place(1)}})}
 $('tr').onclick=e=>{const b=e.target.closest('button');if(b){view({tr:b.dataset.t});top0()}};
 $('st').onclick=e=>{const b=e.target.closest('button');if(b){view({st:b.dataset.s});top0()}};
 $('nav').onclick=e=>{const v=e.target.dataset.v;if(v){view({v});scrollTo(0,0)}};
@@ -158,13 +213,13 @@ $('restore').onclick=()=>$('file').click();
 $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;let d;try{d=JSON.parse(await f.text());if(d?.app!=='tarkov-tasks'||!d.done)throw 0}catch{$('file').value='';return toast('このファイルは復元に使えません。バックアップで保存したファイルを選んでください。')}
  $('file').value='';const p=norm(d);put(p,`完了 ${Object.keys(p.done).length} 件の進捗を復元しました`)};
 addEventListener('storage',e=>{if(e.key===KEY&&T.length){load();fill();draw()}});
-(async()=>{load();let D;try{const r=await fetch('tasks.json');if(!r.ok)throw 0;D=await r.json()}catch{$('sum').textContent='タスクデータを読み込めませんでした。通信できる場所で開き直してください。';return}
+(async()=>{load();const mp=fetch('maps.json').then(r=>r.ok?r.json():[]).catch(()=>[]);let D;try{const r=await fetch('tasks.json');if(!r.ok)throw 0;D=await r.json()}catch{$('sum').textContent='タスクデータを読み込めませんでした。通信できる場所で開き直してください。';return}
  T=D.tasks;LV=obj(D.ll);$('ver').textContent=`パッチ ${D.patch} のタスク ${T.length} 件(${D.date} 確認、PvP)。Arenaで進めるタスク、デイリー/ウィークリー、ストーリーチャプターは含みません。`;
  for(const t of T){by[t.id]=t;t.s=[t.n,t.e,t.tn,t.tag,...t.m,...t.o.flatMap(o=>[o.d,o.e]),...t.i.map(i=>i[0])].join(' ').toLowerCase();for(const[p]of t.p)(next[p]||=[]).push(t.id)}
  for(const t of T)if(t.was&&P.done[t.was]){P.done[t.id]=1;delete P.done[t.was]}
  $('mp').insertAdjacentHTML('beforeend',[...new Set(T.flatMap(t=>t.m))].sort((a,b)=>a.localeCompare(b,'ja')).map(m=>`<option>${esc(m)}</option>`).join('')+'<option value="-">マップ指定なし</option>');
  $('ll').innerHTML=[...new Map(T.flatMap(t=>t.q.filter(q=>q[2]==='level')).map(q=>[q[0],q[1]]))].sort((a,b)=>rank(a[0])-rank(b[0])).map(([i,n])=>`<label class="f">${esc(n)}<select id="ll-${esc(i)}" data-l="${esc(i)}">${[1,2,3,4].map(v=>`<option value="${v}">LL${v}</option>`).join('')}</select></label>`).join('');
- fill();draw()})();
+ M=await mp;fill();draw()})();
 if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
  navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='updated')toast('新しい版があります','更新',()=>location.reload())})}
 }
