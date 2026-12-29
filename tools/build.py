@@ -2,7 +2,7 @@
 """tarkov.dev の JSON API に wiki.json(Wiki 由来の廃止・追加・解放条件)を重ねて ../tasks.json と ../maps.json、../maps/*.svg を生成する。  使い方: python3 tools/build.py"""
 import json, os, re, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
-FILES = 'tasks tasks_ja tasks_en traders traders_ja maps maps_ja maps_en items_ja'.split()
+FILES = 'tasks tasks_ja tasks_en traders traders_ja maps maps_ja maps_en items_ja items_en'.split()
 GH = 'https://raw.githubusercontent.com/the-hideout/'
 def fetch(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'task-list-builder'}), timeout=60).read()
@@ -48,7 +48,7 @@ class Map:
         return s.at(p) + [i, n]
 def inside(p):
     return -30 <= p[1] <= 1030 and -30 <= p[2] <= 1030
-def objective(o, d, maps):
+def objective(o, d, maps, item, foes):
     r = dict(d=TR.get(d, d), c=o.get('count') or 0, q=o['optional'])
     if r['d'] != d: r['e'] = d
     # 地図上の位置: [地図, 横, 縦, 階の番号, 階の名前]
@@ -56,6 +56,11 @@ def objective(o, d, maps):
     z = [[maps[i].key] + maps[i].pin(p) for i, p in z if i in maps]
     z = [list(p) for p in dict.fromkeys(map(tuple, z)) if inside(p)]
     if z: r['z'] = z
+    # 必要な鍵: [[いずれか1本でよい鍵, ...], ...] / 倒す相手(ボスなど特定の敵だけ)
+    if o.get('requiredKeys'): r['k'] = [[[i, item(i)] for i in g] for g in o['requiredKeys']]
+    who = o.get('targetNames') or []
+    foe = list(dict.fromkeys(foes[n] for n in who if n in foes))
+    if foe and not {'Marksman', 'Savage'} & set(who): r['b'] = foe
     return r
 def merge(api):
     W = WIKI
@@ -84,7 +89,85 @@ def merge(api):
         t['p'] = [[alias.get(i, i), s] for i, s in t['p']]
         t['a'] = [alias.get(i, i) for i in t['a'] if i not in W['removed']]
     return out
-def write_maps(charts, api, base, D, mapname):
+# 地図に出す敵: 内部名 → (表示名, boss か mob か, 補足)。ここにないもの(サンタなど)は出さない。補足はWikiによる
+MOB = {'bossBully': ('Reshala', 'boss', ''), 'bossKilla': ('Killa', 'boss', ''), 'bossKojaniy': ('Shturman', 'boss', ''), 'bossGluhar': ('Glukhar', 'boss', ''),
+       'bossSanitar': ('Sanitar', 'boss', ''), 'bossTagilla': ('Tagilla', 'boss', ''), 'bossKnight': ('Knight(Goons)', 'boss', '出現するマップは3.5〜5時間ごとに入れ替わる'), 'bossZryachiy': ('Zryachiy', 'boss', '護衛2人'),
+       'bossBoar': ('Kaban', 'boss', ''), 'bossKolontay': ('Kollontay', 'boss', ''), 'bossPartisan': ('Partisan', 'boss', ''),
+       'sectantPriest': ('カルト', 'mob', 'ゲーム内時間の22:00〜7:00だけ出現'), 'exUsecFree': ('ローグ', 'mob', ''), 'PmcBot': ('レイダー', 'mob', ''),
+       'blackDivision': ('Black Division', 'mob', ''), 'vsRF': ('RUAF(ロシア軍)', 'mob', ''), 'vsRFSniper': ('RUAF(ロシア軍)', 'mob', ''), 'Sentry': ('RUAF(ロシア軍)', 'mob', '')}
+ALSO = {'ExUsec': 'exUsecFree', 'sectantWarrior': 'sectantPriest'}   # タスクの対象名では別名になっているもの
+VARIANT = {'factory': '昼', 'night-factory': '夜', 'ground-zero-21': 'レベル21以上'}
+PLACE = {('reserve', 'Glukhar'): 'Wikiでは White Queen にも出現(位置のデータなし)', ('factory', 'Tagilla'): 'マップのどこにでもいる可能性がある',
+         ('factory', 'カルト'): 'マップのどこにでもいる可能性がある', ('ground-zero', 'カルト'): 'マップのどこにでもいる可能性がある',
+         ('terminal', 'Glukhar'): '護衛はWikiでは3人', ('terminal', 'Reshala'): '護衛はWikiでは3人'}   # マップごとの補足(Wikiによる)
+NAMED = ('followerBigPipe', 'followerBirdEye', 'followerBoarClose1', 'followerBoarClose2')
+def leaders(api):
+    """タスクで倒す相手の内部名 → 地図での表示名。護衛は、そのボスの名前にする"""
+    r = {}
+    for m in api.values():
+        for e in m['bosses']:
+            if MOB.get(e['mob'], ('', ''))[1] == 'boss':
+                for x in e['escorts']: r[x['mob']] = MOB[e['mob']][0]
+    return {**r, **{k: MOB[v][0] for k, v in ALSO.items()}, **{k: v[0] for k, v in MOB.items()}}
+def variants(m, base):
+    return [k for k in dict.fromkeys([m.key, *(m.d.get('altMaps') or [])]) if k in base and (k == m.key or k in VARIANT)]
+def chance(es, end):
+    """同じ場所に出る条件をまとめる。例: 昼 35%、夜 60% / 60%(開始約15分後)"""
+    g = {}
+    for v, e in es:
+        t = e['spawnTime'] or 0
+        when = 'スイッチ作動時' if e['spawnTrigger'] else '時刻は不明' if t > end * 60 else f'開始約{round(t / 60)}分後' if t >= 60 else ''
+        g.setdefault((v, when), []).append(round(e['spawnChance'] * 100))
+    r = []
+    for (v, when), c in g.items():
+        note = '、'.join(x for x in (when, f'{len(c)}グループ' if len(c) > 1 else '') if x)
+        r.append(f"{v + ' ' if v else ''}{min(c)}{f'〜{max(c)}' if max(c) > min(c) else ''}%{f'({note})' if note else ''}")
+    return '、'.join(dict.fromkeys(r))
+def guards(es, D):
+    names, lo, hi = {}, [], []
+    for e in es:
+        a = [(x['mob'], [c['count'] for c in x['amount']] or [0]) for x in e['escorts']]
+        names.update({D['maps_ja'].get(D['maps']['mobs'][m]['name'], m): 1 for m, _ in a if m in NAMED})
+        lo.append(sum(min(c) for m, c in a if m not in NAMED)); hi.append(sum(max(c) for m, c in a if m not in NAMED))
+    boss = MOB[es[0]['mob']][1] == 'boss'
+    lo, hi = min(lo) + (not boss), max(hi) + (not boss)
+    n = f"{lo}{f'〜{hi}' if hi > lo else ''}人"
+    return '、'.join([*names, *([f'護衛{n}'] if hi else [])]) if boss else f'1グループ{n}' if hi > 1 else ''
+def enemies(m, api, base, D):
+    zones, roam = {}, {}
+    for key in variants(m, base):
+        for e in api[base[key]]['bosses']:
+            if e['mob'] not in MOB: continue
+            n = MOB[e['mob']][0]
+            if not e['spawnLocations']: roam.setdefault(n, []).append((VARIANT.get(key, ''), e))
+            for z in e['spawnLocations']: zones.setdefault((n, z['name']), []).append((VARIANT.get(key, ''), e, z))
+    out, end = [], api[base[m.key]]['raidDuration']
+    for (n, _), es in zones.items():
+        e, z = es[0][1:]
+        ps = list({(p['x'], p['z']): p for _, _, z in es for p in z['positions']}.values())
+        if not ps: continue
+        cx, cz = (sum(p[k] for p in ps) / len(ps) for k in 'xz')
+        mid = min(ps, key=lambda p: (p['x'] - cx) ** 2 + (p['z'] - cz) ** 2)   # 代表点は、実際の出現地点のうち中央に近いもの
+        note = '。'.join(x for x in ('ボスは1レイドに1人だけ出現' if m.key == 'terminal' and MOB[e['mob']][1] == 'boss' else MOB[e['mob']][2], PLACE.get((m.key, n), '')) if x)
+        floor = m.pin(mid)[2:] if len({m.pin(p)[2] for p in ps}) == 1 else [-1, '複数の階']
+        out.append([MOB[e['mob']][1], n, chance([(v, e) for v, e, _ in es], end), round(z['chance'] * 100), note, guards([e for _, e, _ in es], D), *m.at(mid), *floor, [m.at(p) for p in ps]])
+    return out, [f'{n} {chance(es, end)}' for n, es in roam.items()]
+def doors(m, api, base, D, item, mapname):
+    """鍵で開く扉: [種類, 鍵のid, 鍵の名前, 英語名, Wikiに載っているか, 横, 縦, 階の番号, 階の名前]"""
+    en = lambda i: D['items_en'].get(i + ' Name', '')
+    here, known = {plain(n) for n in WIKI['keys'].get(mapname(base[m.key]), [])}, {plain(n) for v in WIKI['keys'].values() for n in v}
+    out = {}
+    for key in variants(m, base):
+        for l in api[base[key]]['locks']:
+            k = plain(en(l['key']))
+            # Wikiで「別のマップの鍵」「使う扉がない鍵」とされているものは、使われていない扉とみなして出さない
+            if k in known and k not in here: continue
+            at = m.pin(l['position'])
+            out.setdefault((l['key'], *at), [l['lockType'], l['key'], item(l['key']), en(l['key']), k in here, *at])
+    ids, have = {plain(v): k[:-5] for k, v in D['items_en'].items() if k.endswith(' Name')}, {plain(d[3]) for d in out.values()}
+    lost = [n for n in WIKI['keys'].get(mapname(base[m.key]), []) if plain(n) not in have]
+    return list(out.values()), [item(ids[plain(n)]) if plain(n) in ids else n for n in lost]
+def write_maps(charts, api, base, D, mapname, item):
     root = os.path.join(HERE, '..'); os.makedirs(os.path.join(root, 'maps'), exist_ok=True)
     en, ja = D['maps_en'], D['maps_ja']
     out = []
@@ -104,7 +187,9 @@ def write_maps(charts, api, base, D, mapname):
         lost = sorted(set(known) - {plain(e[1]) for e in ex})
         ex += [['transit', mapname(t['map']), ''] + m.pin(t['position']) for t in a['transits']]
         lb = [[l['text'], *m.at({'x': l['position'][0], 'z': l['position'][1]})] for l in m.d.get('labels') or []]
-        out.append(dict(k=m.key, n=mapname(base[m.key]), s=m.svg, w=float(w), h=float(h), f=m.floors, x=ex, l=lb, u=[known[k] for k in lost]))
+        foes, roam = enemies(m, api, base, D)
+        locks, nokey = doors(m, api, base, D, item, mapname)
+        out.append(dict(k=m.key, n=mapname(base[m.key]), s=m.svg, w=float(w), h=float(h), f=m.floors, x=ex, l=lb, u=[known[k] for k in lost], b=foes, br=roam, d=locks, du=nokey))
     out.sort(key=lambda m: m['n'])
     with open(os.path.join(root, 'maps.json'), 'w', encoding='utf-8') as f:
         f.write('[\n' + ',\n'.join(json.dumps(m, ensure_ascii=False, separators=(',', ':')) for m in out) + '\n]\n')
@@ -117,10 +202,10 @@ def main():
     trader = lambda i: D['traders_ja'][D['traders'][i]['name']]
     slug = lambda i: D['traders'][i]['normalizedName']
     mapname = lambda i: D['maps_ja'][D['maps']['maps'][i]['name']]
-    item = lambda i: items.get(i + ' Name', i)
+    item = lambda i: items.get(i + ' Name') or D['items_en'].get(i + ' Name', i)
     api = D['maps']['maps']
     base = {m['normalizedName']: i for i, m in api.items()}
-    chart, charts = {}, []
+    chart, charts, foes = {}, [], leaders(api)
     for g in json.loads(fetch(GH + 'tarkov-dev/main/src/data/maps.json')):
         for d in g['maps']:
             if g['normalizedName'] == 'the-lab' and d.get('projection') == 'interactive':
@@ -141,7 +226,7 @@ def main():
             q=[[slug(r['trader']), trader(r['trader']), r['requirementType'], r['compareMethod'], r['value']] for r in t['traderRequirements']],
             g=next((o['type'] for o in t.get('otherRequirements') or []), ''), pr=bool(t.get('requiredPrestige')),
             a=[c['task'] for c in t['failConditions'] if c['type'] == 'taskStatus' and 'complete' in c['status']],
-            o=[objective(o, txt(o['description']), chart) for o in ob],
+            o=[objective(o, txt(o['description']), chart, item, foes) for o in ob],
             i=[[item(o['items'][0]), len(o['items']), o['count'], o['foundInRaid']] for o in ob if o['type'] == 'giveItem' and o['items'] and not o['optional']],
             r=dict(s=[[trader(s['trader']), s['standing']] for s in fr.get('traderStanding') or []],
                    i=[[item(i['item']), i['count']] for i in fr.get('items') or []],
@@ -157,6 +242,6 @@ def main():
     with open(p, 'w', encoding='utf-8') as f:
         f.write(head + ', "tasks": [\n' + ',\n'.join(json.dumps(t, ensure_ascii=False, separators=(',', ':')) for t in out) + '\n]}\n')
     print(len(out), 'tasks', os.path.getsize(p), 'bytes')
-    write_maps(charts, api, base, D, mapname)
+    write_maps(charts, api, base, D, mapname, item)
     for d in {o['d'] for t in out for o in t['o'] if not re.search('[ぁ-んァ-ヶ一-龠]', o['d'])}: print('未翻訳:', d)
 main()
