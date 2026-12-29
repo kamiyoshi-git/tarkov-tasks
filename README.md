@@ -1,0 +1,35 @@
+# タルコフ タスク一覧
+
+Escape from Tarkov(PvP)のタスクを日本語で一覧し、進み具合を記録するアプリ(PWA)です。ビルドは不要で、HTTPSのサイトに置くだけで動きます。一度開けば、オフラインでも使えます。
+
+有志による非公式のツールです。Battlestate Gamesとは関係ありません。
+
+## 端末に入れる
+
+- iPhone:Safariで開き、共有 → ホーム画面に追加
+- Android:Chromeで開き、メニュー → ホーム画面に追加(またはアプリをインストール)
+- PC:ChromeかEdgeで開き、アドレスバー右のインストールボタン
+
+iPhoneではSafariとホーム画面のアプリでデータが別になります。チェックや復元は、ホーム画面に追加したアプリで行ってください。
+
+## 進捗のデータ
+
+進捗は端末の中(localStorage)だけに保存され、どこにも送信されません。端末どうしの同期もしません。ブラウザのデータを消すと一緒に消えるので、設定の「バックアップを保存」をときどき使ってください。バックアップのファイルは、公開リポジトリに入れないでください。
+
+## タスクのデータを更新する
+
+```
+python3 tools/build.py
+```
+
+`json.tarkov.dev` から最新のデータを取り、次の2つを重ねて `tasks.json` を作り直します。
+
+- `tools/wiki.json`:tarkov.devにまだないタスク、廃止されたタスク、受注条件の補足(Wikiで確認した日付は `checked`)
+- `tools/objectives_ja.json`:tarkov.devに日本語がない目標の訳(AIによる非公式訳)
+
+## 出典とライセンス
+
+- タスクのデータ:[tarkov.dev](https://tarkov.dev/)
+- `tools/wiki.json` と、`tasks.json` のうちそこから入れた部分:[Escape from Tarkov Wiki](https://escapefromtarkov.fandom.com/wiki/Quests) の内容を翻訳・編集したもので、[CC BY-NC-SA](https://www.fandom.com/licensing)(非営利・表示・継承)に従います
+- フォントChakra Petch:SIL Open Font License 1.1(`chakra-petch-LICENSE.txt`)
+- ゲームの名称や内容の権利は、Battlestate Gamesにあります

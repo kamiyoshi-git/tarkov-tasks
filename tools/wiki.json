@@ -1,0 +1,1391 @@
+{
+ "version": "1.4.0.0",
+ "checked": "2026-12-29",
+ "removed": {
+  "596a204686f774576d4c95de": "Sanitary Standards - Part 2",
+  "5a27d2af86f7744e1115b323": "Friend From the West - Part 2",
+  "59c93e8e86f7742a406989c4": "Loyalty Buyout",
+  "5a27ba9586f7741b543d8e85": "Spa Tour - Part 6",
+  "5ac3460c86f7742880308185": "Farming - Part 2",
+  "5ac3479086f7742880308199": "Insider",
+  "5a03173786f77451cb427172": "Spa Tour - Part 2",
+  "5ae448a386f7744d3730fff0": "Only Business",
+  "63ab180c87413d64ae0ac20a": "Dangerous Road",
+  "5ac346cf86f7741d63233a02": "Signal - Part 3",
+  "5ac346e886f7741d6118b99b": "Signal - Part 4",
+  "639135b04ed9512be67647d7": "Glory to CPSU - Part 1",
+  "5d25e2a986f77409dd5cdf2a": "The Survivalist Path - Combat Medic",
+  "5d6fb2c086f77449da599c24": "An Apple a Day Keeps the Doctor Away",
+  "5a27bb5986f7741dfb660900": "Cargo X - Part 3",
+  "5d25e48d86f77408251c4bfb": "Shady Business",
+  "5ede567cfa6dc072ce15d6e3": "The Bunker - Part 2",
+  "6179acbdc760af5ad2053585": "Easy Job - Part 2",
+  "5b47876e86f7744d1c353205": "The Blood of War - Part 2",
+  "5c0d0d5086f774363760aef2": "Athlete",
+  "639135cd8ba6894d155e77cb": "House Arrest - Part 2",
+  "5c12452c86f7744b83469073": "Perfect Mediator",
+  "5c0bdb5286f774166e38eed4": "Flint",
+  "5c0be5fc86f774467a116593": "Private Clinic",
+  "64e7b99017ab941a6f7bf9d7": "Gendarmerie - Mall Cop",
+  "64e7b9a4aac4cd0a726562cb": "Gendarmerie - Tickets, Please",
+  "5d6fbc2886f77449d825f9d3": "Mentor",
+  "596a101f86f7741ddb481582": "Kind of Sabotage",
+  "5ae4499a86f77449783815db": "Charisma Brings Success",
+  "5ae449a586f7744bde357696": "No Fuss Needed",
+  "6573387d0b26ed4fde798de3": "Pets Won't Need It - Part 2",
+  "675c04f4db8807b75d0f38e8": "Closer to the People",
+  "675c1ec7a46173572a0bf20a": "Rite of Passage",
+  "5bc4826c86f774106d22d88b": "The Tarkov Shooter - Part 5"
+ },
+ "gate": {
+  "657315ddab5a49b71f098853": [
+   1,
+   0
+  ],
+  "657315df034d76585f032e01": [
+   1,
+   0
+  ],
+  "657315e270bb0b8dba00cc48": [
+   1,
+   0
+  ],
+  "657315e4a6af4ab4b50f3459": [
+   1,
+   0
+  ],
+  "59c9392986f7742f6923add2": [
+   2,
+   0
+  ],
+  "5a68663e86f774501078f78a": [
+   2,
+   0
+  ],
+  "639135d89444fb141f4e6eea": [
+   2,
+   0
+  ],
+  "669fa39ee749756c920d02c8": [
+   2,
+   0
+  ],
+  "59675d6c86f7740a842fc482": [
+   2,
+   0
+  ],
+  "5c0d190cd09282029f5390d8": [
+   2,
+   0
+  ],
+  "64f5aac4b63b74469b6c14c2": [
+   2,
+   0
+  ],
+  "5b4795fb86f7745876267770": [
+   2,
+   0
+  ],
+  "64f5e20652fc01298e2c61e3": [
+   2,
+   0
+  ],
+  "669fa395c4c5c04798002497": [
+   2,
+   0
+  ],
+  "6a763df2161e4b45b1015663": [
+   2,
+   0
+  ],
+  "5a03153686f77442d90e2171": [
+   2,
+   0
+  ],
+  "5a27b75b86f7742e97191958": [
+   2,
+   0
+  ],
+  "5a27b9de86f77464e5044585": [
+   2,
+   0
+  ],
+  "5a27bb8386f7741c770d2d0a": [
+   2,
+   0
+  ],
+  "5bc479e586f7747f376c7da3": [
+   2,
+   0
+  ],
+  "5d25b6be86f77444001e1b89": [
+   2,
+   0
+  ],
+  "639136e84ed9512be67647db": [
+   2,
+   0
+  ],
+  "665eeacf5d86b6c8aa03c79b": [
+   2,
+   0
+  ],
+  "669fa3a08b4a64b332041ff7": [
+   2,
+   0
+  ],
+  "66b38e144f2ab7cc530c3fe7": [
+   2,
+   0
+  ],
+  "66058cb22cee99303f1ba067": [
+   2,
+   0
+  ],
+  "5ac346a886f7744e1b083d67": [
+   2,
+   0
+  ],
+  "626bd75e47ea7f506e5493c5": [
+   2,
+   0
+  ],
+  "638fcd23dc65553116701d33": [
+   2,
+   0
+  ],
+  "639136fa9444fb141f4e6eee": [
+   2,
+   0
+  ],
+  "65734c186dc1e402c80dc19e": [
+   2,
+   0
+  ],
+  "65802b627b44fa5e14638899": [
+   2,
+   0
+  ],
+  "666314b4d7f171c4c20226c3": [
+   2,
+   0
+  ],
+  "669fa39b91b0a8c9680fc467": [
+   2,
+   0
+  ],
+  "675c085d59b0575973005f52": [
+   2,
+   0
+  ],
+  "5d25e4b786f77408251c4bfc": [
+   3,
+   0
+  ],
+  "5d25e4d586f77443e625e388": [
+   3,
+   0
+  ],
+  "639136df4b15ca31f76bc31f": [
+   3,
+   0
+  ],
+  "6a45208043b8d7604d00b8d5": [
+   3,
+   0
+  ],
+  "5bc480a686f7741af0342e29": [
+   3,
+   0
+  ],
+  "5d25e2d886f77442734d335e": [
+   3,
+   0
+  ],
+  "61904daa7d0d857927447b9c": [
+   3,
+   0
+  ],
+  "63a511ea30d85e10e375b045": [
+   3,
+   0
+  ],
+  "5969f90786f77420d2328015": [
+   3,
+   0
+  ],
+  "5edab736cc183c769d778bc2": [
+   3,
+   0
+  ],
+  "6179afd0bca27a099552e040": [
+   3,
+   0
+  ],
+  "5a68667486f7742607157d28": [
+   3,
+   0
+  ],
+  "5a27bb3d86f77411ea361a21": [
+   3,
+   0
+  ],
+  "6086c852c945025d41566124": [
+   3,
+   0
+  ],
+  "6179b4d1bca27a099552e04e": [
+   3,
+   0
+  ],
+  "6a5cd2178fd7c2b201032f3f": [
+   3,
+   0
+  ],
+  "5a27bc1586f7741f6d40fa2f": [
+   3,
+   0
+  ],
+  "59c50c8886f7745fed3193bf": [
+   3,
+   0
+  ],
+  "5ede55112c95834b583f052a": [
+   3,
+   0
+  ],
+  "60896bca6ee58f38c417d4f2": [
+   3,
+   0
+  ],
+  "6179ac7511973d018217d0b9": [
+   3,
+   0
+  ],
+  "60896888e4a85c72ef3fa300": [
+   3,
+   0
+  ],
+  "6179b4f16e9dd54ac275e407": [
+   3,
+   0
+  ],
+  "671a49f77d49aea42c029b5f": [
+   3,
+   0
+  ],
+  "64f5deac39e45b527a7c4232": [
+   2,
+   5
+  ],
+  "5ac244eb86f7741356335af1": [
+   3,
+   0
+  ],
+  "5ae3270f86f77445ba41d4dd": [
+   3,
+   0
+  ],
+  "6089732b59b92115597ad789": [
+   3,
+   0
+  ],
+  "6089736efa70fc097863b8f6": [
+   3,
+   0
+  ],
+  "67a0970744893b9f3f0d9b68": [
+   3,
+   0
+  ],
+  "608974d01a66564e74191fc0": [
+   3,
+   0
+  ],
+  "60e71dc67fcf9c556f325056": [
+   3,
+   0
+  ],
+  "639135bbc115f907b14700a6": [
+   3,
+   0
+  ],
+  "6613f3007f6666d56807c929": [
+   3,
+   0
+  ],
+  "66151401efb0539ae10875ae": [
+   3,
+   0
+  ],
+  "66aa61663aa37705c5024277": [
+   3,
+   0
+  ],
+  "5ae3280386f7742a41359364": [
+   3,
+   5
+  ],
+  "5c0d4e61d09282029f53920e": [
+   4,
+   3
+  ],
+  "626bdcc3a371ee3a7a3514c5": [
+   4,
+   0
+  ],
+  "63a9b36cc31b00242d28a99f": [
+   4,
+   0
+  ],
+  "6a4532e48e82d8ffea0c3eae": [
+   4,
+   0
+  ],
+  "5bc4856986f77454c317bea7": [
+   4,
+   0
+  ],
+  "5eaaaa7c93afa0558f3b5a1c": [
+   4,
+   0
+  ],
+  "675c1ff1a757ddd00404f0aa": [
+   4,
+   1
+  ],
+  "5d4bec3486f7743cac246665": [
+   4,
+   0
+  ],
+  "6574e0dedc0d635f633a5805": [
+   4,
+   0
+  ],
+  "67b45467814ab0ffa000c7e7": [
+   4,
+   0
+  ],
+  "59ca264786f77445a80ed044": [
+   4,
+   0
+  ],
+  "5c0d1c4cd0928202a02a6f5c": [
+   4,
+   0
+  ],
+  "5edac020218d181e29451446": [
+   4,
+   0
+  ],
+  "63a9b229813bba58a50c9ee5": [
+   4,
+   0
+  ],
+  "66aba85403e0ee3101042877": [
+   4,
+   0
+  ],
+  "669fa3a3ad7f1eac2607ed48": [
+   4,
+   0
+  ],
+  "5a27bc6986f7741c7358402b": [
+   4,
+   0
+  ],
+  "5c0bbaa886f7746941031d82": [
+   4,
+   0
+  ],
+  "5c0bc91486f7746ab41857a2": [
+   4,
+   0
+  ],
+  "60e71c48c1bfa3050473b8e5": [
+   4,
+   1
+  ],
+  "671a59e43d73dac1360765cc": [
+   4,
+   0
+  ],
+  "5c0be13186f7746f016734aa": [
+   4,
+   0
+  ],
+  "60e71d23c1bfa3050473b8e6": [
+   4,
+   0
+  ],
+  "639872fe8871e1272b10ccf6": [
+   4,
+   0
+  ],
+  "6942b44f891369fc790e385a": [
+   4,
+   0
+  ],
+  "5c1141f386f77430ff393792": [
+   4,
+   0
+  ],
+  "5e381b0286f77420e3417a74": [
+   4,
+   0
+  ],
+  "5e383a6386f77465910ce1f3": [
+   4,
+   0
+  ],
+  "6613f307fca4f2f386029409": [
+   4,
+   0
+  ],
+  "6615141bfda04449120269a7": [
+   4,
+   0
+  ],
+  "6663149cfd5ca9577902e037": [
+   4,
+   0
+  ],
+  "684009026ceedc792c09b2a7": [
+   4,
+   0
+  ],
+  "60e71b62a0beca400d69efc4": [
+   4,
+   2
+  ],
+  "67af4c1405c58dc6f7056667": [
+   4,
+   0
+  ],
+  "67af4c169d95ad16e004fd86": [
+   4,
+   0
+  ],
+  "60e71e8ed54b755a3b53eb67": [
+   4,
+   1
+  ],
+  "5936d90786f7742b1420ba5b": [
+   1,
+   0
+  ],
+  "5936da9e86f7742d65037edf": [
+   1,
+   3
+  ],
+  "59674cd986f7744ab26e32f2": [
+   1,
+   1
+  ],
+  "59674eb386f774539f14813a": [
+   2,
+   5
+  ],
+  "5967530a86f77462ba22226b": [
+   1,
+   1
+  ],
+  "59675ea386f77414b32bded2": [
+   2,
+   3
+  ],
+  "5967725e86f774601a446662": [
+   1,
+   5
+  ],
+  "5967733e86f774602332fc84": [
+   1,
+   1
+  ],
+  "59689ee586f7740d1570bbd5": [
+   2,
+   2
+  ],
+  "59689fbd86f7740d137ebfc4": [
+   1,
+   0
+  ],
+  "5968eb3186f7741dde183a4d": [
+   1,
+   1
+  ],
+  "5969f9e986f7741dde183a50": [
+   1,
+   2
+  ],
+  "596a0e1686f7741ddf17dbee": [
+   1,
+   0
+  ],
+  "596a1e6c86f7741ddc2d3206": [
+   2,
+   1
+  ],
+  "596a218586f77420d232807c": [
+   3,
+   1
+  ],
+  "596b36c586f77450d6045ad2": [
+   1,
+   0
+  ],
+  "596b43fb86f77457ca186186": [
+   1,
+   2
+  ],
+  "596b455186f77457cb50eccb": [
+   2,
+   1
+  ],
+  "5979ed3886f77431307dc512": [
+   1,
+   3
+  ],
+  "5979eee086f774311955e614": [
+   1,
+   3
+  ],
+  "5979f8bb86f7743ec214c7a6": [
+   1,
+   2
+  ],
+  "5979f9ba86f7740f6c3fe9f2": [
+   1,
+   3
+  ],
+  "59c124d686f774189b3c843f": [
+   1,
+   5
+  ],
+  "59c512ad86f7741f0d09de9b": [
+   2,
+   1
+  ],
+  "59ca1a6286f774509a270942": [
+   3,
+   3
+  ],
+  "5a0327ba86f77456b9154236": [
+   1,
+   0
+  ],
+  "5a03296886f774569778596a": [
+   2,
+   5
+  ],
+  "5a0449d586f77474e66227b7": [
+   1,
+   3
+  ],
+  "5a27b7a786f774579c3eb376": [
+   1,
+   1
+  ],
+  "5a27b7d686f77460d847e6a6": [
+   2,
+   3
+  ],
+  "5a27b80086f774429a5d7e20": [
+   2,
+   1
+  ],
+  "5a27b87686f77460de0252a8": [
+   2,
+   3
+  ],
+  "5a27ba1c86f77461ea5a3c56": [
+   2,
+   5
+  ],
+  "5a27bafb86f7741c73584017": [
+   1,
+   0
+  ],
+  "5a27bb1e86f7741f27621b7e": [
+   3,
+   2
+  ],
+  "5a27c99a86f7747d2c6bdd8e": [
+   2,
+   3
+  ],
+  "5a68661a86f774500f48afb0": [
+   1,
+   3
+  ],
+  "5ac23c6186f7741247042bad": [
+   1,
+   0
+  ],
+  "5ac2426c86f774138762edfe": [
+   1,
+   1
+  ],
+  "5ac2428686f77412450b42bf": [
+   1,
+   3
+  ],
+  "5ac345dc86f774288030817f": [
+   2,
+   3
+  ],
+  "5ac3462b86f7741d6118b983": [
+   1,
+   3
+  ],
+  "5ac3464c86f7741d651d6877": [
+   3,
+   5
+  ],
+  "5ac3467986f7741d6224abc2": [
+   2,
+   1
+  ],
+  "5ac3475486f7741d6224abd3": [
+   1,
+   1
+  ],
+  "5ac3477486f7741d651d6885": [
+   2,
+   3
+  ],
+  "5ae3267986f7742a413592fe": [
+   2,
+   5
+  ],
+  "5ae3277186f7745973054106": [
+   3,
+   1
+  ],
+  "5ae327c886f7745c7b3f2f3f": [
+   3,
+   3
+  ],
+  "5ae448bf86f7744d733e55ee": [
+   1,
+   0
+  ],
+  "5ae448e586f7744dcf0c2a67": [
+   2,
+   2
+  ],
+  "5ae448f286f77448d73c0131": [
+   1,
+   0
+  ],
+  "5ae4490786f7744ca822adcc": [
+   1,
+   1
+  ],
+  "5ae4493486f7744efa289417": [
+   1,
+   1
+  ],
+  "5ae4493d86f7744b8e15aa8f": [
+   1,
+   1
+  ],
+  "5ae4495086f77443c122bc40": [
+   2,
+   1
+  ],
+  "5ae4498786f7744bde357695": [
+   2,
+   4
+  ],
+  "5ae449b386f77446d8741719": [
+   1,
+   2
+  ],
+  "5ae449c386f7744bde357697": [
+   1,
+   0
+  ],
+  "5ae449d986f774453a54a7e1": [
+   2,
+   4
+  ],
+  "5b47799d86f7746c5d6a5fd8": [
+   3,
+   5
+  ],
+  "5b47891f86f7744d1b23c571": [
+   3,
+   1
+  ],
+  "5b478b1886f7744d1b23c57d": [
+   2,
+   2
+  ],
+  "5b478d0f86f7744d190d91b5": [
+   2,
+   4
+  ],
+  "5b478eca86f7744642012254": [
+   2,
+   3
+  ],
+  "5b478ff486f7744d184ecbbf": [
+   2,
+   3
+  ],
+  "5b47926a86f7747ccc057c15": [
+   1,
+   1
+  ],
+  "5b4794cb86f774598100d5d4": [
+   1,
+   1
+  ],
+  "5bc4776586f774512d07cf05": [
+   1,
+   3
+  ],
+  "5c0bd01e86f7747cdd799e56": [
+   4,
+   3
+  ],
+  "5c0bd94186f7747a727f09b2": [
+   3,
+   3
+  ],
+  "5c0bde0986f77479cf22c2f8": [
+   4,
+   1
+  ],
+  "5c0d0f1886f77457b8210226": [
+   3,
+   3
+  ],
+  "5c0d4c12d09282029f539173": [
+   4,
+   1
+  ],
+  "5c10f94386f774227172c572": [
+   1,
+   2
+  ],
+  "5c1128e386f7746565181106": [
+   3,
+   3
+  ],
+  "5c112d7e86f7740d6f647486": [
+   3,
+   2
+  ],
+  "5c1234c286f77406fa13baeb": [
+   2,
+   4
+  ],
+  "5c139eb686f7747878361a6f": [
+   3,
+   5
+  ],
+  "5d2495a886f77425cd51e403": [
+   1,
+   0
+  ],
+  "5d24b81486f77439c92d6ba8": [
+   1,
+   0
+  ],
+  "5d25e2b486f77409de05bba0": [
+   3,
+   2
+  ],
+  "5d25e2c386f77443e7549029": [
+   1,
+   3
+  ],
+  "5d25e2cc86f77443e47ae019": [
+   3,
+   4
+  ],
+  "5d25e2e286f77444001e2e48": [
+   2,
+   {
+    "BEAR": 4,
+    "USEC": 5
+   }
+  ],
+  "5d25e2ee86f77443e35162ea": [
+   1,
+   1
+  ],
+  "5d25e43786f7740a212217fa": [
+   1,
+   3
+  ],
+  "5d25e44386f77409453bce7b": [
+   1,
+   3
+  ],
+  "5d25e44f86f77443e625e385": [
+   3,
+   2
+  ],
+  "5d25e45e86f77408251c4bfa": [
+   3,
+   4
+  ],
+  "5d25e46e86f77409453bce7c": [
+   1,
+   1
+  ],
+  "5d25e48186f77443e625e386": [
+   2,
+   2
+  ],
+  "5d25e4ad86f77443e625e387": [
+   2,
+   5
+  ],
+  "5d25e4ca86f77409dd5cdf2c": [
+   4,
+   1
+  ],
+  "5eda19f0edce541157209cee": [
+   2,
+   3
+  ],
+  "5edab4b1218d181e29451435": [
+   4,
+   1
+  ],
+  "5edaba7c0c502106f869bc02": [
+   3,
+   1
+  ],
+  "5edabd13218d181e29451442": [
+   3,
+   1
+  ],
+  "5edac63b930f5454f51e128b": [
+   4,
+   1
+  ],
+  "5f04886a3937dc337a6b8238": [
+   2,
+   1
+  ],
+  "5fd9fad9c1ce6b1a3b486d00": [
+   1,
+   0
+  ],
+  "600302d73b897b11364cd161": [
+   1,
+   0
+  ],
+  "60896b7bfa70fc097863b8f5": [
+   3,
+   1
+  ],
+  "60896e28e4a85c72ef3fa301": [
+   3,
+   3
+  ],
+  "6089743983426423753cd58a": [
+   3,
+   1
+  ],
+  "608974af4b05530f55550c21": [
+   3,
+   2
+  ],
+  "608a768d82e40b3c727fd17d": [
+   3,
+   2
+  ],
+  "60c0c018f7afb4354815096a": [
+   2,
+   {
+    "BEAR": 0,
+    "USEC": 4
+   }
+  ],
+  "60e71b9bbd90872cb85440f3": [
+   2,
+   0
+  ],
+  "60e71bb4e456d449cd47ca75": [
+   4,
+   1
+  ],
+  "60e71c11d54b755a3b53eb65": [
+   4,
+   1
+  ],
+  "60e71c9ad54b755a3b53eb66": [
+   3,
+   4
+  ],
+  "60e71ccb5688f6424c7bfec4": [
+   4,
+   1
+  ],
+  "60e71ce009d7c801eb0c0ec6": [
+   4,
+   3
+  ],
+  "60e71d6d7fcf9c556f325055": [
+   1,
+   5
+  ],
+  "60e71dc0a94be721b065bbfc": [
+   1,
+   2
+  ],
+  "60e729cf5698ee7b05057439": [
+   1,
+   1
+  ],
+  "6179ad0a6e9dd54ac275e3f2": [
+   3,
+   4
+  ],
+  "6179ad56c760af5ad2053587": [
+   3,
+   1
+  ],
+  "6179aff8f57fb279792c60a1": [
+   3,
+   2
+  ],
+  "6179b3a12153c15e937d52bc": [
+   3,
+   3
+  ],
+  "6179b3bdc7560e13d23eeb8d": [
+   3,
+   1
+  ],
+  "6179b5b06e9dd54ac275e409": [
+   3,
+   3
+  ],
+  "6179b5eabca27a099552e052": [
+   4,
+   3
+  ],
+  "6193850f60b34236ee0483de": [
+   3,
+   1
+  ],
+  "61958c366726521dd96828ec": [
+   3,
+   4
+  ],
+  "61e6e5e0f5b9633f6719ed95": [
+   1,
+   0
+  ],
+  "61e6e60223374d168a4576a6": [
+   1,
+   0
+  ],
+  "61e6e615eea2935bc018a2c5": [
+   1,
+   0
+  ],
+  "61e6e621bfeab00251576265": [
+   1,
+   0
+  ],
+  "626bd75b05f287031503c7f6": [
+   3,
+   3
+  ],
+  "626bd75c71bd851e971b82a5": [
+   3,
+   3
+  ],
+  "626bd75d5bef5d7d590bd415": [
+   3,
+   3
+  ],
+  "639135534b15ca31f76bc317": [
+   2,
+   5
+  ],
+  "6391359b9444fb141f4e6ee6": [
+   2,
+   0
+  ],
+  "639135a7e705511c8a4a1b78": [
+   2,
+   2
+  ],
+  "639135c3744e452011470807": [
+   2,
+   1
+  ],
+  "639135e0fa894f0a866afde6": [
+   2,
+   1
+  ],
+  "639135e8c115f907b14700aa": [
+   2,
+   3
+  ],
+  "639135f286e646067c176a87": [
+   2,
+   3
+  ],
+  "639136d68ba6894d155e77cf": [
+   2,
+   0
+  ],
+  "639136f086e646067c176a8b": [
+   2,
+   5
+  ],
+  "639282134ed9512be67647ed": [
+   2,
+   1
+  ],
+  "639872f9decada40426d3447": [
+   2,
+   3
+  ],
+  "639872fa9b4fb827b200d8e5": [
+   3,
+   1
+  ],
+  "639872fc93ae507d5858c3a6": [
+   3,
+   3
+  ],
+  "639dbaf17c898a131e1cffff": [
+   2,
+   1
+  ],
+  "63a5cf262964a7488f5243ce": [
+   1,
+   5
+  ],
+  "63a88045abf76d719f42d715": [
+   2,
+   2
+  ],
+  "63a9ae24009ffc6a551631a5": [
+   4,
+   1
+  ],
+  "64e7b971f9d6fa49d6769b44": [
+   2,
+   {
+    "BEAR": 2,
+    "USEC": 0
+   }
+  ],
+  "64e7b9bffd30422ed03dad38": [
+   2,
+   0
+  ],
+  "64ee9df4496db64f9b7a4432": [
+   3,
+   1
+  ],
+  "64f3176921045e77405d63b5": [
+   2,
+   2
+  ],
+  "64f6aafd67e11a7c6206e0d0": [
+   2,
+   1
+  ],
+  "64f731ab83cfca080a361e42": [
+   2,
+   4
+  ],
+  "6572e876dc0d635f633a5714": [
+   3,
+   3
+  ],
+  "657315e1dccd301f1301416a": [
+   1,
+   3
+  ],
+  "65733403eefc2c312a759ddb": [
+   2,
+   1
+  ],
+  "6573382e557ff128bf3da536": [
+   2,
+   1
+  ],
+  "6573397ef3f8344c4575cd87": [
+   2,
+   3
+  ],
+  "6578eb36e5020875d64645cd": [
+   2,
+   {
+    "BEAR": 5,
+    "USEC": 2
+   }
+  ],
+  "6578ec473dbd035d04531a8d": [
+   1,
+   1
+  ],
+  "658027799634223183395339": [
+   1,
+   3
+  ],
+  "669fa38fad7f1eac2607ed46": [
+   1,
+   3
+  ],
+  "669fa3979b0ce3feae01a130": [
+   2,
+   5
+  ],
+  "669fa399033a3ce9870338a8": [
+   2,
+   0
+  ],
+  "669fa39c64ea11e84c0642a6": [
+   2,
+   4
+  ],
+  "669fa3a40c828825de06d6a1": [
+   3,
+   1
+  ],
+  "66aa58245ab22944110db6e9": [
+   1,
+   1
+  ],
+  "66aa74571e5e199ecd094f18": [
+   2,
+   5
+  ],
+  "66ab970848ddbe9d4a0c49a8": [
+   3,
+   1
+  ],
+  "66ab9da7eb102b9bcd08591c": [
+   3,
+   4
+  ],
+  "66b38c7bf85b8bf7250f9cb6": [
+   1,
+   0
+  ],
+  "6752f6d83038f7df520c83e8": [
+   2,
+   0
+  ],
+  "675c03d1f7da9792a405549a": [
+   1,
+   2
+  ],
+  "675c047fa46173572a0bd878": [
+   1,
+   4
+  ],
+  "675c1570526ff496850895d9": [
+   1,
+   0
+  ],
+  "675c1cf4a757ddd00404f0a3": [
+   1,
+   3
+  ],
+  "675c1d6d59b0575973008fc7": [
+   1,
+   0
+  ],
+  "675c3507a06634b5110e3c18": [
+   1,
+   3
+  ],
+  "675c3582f6ddc329a90f9c6d": [
+   1,
+   1
+  ],
+  "6764174c86addd02bc033d68": [
+   4,
+   1
+  ],
+  "67a09636b8725511260bc421": [
+   2,
+   1
+  ],
+  "67a09673972c11a3f507731d": [
+   2,
+   4
+  ],
+  "6a5ccda873f06065630d61b0": [
+   2,
+   1
+  ],
+  "6a5c1578f2689567c30eb0f3": [
+   1,
+   3
+  ],
+  "68ee1c18b4e5bc9a68018cd7": [
+   4,
+   2
+  ],
+  "6a5424ae135497b9df0c68be": [
+   1,
+   4
+  ],
+  "68db9c7557bc51a8c804c14b": [
+   4,
+   1
+  ],
+  "6a7ae35b2dbf91eb050af95a": [
+   3,
+   3
+  ],
+  "6a7af2e48fddc3979d0510b8": [
+   3,
+   4
+  ],
+  "6a7aef2360157cb5e3029a5f": [
+   3,
+   3
+  ],
+  "6a7b0df31ea00c9a980e2742": [
+   3,
+   4
+  ],
+  "61e6e60c5ca3b3783662be27": [
+   1,
+   0
+  ]
+ },
+ "prev": {
+  "63966faeea19ac7ed845db2c": [
+   [
+    "wiki-to-the-light-getting-acquainted",
+    [
+     "complete"
+    ]
+   ]
+  ],
+  "67af4c1d8c9482eca103e477": [
+   [
+    "67af4c1a6c3ebfd8e6034916",
+    [
+     "complete"
+    ]
+   ],
+   [
+    "67af4c1991ee75c6d7060a16",
+    [
+     "complete"
+    ]
+   ]
+  ],
+  "64e7b971f9d6fa49d6769b44": [
+   [
+    "5d25e43786f7740a212217fa",
+    [
+     "active",
+     "complete"
+    ]
+   ],
+   [
+    "5d25e2c386f77443e7549029",
+    [
+     "active",
+     "complete"
+    ]
+   ]
+  ],
+  "6578eb36e5020875d64645cd": [
+   [
+    "5d25e43786f7740a212217fa",
+    [
+     "active",
+     "complete"
+    ]
+   ],
+   [
+    "5d25e2c386f77443e7549029",
+    [
+     "active",
+     "complete"
+    ]
+   ]
+  ]
+ },
+ "note": {
+  "69ce204c8702b378f9091e4b": "Icebreaker の区画 C-1 で見つけたハードドライブを、ストーリーチャプター「Boreas」で Mechanic に渡す",
+  "69ce1de03e15cd80bd06f6c9": "Icebreaker の区画 C-1 で見つけたハードドライブを、ストーリーチャプター「Boreas」で Mechanic に渡す",
+  "69ce21e990144e437802b1e0": "Icebreaker の区画 C-1 で見つけたハードドライブを、ストーリーチャプター「Boreas」で Mechanic に渡す",
+  "69ce1cfb298a6529b30d712b": "Icebreaker の区画 C-1 で見つけたハードドライブを、ストーリーチャプター「Boreas」で Mechanic に渡す",
+  "69c26c07683c9831020018c7": "Icebreaker のレベル1で、インターホンから科学者と話す",
+  "5c51aac186f77432ea65c552": "Prapor、Therapist、Skier、Peacekeeper、Mechanic、Ragman、Jaeger がすべて LL4。Fence の信頼度(Scav カルマ)+3 以上"
+ },
+ "override": {
+  "67d03be712fb5f8fd2096332": {
+   "o": [
+    {
+     "d": "The Labyrinth で PMC をキルする(PvE では任意のターゲットを36体)",
+     "c": 24,
+     "q": false,
+     "e": "Eliminate 24 PMC operatives inside The Labyrinth"
+    }
+   ]
+  }
+ },
+ "add": [
+{"id": "wiki-the-guiding-hand-failed-retreat", "n": "The Guiding Hand - Failed Retreat", "e": "The Guiding Hand - Failed Retreat", "t": "jaeger", "tn": "Jaeger", "m": ["Reserve"], "l": 0, "x": 28000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Failed_Retreat", "p": [], "q": [["jaeger", "Jaeger", "level", ">=", 2]], "g": false, "pr": false, "nt": "ストーリーチャプター「Tour」で、インターホンから港の守備隊に連絡する", "tag": "", "a": [], "o": [{"d": "Reserve の Woods 行きトランジット周辺を調査する", "c": 0, "q": false, "e": "Investigate the Woods transit area on Reserve"}, {"d": "Reserve の1つ目の警備兵舎を調査する", "c": 0, "q": false, "e": "Investigate the first guard barracks on Reserve"}, {"d": "Reserve の2つ目の警備兵舎を調査する", "c": 0, "q": false, "e": "Investigate the second guard barracks on Reserve"}], "i": [], "r": {"s": [], "i": [["ルーブル紙幣", 275000], ["CMS サージカルキット", 2]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-the-guiding-hand-trails", "n": "The Guiding Hand - Trails", "e": "The Guiding Hand - Trails", "t": "jaeger", "tn": "Jaeger", "m": ["Lighthouse", "Woods", "Customs"], "l": 0, "x": 28000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Trails", "p": [["wiki-the-guiding-hand-failed-retreat", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "Lighthouse と Shoreline の間の移動地点で Povodyr の痕跡を見つける", "c": 0, "q": false, "e": "Find traces of Povodyr at the transition areas between Lighthouse and Shoreline"}, {"d": "Lighthouse と Woods の間の移動地点で Povodyr の痕跡を見つける", "c": 0, "q": false, "e": "Find traces of Povodyr at the transition areas between Lighthouse and Woods"}, {"d": "Customs と Reserve の間の移動地点で Povodyr の痕跡を見つける", "c": 0, "q": false, "e": "Find traces of Povodyr at the transition areas between Customs and Reserve"}], "i": [], "r": {"s": [], "i": [["ルーブル紙幣", 275000], ["Aquamari フィルター付きウォーターボトル", 3], ["ウォーターフィルター", 2]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-the-guiding-hand-the-mark", "n": "The Guiding Hand - The Mark", "e": "The Guiding Hand - The Mark", "t": "jaeger", "tn": "Jaeger", "m": ["Lighthouse", "Reserve", "Shoreline"], "l": 0, "x": 28000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_The_Mark", "p": [["wiki-the-guiding-hand-trails", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "Lighthouse の Mountain Pass 脱出地点近くの土嚢に Killer's knife を隠す", "c": 0, "q": false, "e": "Stash a Killer's knife at the sandbags near the Mountain Pass exit on Lighthouse"}, {"d": "Reserve の Cliff Descent 脱出地点近くの赤い砂箱に Killer's knife を隠す", "c": 0, "q": false, "e": "Stash a Killer's knife at the red sand container near the Cliff Descent exit on Reserve"}, {"d": "Shoreline の Climber's Trail 脱出地点の隣にあるトウヒの木に Killer's knife を隠す", "c": 0, "q": false, "e": "Stash a Killer's knife at the spruce tree next to the Climber's Trail exit on Shoreline"}], "i": [], "r": {"s": [], "i": [["ルーブル紙幣", 275000], ["Tokarev SVT-40 7.62x54R ライフル", 2], ["SVT-40 7.62x54R 10-round magazine", 4], ["7.62x54mm R LPS gzh ammo pack (20 pcs)", 4]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-the-guiding-hand-blind-ones", "n": "The Guiding Hand - Blind Ones", "e": "The Guiding Hand - Blind Ones", "t": "jaeger", "tn": "Jaeger", "m": ["Woods", "Lighthouse", "Reserve"], "l": 0, "x": 28000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Blind_Ones", "p": [["wiki-the-guiding-hand-trails", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "Woods、Lighthouse、Reserve のいずれかで、死亡せずに PMC を2人キルする", "c": 0, "q": false, "e": "Eliminate 2 PMC operatives without dying on Woods, Lighthouse, or Reserve"}], "i": [], "r": {"s": [], "i": [["ルーブル紙幣", 275000], ["ウェポンリペアキット", 1], ["アーマーリペアキット", 1]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-the-guiding-hand-master-of-the-dark", "n": "The Guiding Hand - Master of The Dark", "e": "The Guiding Hand - Master of The Dark", "t": "jaeger", "tn": "Jaeger", "m": ["Woods", "Interchange", "Lighthouse", "Customs"], "l": 0, "x": 28000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Master_of_The_Dark", "p": [["wiki-the-guiding-hand-trails", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "Woods で 22:00〜06:00 の間に任意のターゲットを3体キルする", "c": 0, "q": false, "e": "Eliminate 3 any target during 22:00 to 06:00 on Woods"}, {"d": "Interchange で 22:00〜06:00 の間に任意のターゲットを3体キルする", "c": 0, "q": false, "e": "Eliminate 3 any target during 22:00 to 06:00 on Interchange"}, {"d": "Lighthouse で 22:00〜06:00 の間に任意のターゲットを3体キルする", "c": 0, "q": false, "e": "Eliminate 3 any target during 22:00 to 06:00 on Lighthouse"}, {"d": "Customs で 22:00〜06:00 の間に任意のターゲットを3体キルする", "c": 0, "q": false, "e": "Eliminate 3 any target during 22:00 to 06:00 on Customs"}], "i": [], "r": {"s": [], "i": [["ルーブル紙幣", 275000], ["SV-98 7.62x54R bolt-action sniper rifle (variant OV)", 2], ["SV-98 7.62x54R 10発マガジン", 4], ["7.62x54mm R LPS gzh ammo pack (20 pcs)", 4]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-the-guiding-hand-in-beast-s-skin", "n": "The Guiding Hand - In Beast's Skin", "e": "The Guiding Hand - In Beast's Skin", "t": "jaeger", "tn": "Jaeger", "m": [], "l": 0, "x": 0, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_In_Beast%27s_Skin", "p": [["wiki-the-guiding-hand-trails", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "Povodyr の3つの試練(The Mark、Blind Ones、Master of The Dark)をすべて完了する", "c": 0, "q": false, "e": "Complete all three Povodyr's trials"}], "i": [], "r": {"s": [], "i": [], "u": [], "t": [], "c": [], "z": ["Woods から End of the Line へのトランジットが使用可能になる"]}},
+{"id": "wiki-the-guiding-hand-invitation", "n": "The Guiding Hand - Invitation", "e": "The Guiding Hand - Invitation", "t": "jaeger", "tn": "Jaeger", "m": ["Woods", "End of the Line"], "l": 0, "x": 65000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Invitation", "p": [["wiki-the-guiding-hand-in-beast-s-skin", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "Woods から End of the Line へのトランジットを使う", "c": 0, "q": false, "e": "Use the transit from Woods to End of the Line"}, {"d": "目印をたどって Boris を見つける", "c": 0, "q": false, "e": "Follow the symbols and find Boris"}, {"d": "Boris の最後のメッセージを見つける", "c": 0, "q": false, "e": "Find Boris's last message"}, {"d": "Povodyr が捕虜を閉じ込めていた場所を調査する", "c": 0, "q": true, "e": "Investigate the place where Povodyr held his prisoners"}, {"d": "Povodyr の拷問部屋を調査する", "c": 0, "q": true, "e": "Investigate Povodyr's torture room"}, {"d": "山の地下施設に関する Rostekhnadzor の報告書を見つけて入手する", "c": 0, "q": false, "e": "Locate and obtain the Rostekhnadzor report on the facility beneath the mountain"}, {"d": "バンカーへ直接入れるトンネルの地図を見つけて入手する", "c": 0, "q": true, "e": "Locate and obtain a tunnel map providing direct access to the bunker"}, {"d": "報告書を渡す", "c": 0, "q": false, "e": "Hand over the report"}, {"d": "施設に関する TerraGroup の内部データを見つけて入手する", "c": 0, "q": false, "e": "Locate and obtain the internal TerraGroup data on the facility"}, {"d": "データを渡す", "c": 0, "q": false, "e": "Hand over the data"}], "i": [], "r": {"s": [], "i": [["ルーブル紙幣", 400000], ["Grizzly 応急処置キット", 2], ["サーヴ12 フィールド サージカルキット", 2]], "u": [], "t": [], "c": [], "z": ["ロケーション選択に End of the Line が追加される"]}},
+{"id": "wiki-junction-station", "n": "Junction Station", "e": "Junction Station", "t": "ragman", "tn": "Ragman", "m": ["End of the Line"], "l": 0, "x": 28000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Junction_Station", "p": [["wiki-the-guiding-hand-invitation", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "レイド内で NODE-3 物流拠点の送り状を見つける", "c": 0, "q": false, "e": "Find the item in raid: NODE-3 logistics hub invoices"}, {"d": "見つけたアイテムを渡す", "c": 0, "q": false, "e": "Hand over the found items"}], "i": [], "r": {"s": [], "i": [["ルーブル紙幣", 275000], ["Gruppa 99 T30 バックパック (ブラック)", 1]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-peace-begins-with-me", "n": "Peace Begins with Me", "e": "Peace Begins with Me", "t": "peacekeeper", "tn": "Peacekeeper", "m": ["Customs", "Ground Zero", "Interchange", "Lighthouse", "Shoreline", "Streets of Tarkov", "Woods"], "l": 0, "x": 8000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Peace_Begins_with_Me", "p": [], "q": [], "g": false, "pr": false, "nt": "PvPシーズンモードでのみ受注可能", "tag": "シーズン限定", "a": [], "o": [{"d": "Ground Zero、Interchange、Streets of Tarkov、Customs、Woods、Shoreline、Lighthouse のいずれかで Scav を5体キルする", "c": 0, "q": false, "e": "Eliminate 5 Scavs on Ground Zero, Interchange, Streets of Tarkov, Customs, Woods, Shoreline or Lighthouse"}, {"d": "UNTAR の隊員を攻撃しない", "c": 0, "q": false, "e": "Do not attack UNTAR officers"}], "i": [], "r": {"s": [], "i": [["ユーロ紙幣", 150], ["M4A1 5.56x45 アサルトライフル", 1], ["AR-15 5.56x45 Colt STANAG 30-round magazine", 3], ["5.56x45mm M855", 120]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-lay-the-cable", "n": "Lay the Cable", "e": "Lay the Cable", "t": "peacekeeper", "tn": "Peacekeeper", "m": ["Customs", "Interchange"], "l": 0, "x": 13000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Lay_the_Cable", "p": [["wiki-peace-begins-with-me", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "PvPシーズンモードでのみ受注可能", "tag": "シーズン限定", "a": [], "o": [{"d": "Interchange の Customs 行きトランジットにある Ural トラック近くの机に、「電子機器」または「エネルギー関連」カテゴリのアイテムを隠す", "c": 0, "q": false, "e": "Stash any Electronics or Energy Elements item at the tables near the Ural truck at the Customs transit on Interchange"}, {"d": "Interchange の ULTRA モール南側にある UNTAR キャンプの保管場所に、「電子機器」または「エネルギー関連」カテゴリのアイテムを隠す", "c": 0, "q": false, "e": "Stash any Electronics or Energy Elements item in the storage area of the UNTAR camp south of ULTRA mall on Interchange"}, {"d": "Customs の UN Checkpoint 脱出地点に、「電子機器」または「エネルギー関連」カテゴリのアイテムを隠す", "c": 0, "q": false, "e": "Stash any Electronics or Energy Elements item at the UN Checkpoint extract on Customs"}, {"d": "Customs の新ガソリンスタンドを見下ろす UNTAR 監視所の小屋に、「電子機器」または「エネルギー関連」カテゴリのアイテムを隠す", "c": 0, "q": false, "e": "Stash any Electronics or Energy Elements item in the shack at the UNTAR observation post above new gas station on Customs"}, {"d": "UNTAR の隊員を攻撃しない", "c": 0, "q": false, "e": "Do not attack UNTAR officers"}], "i": [], "r": {"s": [], "i": [["ユーロ紙幣", 750], ["ダン ジャキール ウィスキー", 2], ["Salewa ファーストエイドキット", 2]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-rerouting", "n": "Rerouting...", "e": "Rerouting...", "t": "peacekeeper", "tn": "Peacekeeper", "m": ["Woods"], "l": 0, "x": 14000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Rerouting...", "p": [["wiki-lay-the-cable", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "PvPシーズンモードでのみ受注可能", "tag": "シーズン限定", "a": [], "o": [{"d": "Woods で UNTAR 機動部隊の情報報告書を見つけて入手する", "c": 0, "q": false, "e": "Locate and obtain the UNTAR mobile unit's intelligence reports on Woods"}, {"d": "アイテムを渡す", "c": 0, "q": false, "e": "Hand over the item"}, {"d": "Woods で任意のターゲットを10体キルする", "c": 0, "q": false, "e": "Eliminate any 10 targets on Woods"}, {"d": "UNTAR の隊員を攻撃しない", "c": 0, "q": false, "e": "Do not attack UNTAR officers"}], "i": [], "r": {"s": [], "i": [["ユーロ紙幣", 1050], ["M67 ハンドグレネード", 5], ["M18 スモークグレネード (Green)", 3], ["ドキュメントの入ったブリーフケース (Season 2)", 1]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-decapitate-the-hydra", "n": "Decapitate the Hydra", "e": "Decapitate the Hydra", "t": "peacekeeper", "tn": "Peacekeeper", "m": [], "l": 0, "x": 35000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Decapitate_the_Hydra", "p": [["wiki-rerouting", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "PvPシーズンモードでのみ受注可能", "tag": "シーズン限定", "a": [], "o": [{"d": "任意のボスを3体見つけて無力化する", "c": 0, "q": false, "e": "Locate and Neutralize any 3 Bosses"}], "i": [], "r": {"s": [], "i": [["Interceptor OTV ボディアーマー (UCP)", 2]], "u": [["Peacekeeper", 1, "AFAK ファーストエイドキット"], ["Peacekeeper", 1, "サーヴ12 フィールド サージカルキット"]], "t": [], "c": [], "z": []}},
+{"id": "wiki-in-and-out", "n": "In and Out", "e": "In and Out", "t": "peacekeeper", "tn": "Peacekeeper", "m": ["Reserve"], "l": 0, "x": 35000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/In_and_Out_%28UNTAR_Control%29", "p": [["wiki-rerouting", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "PvPシーズンモードでのみ受注可能", "tag": "シーズン限定", "a": [], "o": [{"d": "Reserve の PSP 倉庫の間にあるロッカーに RB-PSP1 または RB-PSP2 の鍵を隠す", "c": 0, "q": false, "e": "Stash an RB-PSP1 key or RB-PSP2 key in the lockers between the PSP Warehouse on Reserve"}, {"d": "Reserve の PSV2 倉庫近くの黄色いフォークリフトに RB-PSV1 または RB-PSV2 の鍵を隠す", "c": 0, "q": false, "e": "Stash an RB-PSV1 key or RB-PSV2 key in the yellow forklift near the PSV2 Warehouse on Reserve"}, {"d": "Reserve から Exit to Woods で生還して脱出する", "c": 0, "q": false, "e": "Survive and extract from Reserve through the Exit to Woods"}], "i": [], "r": {"s": [], "i": [["HighCom Trooper TFO ボディアーマー (マルチカム)", 2]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-full-disclosure", "n": "Full Disclosure", "e": "Full Disclosure", "t": "peacekeeper", "tn": "Peacekeeper", "m": [], "l": 0, "x": 35000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Full_Disclosure", "p": [["wiki-decapitate-the-hydra", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "PvPシーズンモードでのみ受注可能", "tag": "シーズン限定", "a": [], "o": [{"d": "レイド内で UNTAR と関係のない Scav の武器を10個見つけて渡す", "c": 0, "q": false, "e": "Find 10 Scav weapons not associated with UNTAR in raid, hand over"}, {"d": "レイド内で UNTAR と関係のない Scav のボディアーマーを10個見つけて渡す", "c": 0, "q": false, "e": "Find 10 Scav body armors not associated with UNTAR in raid, hand over"}, {"d": "レイド内で UNTAR と関係のない Scav のバックパックを10個見つけて渡す", "c": 0, "q": false, "e": "Find 10 Scav backpacks not associated with UNTAR in raid, hand over"}, {"d": "レイド内で UNTAR と関係のない Scav のチェストリグまたはプレートキャリアを10個見つけて渡す", "c": 0, "q": false, "e": "Find 10 Scav chest rigs or plate carriers not associated with UNTAR in raid, hand over"}, {"d": "レイド内でフェイスマスクを10個見つけて渡す", "c": 0, "q": false, "e": "Find 10 face masks in raid, hand over"}], "i": [], "r": {"s": [], "i": [["ユーロ紙幣", 1893], ["TerraGroup Labs アクセスキーカード", 2]], "u": [["Peacekeeper", 2, "GIAT FAMAS G2 5.56x45 assault rifle"], ["Peacekeeper", 1, "プロピタルの注射器"]], "t": [], "c": [], "z": []}},
+{"id": "wiki-christmas-dinner-2026", "n": "Christmas Dinner (2026)", "e": "Christmas Dinner (2026)", "t": "prapor", "tn": "Prapor", "m": [], "l": 0, "x": 10000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Christmas_Dinner_%282026%29", "p": [], "q": [], "g": false, "pr": false, "nt": "期間限定のクリスマスイベント", "tag": "イベント", "a": [], "o": [{"d": "レイド内で見つけた ソルティドッグ ビーフソーセージ を5個渡す(シーズンでは2個)", "c": 0, "q": false, "e": "Hand over 5 (2 in PvP S) found in raid items: Salty Dog beef sausage"}, {"d": "レイド内で見つけた グリーンピースの缶詰 を5個渡す(シーズンでは2個)", "c": 0, "q": false, "e": "Hand over 5 (2 in PvP S) found in raid items: Can of green peas"}, {"d": "レイド内で見つけた デビルドッグ マヨネーズ を5個渡す(シーズンでは1個)", "c": 0, "q": false, "e": "Hand over 5 (1 in PvP S) found in raid items: Jar of DevilDog mayo"}, {"d": "レイド内で見つけた タルコフスカヤ ウォッカ を1個渡す(シーズンでは1個)", "c": 0, "q": false, "e": "Hand over 1 (1 in PvP S) found in raid items: Bottle of Tarkovskaya vodka"}, {"d": "レイド内で見つけた ダン ジャキール ウィスキー を1個渡す(シーズンでは1個)", "c": 0, "q": false, "e": "Hand over 1 (1 in PvP S) found in raid items: Bottle of Dan Jackiel whiskey"}, {"d": "レイド内で見つけた ピクルスの瓶詰め を3個渡す(シーズンでは1個)", "c": 0, "q": false, "e": "Hand over 3 (1 in PvP S) found in raid items: Jar of pickles"}], "i": [["ソルティドッグ ビーフソーセージ", 1, 5, true], ["グリーンピースの缶詰", 1, 5, true], ["デビルドッグ マヨネーズ", 1, 5, true], ["タルコフスカヤ ウォッカ", 1, 1, true], ["ダン ジャキール ウィスキー", 1, 1, true], ["ピクルスの瓶詰め", 1, 3, true]], "r": {"s": [], "i": [["ルーブル紙幣", 165000], ["6B45 アーマーリグ(汎用)", 3], ["ASh-12 12.7x55 アサルトライフル", 1], ["ASh-12 12.7x55 20-round magazine", 3], ["12.7x55mm PS12B (10 pcs)", 7]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-to-the-light-trust-but-verify", "n": "To the Light - Trust but Verify", "e": "To the Light - Trust but Verify", "t": "mechanic", "tn": "Mechanic", "m": ["The Lab"], "l": 0, "x": 35000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Trust_but_Verify", "p": [], "q": [], "g": false, "pr": false, "nt": "Therapist、Skier、Peacekeeper、Mechanic、Ragman、Jaeger がすべて LL3 以上。ストーリーチャプター「Tour」で Terminal の状況を知ったあと、Mechanic に Lightkeeper と組めるか尋ねる", "tag": "", "a": [], "o": [{"d": "The Lab の武器試験場近くのサーバー室に、偽データの入ったハードドライブを隠す(1レイド内)", "c": 0, "q": false, "e": "Stash the Hard drive with false data in the server room near the weapon testing area in The Lab (In one raid)"}, {"d": "その後、Ventilation Shaft から脱出する", "c": 0, "q": true, "e": "After that, extract through the Ventilation Shaft"}, {"d": "The Lab から Ventilation Shaft で脱出する(1レイド内)", "c": 0, "q": false, "e": "Extract from The Lab through the Ventilation Shaft (In one raid)"}], "i": [], "r": {"s": [], "i": [["ルーブル紙幣", 300000], ["TerraGroup Labs アクセスキーカード", 2]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-to-the-light-false-call", "n": "To the Light - False Call", "e": "To the Light - False Call", "t": "mechanic", "tn": "Mechanic", "m": ["Customs"], "l": 0, "x": 30000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_False_Call", "p": [["wiki-to-the-light-trust-but-verify", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "Customs で 21:00〜06:00 の間に Scav を5体キルする(1レイド内)", "c": 0, "q": false, "e": "Eliminate 5 Scavs during 21:00-06:00 on Customs (In one raid)"}, {"d": "Customs で 21:00〜06:00 の間に PMC を1人キルする(1レイド内)", "c": 0, "q": false, "e": "Eliminate 1 PMC operative during 21:00-06:00 on Customs (In one raid)"}, {"d": "Customs の橋の近くにあるコンビニのエアコン室外機に Wi-Fi カメラを隠す(1レイド内)", "c": 0, "q": false, "e": "Hide a Wi-Fi camera at the AC unit at the convenience store near the bridge on Customs (In one raid)"}, {"d": "Customs の Shoreline 行きトランジットで黄色の信号弾を打ち上げる(1レイド内)", "c": 0, "q": false, "e": "Launch a yellow signal flare at the Shoreline transit on Customs (In one raid)"}], "i": [], "r": {"s": [], "i": [], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-to-the-light-someone-called", "n": "To the Light - Someone Called?", "e": "To the Light - Someone Called?", "t": "mechanic", "tn": "Mechanic", "m": ["Customs"], "l": 0, "x": 10000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Someone_Called%3F", "p": [["wiki-to-the-light-false-call", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "ハイドアウトに戻る", "c": 0, "q": false, "e": "Return to the Hideout"}], "i": [], "r": {"s": [], "i": [["ルーブル紙幣", 300000], ["TDI KRISS ヴェクター Gen.2 9x19 サブマシンガン", 1], ["Glock 9x19 17-round magazine", 3], ["9x19mm AP 6.3 弾薬パック (50発)", 2], ["RSP-30 リアクティブシグナルカートリッジ (Red)", 3]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-to-the-light-clip-their-wings", "n": "To the Light - Clip Their Wings", "e": "To the Light - Clip Their Wings", "t": "mechanic", "tn": "Mechanic", "m": ["Woods", "Customs", "Shoreline"], "l": 0, "x": 45000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Clip_Their_Wings", "p": [["wiki-to-the-light-false-call", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "Woods の山の気象観測所にシグナルジャマーを設置する(1レイド内)", "c": 0, "q": false, "e": "Plant a Signal jammer at the weather station on the mountain on Woods (In one raid)"}, {"d": "Woods の製材所の警備小屋にシグナルジャマーを設置する(1レイド内)", "c": 0, "q": false, "e": "Plant a Signal jammer at the sawmill guardhouse on Woods (In one raid)"}, {"d": "Woods から Customs へのトランジットを使う(1レイド内)", "c": 0, "q": false, "e": "Use the transit from Woods to Customs (In one raid)"}, {"d": "Customs の道路沿いの建設現場2階にシグナルジャマーを設置する(1レイド内)", "c": 0, "q": false, "e": "Plant a Signal jammer on the second floor of the roadside construction site on Customs (In one raid)"}, {"d": "Customs から Shoreline へのトランジットを使う(1レイド内)", "c": 0, "q": false, "e": "Use the transit from Customs to Shoreline (In one raid)"}, {"d": "Shoreline の Health Resort 管理棟2階の資料室にシグナルジャマーを設置する(1レイド内)", "c": 0, "q": false, "e": "Plant a Signal jammer at the second floor archives in the Health Resort admin building on Shoreline (In one raid)"}], "i": [], "r": {"s": [], "i": [], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-to-the-light-fallen-bird", "n": "To the Light - Fallen Bird", "e": "To the Light - Fallen Bird", "t": "mechanic", "tn": "Mechanic", "m": [], "l": 0, "x": 10000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Fallen_Bird", "p": [["wiki-to-the-light-clip-their-wings", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "ハイドアウトに戻る", "c": 0, "q": false, "e": "Return to the Hideout"}], "i": [], "r": {"s": [], "i": [["ルーブル紙幣", 500000], ["FN SCAR-H 7.62x51 アサルトライフル (FDE)", 1], ["FN SCAR-H 7.62x51 20-round magazine (FDE)", 3], ["7.62x51mm M62 Tracer ammo pack (20 pcs)", 4]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-to-the-light-dangerous-ambitions", "n": "To the Light - Dangerous Ambitions", "e": "To the Light - Dangerous Ambitions", "t": "mechanic", "tn": "Mechanic", "m": [], "l": 0, "x": 10000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Dangerous_Ambitions", "p": [["wiki-to-the-light-fallen-bird", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "Lightkeeper のアミュレットを Peacekeeper に渡す", "c": 0, "q": false, "e": "Hand over the Amulet from Lightkeeper to Peacekeeper"}], "i": [], "r": {"s": [], "i": [["ルーブル紙幣", 100000]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-to-the-light-bite-the-dust", "n": "To the Light - Bite the Dust", "e": "To the Light - Bite the Dust", "t": "peacekeeper", "tn": "Peacekeeper", "m": [], "l": 0, "x": 10000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Bite_the_Dust", "p": [["wiki-to-the-light-fallen-bird", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "妨害の黒幕を示す証拠を渡す", "c": 0, "q": false, "e": "Hand over the evidence implicating the person behind the disruptions"}], "i": [], "r": {"s": [], "i": [["ドル紙幣", 1000], ["TerraGroup の \"ブルーフォルダー\"", 1]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-to-the-light-a-time-to-throw-stones", "n": "To the Light - A Time to Throw Stones", "e": "To the Light - A Time to Throw Stones", "t": "mechanic", "tn": "Mechanic", "m": ["The Lab"], "l": 0, "x": 55000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_A_Time_to_Throw_Stones", "p": [["wiki-to-the-light-bite-the-dust", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "The Lab で1レイド内に PMC を2人キルする", "c": 0, "q": false, "e": "Eliminate 2 PMC operatives within one raid in The Lab"}], "i": [], "r": {"s": [], "i": [], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-to-the-light-a-time-to-gather-stones", "n": "To the Light - A Time to Gather Stones", "e": "To the Light - A Time to Gather Stones", "t": "mechanic", "tn": "Mechanic", "m": [], "l": 0, "x": 25000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_A_Time_to_Gather_Stones", "p": [["wiki-to-the-light-a-time-to-throw-stones", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "レイド内で見つけた PMC のドッグタグ(レベル30以上)を2個渡す", "c": 0, "q": false, "e": "Hand over 2 found in raid PMC dogtags (Level 30 or higher)"}], "i": [["PMC のドッグタグ(レベル30以上)", 1, 2, true]], "r": {"s": [], "i": [["ビットコインの金貨", 3], ["ウェポンリペアキット", 1], ["アーマーリペアキット", 1]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-to-the-light-the-other-side", "n": "To the Light - The Other Side", "e": "To the Light - The Other Side", "t": "mechanic", "tn": "Mechanic", "m": ["Reserve", "Streets of Tarkov", "Customs"], "l": 0, "x": 65000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_The_Other_Side", "p": [["wiki-to-the-light-a-time-to-gather-stones", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "Reserve のいずれかのマークド部屋に TerraGroup の「ブルーフォルダー」を隠す", "c": 0, "q": false, "e": "Stash the TerraGroup \"Blue Folders\" materials in any marked room on Reserve"}, {"d": "Streets of Tarkov のいずれかのマークド部屋に TerraGroup の「ブルーフォルダー」を隠す", "c": 0, "q": false, "e": "Stash the TerraGroup \"Blue Folders\" materials in any marked room on Streets of Tarkov"}, {"d": "Customs のいずれかのマークド部屋に TerraGroup の「ブルーフォルダー」を隠す", "c": 0, "q": false, "e": "Stash the TerraGroup \"Blue Folders\" materials in any marked room on Customs"}], "i": [], "r": {"s": [["Lightkeeper", 0.01]], "i": [["ルーブル紙幣", 300000], ["SWORD International Mk-18 .338 LM マークスマンライフル", 1], ["Mk-18 .338 LM 10-round magazine", 3], [".338 Lapua Magnum FMJ ammo pack (20 pcs)", 2]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-to-the-light-getting-acquainted", "n": "To the Light - Getting Acquainted", "e": "To the Light - Getting Acquainted", "t": "mechanic", "tn": "Mechanic", "m": ["Lighthouse"], "l": 0, "x": 32000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Getting_Acquainted", "p": [["wiki-to-the-light-the-other-side", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "Lighthouse で V3 フラッシュドライブを入手する", "c": 0, "q": false, "e": "Obtain the V3 Flash drive on Lighthouse"}, {"d": "V3 フラッシュドライブで無線送信機を書き換える", "c": 0, "q": false, "e": "Reflash the Radio transmitter using the V3 Flash drive"}, {"d": "フラッシュドライブを渡す", "c": 0, "q": false, "e": "Hand over the flash drive"}, {"d": "灯台の建物を訪れる", "c": 0, "q": false, "e": "Visit the Lighthouse building"}], "i": [], "r": {"s": [], "i": [], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-make-amends-buyout", "n": "Make Amends - Buyout", "e": "Make Amends - Buyout", "t": "mechanic", "tn": "Mechanic", "m": [], "l": 0, "x": 0, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Make_Amends_-_Buyout", "p": [], "q": [], "g": false, "pr": false, "nt": "デジタルセキュア DSP 無線送信機の暗号化が1度目に解除されたとき", "tag": "", "a": [], "o": [{"d": "Mechanic に 1,000,000 ルーブルを渡す", "c": 0, "q": false, "e": "Hand over 1,000,000 RUB to Mechanic"}], "i": [], "r": {"s": [["Lightkeeper", 0.01]], "i": [], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-make-amends-equipment", "n": "Make Amends - Equipment", "e": "Make Amends - Equipment", "t": "mechanic", "tn": "Mechanic", "m": [], "l": 0, "x": 0, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Make_Amends_-_Equipment", "p": [["wiki-make-amends-buyout", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "レイド内で見つけた SVDS スナイパーライフルを4挺渡す", "c": 0, "q": false, "e": "Hand over the 4 found in raid SVDS sniper rifles"}], "i": [["SVDS 7.62x54R スナイパーライフル", 1, 4, true]], "r": {"s": [["Lightkeeper", 0.01]], "i": [], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-make-amends-security", "n": "Make Amends - Security", "e": "Make Amends - Security", "t": "mechanic", "tn": "Mechanic", "m": ["Lighthouse"], "l": 0, "x": 0, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Make_Amends_-_Security", "p": [], "q": [], "g": false, "pr": false, "nt": "デジタルセキュア DSP 無線送信機の暗号化が2度目に解除されたとき", "tag": "", "a": [], "o": [{"d": "Lighthouse の水処理施設へ続く南の橋にある黄色いバスに Wi-Fi カメラを設置する", "c": 0, "q": false, "e": "Place a WI-FI Camera at the yellow bus on the southern bridge approaching the water treatment plant on Lighthouse"}, {"d": "Lighthouse の水処理施設南東部の黄色いブルドーザーに Wi-Fi カメラを設置する", "c": 0, "q": false, "e": "Place a WI-FI Camera at the yellow bulldozer in the south-eastern part of the water treatment plant on Lighthouse"}, {"d": "Lighthouse の水処理施設西部の警察トラックに Wi-Fi カメラを設置する", "c": 0, "q": false, "e": "Place a WI-FI Camera at the police truck in the western part of the water treatment plant on Lighthouse"}, {"d": "Lighthouse の水処理施設北部の工業区画近くの軍用トラックに Wi-Fi カメラを設置する", "c": 0, "q": false, "e": "Place a WI-FI Camera at the army truck near the industrial zone in the northern part of the water treatment plant on Lighthouse"}], "i": [], "r": {"s": [["Lightkeeper", 0.01]], "i": [], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-make-amends-sweep-up", "n": "Make Amends - Sweep Up", "e": "Make Amends - Sweep Up", "t": "mechanic", "tn": "Mechanic", "m": ["Reserve"], "l": 0, "x": 0, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Make_Amends_-_Sweep_Up", "p": [["wiki-make-amends-security", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "Reserve で Raider を25体キルする", "c": 0, "q": false, "e": "Eliminate 25 Raiders on Reserve"}], "i": [], "r": {"s": [["Lightkeeper", 0.01]], "i": [], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-make-amends-software", "n": "Make Amends - Software", "e": "Make Amends - Software", "t": "mechanic", "tn": "Mechanic", "m": [], "l": 0, "x": 0, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Make_Amends_-_Software", "p": [], "q": [], "g": false, "pr": false, "nt": "デジタルセキュア DSP 無線送信機の暗号化が3度目に解除されたとき", "tag": "", "a": [], "o": [{"d": "レイド内で見つけた「暗号化された USB フラッシュドライブ」を15個渡す", "c": 0, "q": false, "e": "Hand over 15 found in raid Secure Flash drives"}], "i": [["暗号化された USB フラッシュドライブ", 1, 15, true]], "r": {"s": [["Lightkeeper", 0.01]], "i": [], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-make-amends-quarantine", "n": "Make Amends - Quarantine", "e": "Make Amends - Quarantine", "t": "mechanic", "tn": "Mechanic", "m": ["The Lab"], "l": 0, "x": 0, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Make_Amends_-_Quarantine", "p": [["wiki-make-amends-software", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "The Lab の隔離区域内に Wi-Fi カメラを設置する", "c": 0, "q": false, "e": "Place a WI-FI Camera inside the quarantine zone in The Lab"}], "i": [], "r": {"s": [["Lightkeeper", 0.01]], "i": [], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-make-amends", "n": "Make Amends", "e": "Make Amends", "t": "mechanic", "tn": "Mechanic", "m": ["Lighthouse"], "l": 0, "x": 0, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Make_Amends", "p": [], "q": [], "g": false, "pr": false, "nt": "Make Amends - Equipment、Sweep Up、Quarantine のいずれかを完了する", "tag": "", "a": [], "o": [{"d": "Lighthouse で V3 フラッシュドライブを入手する", "c": 0, "q": false, "e": "Obtain the V3 Flash drive on Lighthouse"}, {"d": "無線送信機を書き換える", "c": 0, "q": false, "e": "Reflash the Radio transmitter"}, {"d": "Mechanic にフラッシュドライブを渡す", "c": 0, "q": false, "e": "Hand over the flash drive to Mechanic"}, {"d": "灯台の建物を訪れる", "c": 0, "q": false, "e": "Visit the Lighthouse building"}], "i": [], "r": {"s": [["Mechanic", 0.01]], "i": [], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-pay-the-fare", "n": "Pay the Fare!", "e": "Pay the Fare!", "t": "ragman", "tn": "Ragman", "m": [], "l": 0, "x": 30000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Pay_the_Fare%21", "p": [], "q": [], "g": false, "pr": false, "nt": "ストーリーチャプター「Boreas」で、Icebreaker への移動手段が見つかったと Mechanic に伝える", "tag": "", "a": [], "o": [{"d": "レイド内で パイプグリップレンチ を見つける", "c": 0, "q": false, "e": "Find the item in raid: Pipe grip wrench"}, {"d": "アイテムを渡す", "c": 0, "q": false, "e": "Hand over the item"}, {"d": "レイド内で ラチェットレンチ を見つける", "c": 0, "q": false, "e": "Find the item in raid: Ratchet wrench"}, {"d": "アイテムを渡す", "c": 0, "q": false, "e": "Hand over the item"}, {"d": "レイド内で 電動ドリル を見つける", "c": 0, "q": false, "e": "Find the item in raid: Electric drill"}, {"d": "アイテムを渡す", "c": 0, "q": false, "e": "Hand over the item"}], "i": [["パイプグリップレンチ", 1, 1, true], ["ラチェットレンチ", 1, 1, true], ["電動ドリル", 1, 1, true]], "r": {"s": [], "i": [["Sudak-Tudak 海上修理キット", 5]], "u": [], "t": [], "c": [], "z": ["Sudak-Tudak 船舶修理キットが報酬のデイリータスク +1"]}},
+{"id": "wiki-new-beginning-prestige-5", "n": "New Beginning (Prestige 5)", "e": "New Beginning (Prestige 5)", "t": "ragman", "tn": "Ragman", "m": ["Customs", "Interchange", "Streets of Tarkov", "The Lab"], "l": 0, "x": 11000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/New_Beginning_%28Prestige_5%29", "p": [], "q": [], "g": false, "pr": true, "nt": "", "tag": "", "a": [], "o": [{"d": "PMC を45人キルする", "c": 0, "q": false, "e": "Eliminate 45 PMC operatives"}, {"d": "Rogue を100体キルする", "c": 0, "q": false, "e": "Eliminate 100 Rogues"}, {"d": "任意のボスをキルする", "c": 0, "q": false, "e": "Eliminate any boss"}, {"d": "The Lab から生還して脱出する", "c": 0, "q": false, "e": "Survive and extract from The Lab"}, {"d": "Streets of Tarkov から Interchange へのトランジットを使う", "c": 0, "q": false, "e": "Use the transit from Streets of Tarkov to Interchange"}, {"d": "Interchange から Customs へのトランジットを使う", "c": 0, "q": false, "e": "Use the transit from Interchange to Customs"}, {"d": "Customs から生還して脱出する", "c": 0, "q": false, "e": "Survive and extract from Customs"}, {"d": "レイド内で見つけた BEAR オペレーター のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: BEAR operative figurine"}, {"d": "レイド内で見つけた 政治家 Mutkevich のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: Politician Mutkevich figurine"}, {"d": "レイド内で見つけた Killa のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: Killa figurine"}, {"d": "レイド内で見つけた Reshala のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: Reshala figurine"}, {"d": "レイド内で見つけた Ryzhy のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: Ryzhy figurine"}, {"d": "レイド内で見つけた Scav のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: Scav figurine"}, {"d": "レイド内で見つけた Tagilla のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: Tagilla figurine"}, {"d": "レイド内で見つけた USEC オペレーター のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: USEC operative figurine"}, {"d": "レイド内で見つけた カルティスト のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: Cultist figurine"}, {"d": "レイド内で見つけた Den のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: Den figurine"}], "i": [["BEAR オペレーター のフィギュア", 1, 1, true], ["政治家 Mutkevich のフィギュア", 1, 1, true], ["Killa のフィギュア", 1, 1, true], ["Reshala のフィギュア", 1, 1, true], ["Ryzhy のフィギュア", 1, 1, true], ["Scav のフィギュア", 1, 1, true], ["Tagilla のフィギュア", 1, 1, true], ["USEC オペレーター のフィギュア", 1, 1, true], ["カルティスト のフィギュア", 1, 1, true], ["Den のフィギュア", 1, 1, true]], "r": {"s": [["Ragman", 0.1]], "i": [["ルーブル紙幣", 3000000], ["ビットコインの金貨", 3]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-new-beginning-prestige-6", "n": "New Beginning (Prestige 6)", "e": "New Beginning (Prestige 6)", "t": "ragman", "tn": "Ragman", "m": ["Customs", "Interchange", "Reserve", "Streets of Tarkov", "The Lab"], "l": 0, "x": 11000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/New_Beginning_%28Prestige_6%29", "p": [], "q": [], "g": false, "pr": true, "nt": "", "tag": "", "a": [], "o": [{"d": "PMC を50人キルする", "c": 0, "q": false, "e": "Eliminate 50 PMC operatives"}, {"d": "Rogue を100体キルする", "c": 0, "q": false, "e": "Eliminate 100 Rogues"}, {"d": "任意のボスを見つけ、ヘッドショットで無力化する", "c": 0, "q": false, "e": "Locate and neutralize any Boss with a headshot"}, {"d": "フードをかぶった男を5人キルする", "c": 0, "q": false, "e": "Eliminate 5 hooded men"}, {"d": "The Lab から生還して脱出する", "c": 0, "q": false, "e": "Survive and extract from The Lab"}, {"d": "Streets of Tarkov から Interchange へのトランジットを使う", "c": 0, "q": false, "e": "Use the transit from Streets of Tarkov to Interchange"}, {"d": "Interchange から Customs へのトランジットを使う", "c": 0, "q": false, "e": "Use the transit from Interchange to Customs"}, {"d": "Customs から Reserve へのトランジットを使う", "c": 0, "q": false, "e": "Use the transit from Customs to Reserve"}, {"d": "Reserve から生還して脱出する", "c": 0, "q": false, "e": "Survive and extract from Reserve"}, {"d": "レイド内で見つけた BEAR オペレーター のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: BEAR operative figurine"}, {"d": "レイド内で見つけた 政治家 Mutkevich のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: Politician Mutkevich figurine"}, {"d": "レイド内で見つけた Killa のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: Killa figurine"}, {"d": "レイド内で見つけた Reshala のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: Reshala figurine"}, {"d": "レイド内で見つけた Ryzhy のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: Ryzhy figurine"}, {"d": "レイド内で見つけた Scav のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: Scav figurine"}, {"d": "レイド内で見つけた Tagilla のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: Tagilla figurine"}, {"d": "レイド内で見つけた USEC オペレーター のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: USEC operative figurine"}, {"d": "レイド内で見つけた カルティスト のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: Cultist figurine"}, {"d": "レイド内で見つけた Den のフィギュアを渡す", "c": 0, "q": false, "e": "Hand over the found in raid item: Den figurine"}], "i": [["BEAR オペレーター のフィギュア", 1, 1, true], ["政治家 Mutkevich のフィギュア", 1, 1, true], ["Killa のフィギュア", 1, 1, true], ["Reshala のフィギュア", 1, 1, true], ["Ryzhy のフィギュア", 1, 1, true], ["Scav のフィギュア", 1, 1, true], ["Tagilla のフィギュア", 1, 1, true], ["USEC オペレーター のフィギュア", 1, 1, true], ["カルティスト のフィギュア", 1, 1, true], ["Den のフィギュア", 1, 1, true]], "r": {"s": [["Ragman", 0.1]], "i": [["ルーブル紙幣", 3000000], ["ビットコインの金貨", 3]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-cut-down-to-the-root", "n": "Cut Down to the Root", "e": "Cut Down to the Root", "t": "jaeger", "tn": "Jaeger", "m": ["Lighthouse"], "l": 0, "x": 30000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Cut_Down_to_the_Root", "p": [["6a763f35ce9a947b4d0918b6", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": ["wiki-preserve-a-valuable-piece"], "o": [{"d": "Lighthouse で Rogue を15体キルする", "c": 0, "q": false, "e": "Eliminate 15 Rogues on Lighthouse"}], "i": [], "r": {"s": [], "i": [["ルーブル紙幣", 450000], ["S I C C ポーチ", 1], ["ビットコインの金貨", 2]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-preserve-a-valuable-piece", "n": "Preserve a Valuable Piece", "e": "Preserve a Valuable Piece", "t": "lightkeeper", "tn": "Lightkeeper", "m": ["Lighthouse"], "l": 0, "x": 40000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Preserve_a_Valuable_Piece", "p": [["wiki-cut-down-to-the-root", ["active"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": ["wiki-cut-down-to-the-root"], "o": [{"d": "Lighthouse で PMC を7人キルする", "c": 0, "q": false, "e": "Eliminate 7 PMC operatives on Lighthouse"}], "i": [], "r": {"s": [], "i": [["Substation marked key", 1]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-honest-review", "n": "Honest Review", "e": "Honest Review", "t": "btr-driver", "tn": "BTR 運転手", "m": ["Lighthouse"], "l": 0, "x": 15000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Honest_Review", "p": [], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "Lighthouse の村の交差点を偵察する", "c": 0, "q": false, "e": "Scout the intersection at the village on Lighthouse"}, {"d": "Lighthouse の幹線道路にある UN 検問所を偵察する", "c": 0, "q": false, "e": "Scout the UN checkpoint at the main road on Lighthouse"}, {"d": "Lighthouse の水処理施設で、2つの本館の間にある駐車場を偵察する", "c": 0, "q": false, "e": "Scout the parking between the two main buildings at the water treatment plant on Lighthouse"}, {"d": "BTR 運転手に感想を伝える", "c": 0, "q": false, "e": "Share your feedback with the BTR Driver"}], "i": [], "r": {"s": [], "i": [], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-i-m-something-of-a-btr-myself", "n": "I'm Something of a BTR Myself", "e": "I'm Something of a BTR Myself", "t": "btr-driver", "tn": "BTR 運転手", "m": ["Lighthouse"], "l": 0, "x": 30000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/I%27m_Something_of_a_BTR_Myself", "p": [["wiki-honest-review", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "", "tag": "", "a": [], "o": [{"d": "Lighthouse で 7.62x54R 口径の武器を使い Scav を15体キルする", "c": 0, "q": false, "e": "Eliminate 15 Scavs with any 7.62x54R caliber weapon on Lighthouse"}, {"d": "BTR 運転手に報告する", "c": 0, "q": false, "e": "Report back to the BTR Driver"}], "i": [], "r": {"s": [], "i": [["VPX フラッシュストレージモジュール", 2], ["Virtex プログラマブルプロセッサ", 2], ["ミリタリーフラッシュドライブ", 2]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-reshaping-the-market", "n": "Reshaping the Market", "e": "Reshaping the Market", "t": "peacekeeper", "tn": "Peacekeeper", "m": [], "l": 0, "x": 0, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Reshaping_the_Market", "p": [], "q": [], "g": false, "pr": false, "nt": "PvPシーズンモードでのみ受注可能。全プレイヤー共同の納品タスク", "tag": "シーズン限定", "a": [], "o": [{"d": "携行燃料タンク(残量100%)を渡す", "c": 0, "q": false, "e": "Hand over the item: Expeditionary fuel tank (100% resource)"}, {"d": "金属製燃料タンク(残量100%)を渡す", "c": 0, "q": false, "e": "Hand over the item: Metal fuel tank (100% resource)"}], "i": [], "r": {"s": [], "i": [], "u": [], "t": [], "c": [], "z": ["シーズンモードの全プレイヤーにフリーマーケットが解放される", "実績「Peace Market」が解放される"]}},
+{"id": "wiki-undesirable-elements", "n": "Undesirable Elements", "e": "Undesirable Elements", "t": "peacekeeper", "tn": "Peacekeeper", "m": [], "l": 0, "x": 3000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Undesirable_Elements", "p": [["wiki-peace-begins-with-me", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "PvPシーズンモードでのみ受注可能。Twitch の Escape from Tarkov カテゴリの配信を15分視聴する", "tag": "シーズン限定イベント", "a": [], "o": [{"d": "5.56x45 口径の武器を使い Scav を30体キルする", "c": 0, "q": false, "e": "Eliminate 30 Scavs while using 5.56x45 caliber weapons"}], "i": [], "r": {"s": [], "i": [["Twitch UNTAR CONTROL 2027 case (Rare)", 2]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-a-package-for-good-people", "n": "A Package for Good People", "e": "A Package for Good People", "t": "peacekeeper", "tn": "Peacekeeper", "m": [], "l": 0, "x": 3000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/A_Package_for_Good_People", "p": [["wiki-undesirable-elements", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "PvPシーズンモードでのみ受注可能", "tag": "シーズン限定イベント", "a": [], "o": [{"d": "SilencerCo Hybrid 46 サプレッサー、Walther MRS リフレックスサイト、黒の Magpul RVG フォアグリップを付けた HK G36 を組み立てて渡す", "c": 0, "q": false, "e": "Assemble and hand over an HK G36 with a SilencerCo Hybrid 46 suppressor, Walther MRS reflex sight, and black Magpul RVG foregrip"}, {"d": "UNTAR ヘルメット(種類は任意)を渡す", "c": 0, "q": false, "e": "Hand over any UNTAR helmet"}, {"d": "UNTAR ボディアーマー(種類は任意)を渡す", "c": 0, "q": false, "e": "Hand over any UNTAR body armor"}], "i": [], "r": {"s": [], "i": [["Twitch UNTAR CONTROL 2027 case (Rare)", 3]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-supply-disruptions", "n": "Supply Disruptions", "e": "Supply Disruptions", "t": "prapor", "tn": "Prapor", "m": [], "l": 0, "x": 3000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Supply_Disruptions", "p": [["wiki-undesirable-elements", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "PvPシーズンモードでのみ受注可能", "tag": "シーズン限定イベント", "a": [], "o": [{"d": "5.45x39、7.62x39、7.62x54R の弾薬パック(種類は任意)を5個渡す", "c": 0, "q": false, "e": "Hand over any 5 5.45x39, 7.62x39, or 7.62x54R ammo packs"}], "i": [["5.45x39 / 7.62x39 / 7.62x54R の弾薬パック", 1, 5, false]], "r": {"s": [], "i": [["Twitch UNTAR CONTROL 2027 case (Common)", 2]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-empty-shelves", "n": "Empty Shelves", "e": "Empty Shelves", "t": "therapist", "tn": "Therapist", "m": [], "l": 0, "x": 3000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Empty_Shelves", "p": [["wiki-undesirable-elements", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "PvPシーズンモードでのみ受注可能", "tag": "シーズン限定イベント", "a": [], "o": [{"d": "レイド内で見つけた医薬品(種類は任意)を10個渡す", "c": 0, "q": false, "e": "Hand over any 10 found in raid medicine items"}], "i": [["医薬品(種類は任意)", 1, 10, true]], "r": {"s": [], "i": [["Twitch UNTAR CONTROL 2027 case (Common)", 2]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-shortage-winter-drops-2027", "n": "Shortage (Winter Drops 2027)", "e": "Shortage (Winter Drops 2027)", "t": "ragman", "tn": "Ragman", "m": [], "l": 0, "x": 3000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Shortage_%28Winter_Drops_2027%29", "p": [["wiki-undesirable-elements", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "PvPシーズンモードでのみ受注可能", "tag": "シーズン限定イベント", "a": [], "o": [{"d": "レイド内で見つけたバックパック(種類は任意)を7個渡す", "c": 0, "q": false, "e": "Hand over any 7 found in raid backpacks"}], "i": [["バックパック(種類は任意)", 1, 7, true]], "r": {"s": [], "i": [["Twitch UNTAR CONTROL 2027 case (Common)", 2]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-winter-stockpile", "n": "Winter Stockpile", "e": "Winter Stockpile", "t": "jaeger", "tn": "Jaeger", "m": [], "l": 0, "x": 3000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Winter_Stockpile", "p": [["wiki-undesirable-elements", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "PvPシーズンモードでのみ受注可能", "tag": "シーズン限定イベント", "a": [], "o": [{"d": "レイド内で見つけた缶詰(種類は任意)を5個渡す", "c": 0, "q": false, "e": "Hand over any 5 found in raid canned food"}], "i": [["缶詰(種類は任意)", 1, 5, true]], "r": {"s": [], "i": [["Twitch UNTAR CONTROL 2027 case (Common)", 2]], "u": [], "t": [], "c": [], "z": []}},
+{"id": "wiki-who-s-in-charge-here", "n": "Who's in Charge Here", "e": "Who's in Charge Here", "t": "peacekeeper", "tn": "Peacekeeper", "m": [], "l": 0, "x": 10000, "f": "Any", "k": false, "w": "https://escapefromtarkov.fandom.com/wiki/Who%27s_in_Charge_Here", "p": [["wiki-a-package-for-good-people", ["complete"]], ["wiki-supply-disruptions", ["complete"]], ["wiki-empty-shelves", ["complete"]], ["wiki-shortage-winter-drops-2027", ["complete"]], ["wiki-winter-stockpile", ["complete"]]], "q": [], "g": false, "pr": false, "nt": "PvPシーズンモードでのみ受注可能", "tag": "シーズン限定イベント", "a": [], "o": [{"d": "Kaban を見つけて無力化する", "c": 0, "q": false, "e": "Locate and neutralize Kaban"}], "i": [], "r": {"s": [], "i": [["Twitch UNTAR CONTROL 2027 case (Epic)", 2]], "u": [], "t": [], "c": [], "z": []}}
+]}
