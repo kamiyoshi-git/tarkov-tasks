@@ -24,7 +24,7 @@ python3 tools/build.py
 
 `json.tarkov.dev` から最新のデータを取り、次の2つを重ねて `tasks.json` を作り直します。
 
-- `tools/wiki.json`:tarkov.devにまだないタスク、廃止されたタスク、受注条件の補足(Wikiで確認した日付は `checked`)
+- `tools/wiki.json`:tarkov.devにまだないタスク、廃止されたタスク、受注条件の補足(Wikiで確認した日付は `checked`)。`lo`(最低限のPMCレベル)と`af`(先に並べるタスク)は、解放順の計算だけに使います
 - `tools/objectives_ja.json`:tarkov.devに日本語がない目標の訳(AIによる非公式訳)
 
 ## 出典とライセンス

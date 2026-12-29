@@ -61,14 +61,14 @@ nav [aria-pressed=true]{color:var(--bone);border-top-color:#ff7061;font-weight:7
 <header><div class="in"><h1>タルコフ タスク一覧</h1><p class="sum" id="sum">タスクを読み込んでいます</p>
 <div class="scroll" id="tr" role="group" aria-label="トレーダー"></div></div></header>
 <div class="bar" id="bar"><div class="in"><div class="row"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="タスク名・目標・アイテム" aria-label="検索"><button id="fb" aria-expanded="false" aria-controls="fl">絞り込み</button></div>
-<div id="fl" hidden><select id="mp" aria-label="マップ"><option value="">すべてのマップ</option></select><select id="so" aria-label="並び順"><option value="t">トレーダー順</option><option value="l">レベル順</option><option value="n">名前順</option></select><label class="ck"><input id="ka" type="checkbox">Kappa必須</label><button id="clr">条件をリセット</button></div>
+<div id="fl" hidden><select id="mp" aria-label="マップ"><option value="">すべてのマップ</option></select><select id="so" aria-label="並び順"><option value="t">トレーダー別(解放順)</option><option value="l">全体の解放順</option><option value="n">名前順</option></select><label class="ck"><input id="ka" type="checkbox">Kappa必須</label><button id="clr">条件をリセット</button></div>
 <div class="scroll" id="st" role="group" aria-label="状態"></div></div></div>
 <main class="in"><p id="cnt" aria-live="polite"></p><div id="list"></div>
 <div id="set" hidden>
 <section><h2>キャラクター</h2><div class="g"><label class="f">PMCレベル<input id="lv" type="number" inputmode="numeric" min="1" max="79"></label><label class="f">陣営<select id="fac"><option>USEC</option><option>BEAR</option></select></label></div></section>
 <section><h2>トレーダーのLL</h2><div class="g" id="ll"></div></section>
 <section><h2>進捗のバックアップ</h2><p>進捗はこの端末の中だけに保存されます。機種変更やデータ消去に備えて、ときどき保存してください。</p><div class="btns"><button id="backup">バックアップを保存</button><button id="restore">バックアップから復元</button><button id="wipe">完了のチェックをすべて外す</button></div><input id="file" type="file" accept=".json,application/json" aria-label="バックアップファイル" hidden></section>
-<section><h2>このアプリについて</h2><p id="ver"></p><p>受注可否は、レベル・LL・陣営・前提タスク・同じLLのタスクの完了数から判定した目安です。「要確認」は、ストーリーの進行やプレステージなど、このアプリでは判定できない条件が残っているタスクです。</p><p>公式の日本語訳がない目標はAIが翻訳し、英語の原文を添えています。</p><p>データ: <a href="https://tarkov.dev/">tarkov.dev</a>、<a href="https://escapefromtarkov.fandom.com/wiki/Quests">Escape from Tarkov Wiki</a>(<a href="https://www.fandom.com/licensing">CC BY-NC-SA</a>、翻訳・編集あり)。非公式のファンツールで、Battlestate Gamesとは関係ありません。</p></section>
+<section><h2>このアプリについて</h2><p id="ver"></p><p>受注可否は、レベル・LL・陣営・前提タスク・同じLLのタスクの完了数から判定した目安です。「要確認」は、ストーリーの進行やプレステージなど、このアプリでは判定できない条件が残っているタスクです。</p><p>解放順は、前提タスク・LL・レベル・同じLLのタスクの完了数から計算した目安です。LLは、必要なPMCレベルに達すれば上がるものとして数えています(信頼度と取引額は含みません)。</p><p>公式の日本語訳がない目標はAIが翻訳し、英語の原文を添えています。</p><p>データ: <a href="https://tarkov.dev/">tarkov.dev</a>、<a href="https://escapefromtarkov.fandom.com/wiki/Quests">Escape from Tarkov Wiki</a>(<a href="https://www.fandom.com/licensing">CC BY-NC-SA</a>、翻訳・編集あり)。非公式のファンツールで、Battlestate Gamesとは関係ありません。</p></section>
 </div></main>
 <nav id="nav" aria-label="画面"><button data-v="tasks">タスク</button><button data-v="items">納品アイテム</button><button data-v="set">設定</button></nav>
 <div id="toast" role="status" hidden><span></span><button></button></div>
@@ -81,7 +81,7 @@ const rank=t=>{const i=ORD.indexOf(t);return i<0?99:i},num=n=>Number(n).toLocale
 const F0={tr:'',q:'',st:'',mp:'',so:'t',ka:false},obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
 // 保存データやバックアップは、形を確かめてから使う
 const norm=p=>{p=obj(p);const done={},ll={};for(const[k,v]of Object.entries(obj(p.done)))if(v&&/^[\w-]{1,80}$/.test(k))done[k]=1;for(const[k,v]of Object.entries(obj(p.ll)))if(ORD.includes(k)&&[1,2,3,4].includes(+v))ll[k]=+v;return{done,ll,lv:Math.min(79,Math.max(1,Math.round(+p.lv)||1)),fac:p.fac==='BEAR'?'BEAR':'USEC'}};
-let T=[],by={},next={},S={},N={},open=new Set(),P=norm(),F={...F0,v:'tasks'},undo=null,tt=0,qt=0;
+let T=[],by={},next={},S={},N={},LV={},G={},Q={},open=new Set(),P=norm(),F={...F0,v:'tasks'},undo=null,tt=0,qt=0;
 const load=()=>{try{const s=obj(JSON.parse(localStorage[KEY]||'{}'));P=norm(s.P);const f=obj(s.F);for(const k in F)if(typeof f[k]===typeof F[k])F[k]=f[k]}catch{}};
 const save=()=>{try{localStorage[KEY]=JSON.stringify({P,F});return true}catch{toast('保存できませんでした。端末の空き容量を確認してください。');return false}};
 const mine=t=>t.f==='Any'||t.f.toUpperCase()===P.fac,need=t=>typeof t.c==='object'?t.c[P.fac]||0:t.c||0;
@@ -90,14 +90,25 @@ function calc(){S={};N={};for(const t of T)if(t.gl&&P.done[t.id]&&mine(t)){const
  const ok=t.p.every(([i,s])=>{const r=by[i];if(!r||!mine(r))return true;const v=go(r);return s.includes('complete')&&v==='done'||s.includes('failed')&&v==='fail'||s.includes('active')&&(v==='open'||v==='cond'||v==='done')});
  const ll=t.q.every(q=>q[2]!=='level'||(P.ll[q[0]]||1)>=q[4])&&(!need(t)||(P.ll[t.t]||1)>t.gl||(N[t.t+t.gl]||0)>=need(t));
  return S[t.id]=!ok||!ll||t.l>P.lv?'lock':t.g||t.pr||t.nt||t.q.some(q=>q[2]!=='level')?'cond':'open'};T.forEach(go)}
+// 解放順の目安。レベル1から、受けられるタスクをすべて終えたことにして次に解放されるものを並べていく。Q[id]=[順番, その時点のPMCレベル(不明なら0)]
+function order(){if(G[P.fac])return Q=G[P.fac];Q=G[P.fac]={};const c=(x,y)=>x.n.localeCompare(y.n,'ja'),lvl=(t,l)=>l>4?1/0:LV[t]?.[l-1]??1;
+ const door={};for(const t of T)for(const n of t.r.t)door[n]=t.id;
+ const I=T.filter(mine).map(t=>{const p=[...t.p.map(x=>x[0]),...(t.af||[]),door[t.tn]].filter(i=>i&&i!==t.id&&by[i]&&mine(by[i])),l=Math.max(1,t.l,t.lo||0,...t.q.filter(q=>q[2]==='level').map(q=>lvl(q[0],q[4])));
+  return{t,p,l,n:need(t),alt:lvl(t.t,(t.gl||4)+1),x:l<2&&!t.p.length&&(!t.gl||t.q.some(q=>q[2]!=='level'))}});
+ let left=I,L=1,n=0,end=false;const C={};
+ while(left.length){const w=left.filter(o=>(end||!o.x&&o.l<=L)&&o.p.every(i=>Q[i])&&(end||!o.n||L>=o.alt||(C[o.t.t+o.t.gl]||0)>=o.n));
+  if(!w.length){if(end)break;const up=left.flatMap(o=>[o.l,o.alt]).filter(v=>v>L&&v<1/0);if(up.length)L=Math.min(...up);else end=true;continue}
+  w.sort((a,b)=>a.n-b.n||rank(a.t.t)-rank(b.t.t)||c(a.t,b.t));for(const{t}of w){Q[t.id]=[n++,end?0:L];const k=t.t+t.gl;C[k]=(C[k]||0)+1}
+  left=left.filter(o=>!Q[o.t.id])}
+ for(const{t}of left)Q[t.id]=[n++,0]}
 const pick=()=>{const q=F.q.trim().toLowerCase().split(/\s+/).filter(Boolean);return T.filter(t=>mine(t)&&(!F.tr||t.t===F.tr)&&(!F.st||(F.st==='todo'?/open|lock|cond/.test(S[t.id]):S[t.id]===F.st))&&(!F.mp||(F.mp==='-'?!t.m.length:t.m.includes(F.mp)))&&(!F.ka||t.k)&&q.every(w=>t.s.includes(w)))};
 const link=(i,s)=>{const t=by[i];return t?`<li><button data-go="${esc(i)}">${esc(t.n)}</button> <span class="dim">${esc(t.tn)} ・ ${L[S[i]]}${s&&!s.includes('complete')?s.includes('active')?' ・ 受注で可':' ・ 失敗が条件':''}</span></li>`:''};
 const ul=(h,a)=>{a=a.filter(Boolean);return a.length?`<h3>${h}</h3><ul>${a.join('')}</ul>`:''};
 function detail(t){const r=t.r;return `<div class="d"><div>${ul('目標',t.o.map(o=>`<li>${esc(o.d)}${o.c>1?` <b>×${num(o.c)}</b>`:''}${o.q?' <span class="dim">(任意)</span>':''}${o.e?`<small lang="en">${esc(o.e)}</small>`:''}</li>`))}${ul('報酬',[t.x&&`<li>経験値 ${num(t.x)}</li>`,...r.s.map(s=>`<li>${esc(s[0])} 信頼度 ${s[1]>0?'+':''}${esc(s[1])}</li>`),...r.i.map(i=>`<li>${esc(i[0])} ×${num(i[1])}</li>`),...r.u.map(u=>`<li>購入解放: ${esc(u[2])} <span class="dim">${esc(u[0])} LL${esc(u[1])}</span></li>`),...(r.z||[]).map(z=>`<li>${esc(z)}</li>`),...r.c.map(c=>`<li>クラフト解放: ${esc(c)}</li>`),...r.t.map(c=>`<li>トレーダー解放: ${esc(c)}</li>`)])}</div><div>${ul('受注条件',[t.l&&`<li>PMCレベル ${t.l}</li>`,...t.q.map(q=>`<li>${esc(q[1])} ${q[2]==='level'?'LL'+q[4]:'信頼度 '+q[4]+({'<=':' 以下','<':' 未満','>=':' 以上','>':' 超'}[q[3]]||'')}</li>`),t.pr&&'<li>プレステージの条件あり</li>',need(t)&&`<li>${esc(t.tn)} LL${t.gl} のタスクを${need(t)}件完了${t.gl<4?`、または LL${t.gl+1} に到達`:''} <span class="dim">(現在 ${N[t.t+t.gl]||0} 件)</span></li>`,t.nt&&`<li>${esc(t.nt)}</li>`,t.g&&`<li>${esc(t.tn)} との会話で解放</li>`])}${ul('前提タスク',t.p.map(p=>link(...p)))}${ul('次に解放されるタスク',(next[t.id]||[]).map(i=>link(i)))}${ul('完了すると失敗になる原因',t.a.map(i=>link(i)))}${/^https:\/\//.test(t.w||'')?`<a href="${esc(t.w)}" target="_blank" rel="noopener">Wikiで攻略を見る(英語)</a>`:''}</div></div>`}
 const mapn=t=>t.m.length?t.m.length>2?`${t.m[0]} ほか${t.m.length-1}`:t.m.join('、'):'マップ指定なし';
 const lv=t=>[t.l&&'Lv.'+t.l,...t.q.filter(q=>q[2]==='level').map(q=>(q[0]===t.t?'':q[1]+' ')+'LL'+q[4])].filter(Boolean).join(' ');
-function row(t){const s=S[t.id],o=open.has(t.id),i=esc(t.id);return `<article class="t ${s}" id="t-${i}"><div class="h"><label><input type="checkbox" id="c-${i}" data-c="${i}" aria-label="${esc(t.n)}を完了にする"${s==='done'?' checked':''}></label><button id="b-${i}" data-o="${i}" aria-expanded="${o}"><span class="nm"><b>${esc(t.n)}</b>${t.k?'<span class="tag">Kappa</span>':''}${t.pr?'<span class="tag">プレステージ</span>':''}${t.f!=='Any'?`<span class="tag">${esc(t.f)}</span>`:''}${t.tag?`<span class="tag">${esc(t.tag)}</span>`:''}${t.e&&t.e!==t.n?`<small>${esc(t.e)}</small>`:''}</span><span class="mp">${esc([lv(t),mapn(t)].filter(Boolean).join(' ・ '))}</span><span class="st">${L[s]}</span></button></div>${o?detail(t):''}</article>`}
-function draw(){calc();const a=T.filter(mine),cnt=(b,s)=>b.filter(t=>S[t.id]===s).length,k=a.filter(t=>t.k),fo=document.activeElement?.id,set=F.v==='set';
+function row(t){const s=S[t.id],o=open.has(t.id),i=esc(t.id);return `<article class="t ${s}" id="t-${i}"><div class="h"><label><input type="checkbox" id="c-${i}" data-c="${i}" aria-label="${esc(t.n)}を完了にする"${s==='done'?' checked':''}></label><button id="b-${i}" data-o="${i}" aria-expanded="${o}"><span class="nm"><b>${esc(t.n)}</b>${t.k?'<span class="tag">Kappa</span>':''}${t.pr?'<span class="tag">プレステージ</span>':''}${t.f!=='Any'?`<span class="tag">${esc(t.f)}</span>`:''}${t.tag?`<span class="tag">${esc(t.tag)}</span>`:''}${t.e&&t.e!==t.n?`<small>${esc(t.e)}</small>`:''}</span><span class="mp">${esc([F.so!=='t'&&!F.tr&&t.tn,lv(t),mapn(t)].filter(Boolean).join(' ・ '))}</span><span class="st">${L[s]}</span></button></div>${o?detail(t):''}</article>`}
+function draw(){calc();order();const a=T.filter(mine),cnt=(b,s)=>b.filter(t=>S[t.id]===s).length,k=a.filter(t=>t.k),fo=document.activeElement?.id,set=F.v==='set';
  $('sum').innerHTML=`<span>完了 <b>${cnt(a,'done')}</b> / ${a.length}</span><span>Kappa <b>${cnt(k,'done')}</b> / ${k.length}</span><span>受注可能 <b>${cnt(a,'open')}</b></span>`;
  const trs=[['','すべて'],...[...new Map(T.map(t=>[t.t,t.tn]))].sort((x,y)=>rank(x[0])-rank(y[0]))],sx=$('tr').scrollLeft;
  $('tr').innerHTML=trs.map(([i,n])=>{const b=a.filter(t=>!i||t.t===i),c=cnt(b,'done');return `<button id="tr-${esc(i)}" data-t="${esc(i)}" aria-pressed="${F.tr===i}">${esc(n)}<small>${c} / ${b.length}</small><i><b style="width:${b.length?c/b.length*100:0}%"></b></i></button>`}).join('');$('tr').scrollLeft=sx;
@@ -105,13 +116,14 @@ function draw(){calc();const a=T.filter(mine),cnt=(b,s)=>b.filter(t=>S[t.id]===s
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===F.v));
  for(const i of['tr','bar','cnt','list'])$(i).hidden=set;$('set').hidden=!set;$('st').hidden=F.v==='items';$('fb').classList.toggle('on',!!(F.mp||F.ka||F.so!=='t'));
  if(set)return;
- const p=pick0(),c=(x,y)=>x.n.localeCompare(y.n,'ja');let h='';
+ const p=pick0(),c=(x,y)=>x.n.localeCompare(y.n,'ja'),u=(x,y)=>Q[x.id][0]-Q[y.id][0];let h='';
  if(F.v==='items'){const m=new Map();for(const t of p)if(/open|lock|cond/.test(S[t.id]))for(const[n,alt,c,fir]of t.i){const k=n+'|'+alt+fir,e=m.get(k)||{n,alt,fir,c:0,ts:[]};e.c+=c;e.ts.push(t.n);m.set(k,e)}
   const v=[...m.values()].sort((x,y)=>y.c-x.c);$('cnt').textContent=`未完了タスクに必要な納品 ${v.length} 種類`;
   h=v.map(e=>`<div class="it"><strong>${e.c>=1e4&&e.c%1e4===0?num(e.c/1e4)+"万":num(e.c)}</strong><p><b>${esc(e.n)}</b>${e.alt>1?` など${e.alt}種のいずれか`:''}${e.fir?'<span class="tag">レイド内発見</span>':''}<br><span class="dim">${esc([...new Set(e.ts)].join('、'))}</span></p></div>`).join('')}
- else{$('cnt').textContent=`${p.length} 件を表示`;
-  if(F.so==='t'){for(const[i,n]of trs.slice(1)){const g=p.filter(t=>t.t===i).sort((x,y)=>x.l-y.l||c(x,y));if(g.length)h+=`<h2>${esc(n)} <small>${g.length} 件</small></h2>`+g.map(row).join('')}}
-  else h=p.sort(F.so==='l'?(x,y)=>x.l-y.l||c(x,y):c).map(row).join('')}
+ else{$('cnt').textContent=`${p.length} 件を${F.so==='n'?'名前順':'解放順'}に表示`;
+  if(F.so==='t'){for(const[i,n]of trs.slice(1)){const g=p.filter(t=>t.t===i).sort(u);if(g.length)h+=`<h2>${esc(n)} <small>${g.length} 件</small></h2>`+g.map(row).join('')}}
+  else if(F.so==='l'){const m=new Map();for(const t of p.sort(u)){const l=Q[t.id][1];m.has(l)||m.set(l,[]);m.get(l).push(t)}for(const[l,g]of m)h+=`<h2>${l?`PMCレベル ${l}〜`:'解放時期が不明'} <small>${g.length} 件</small></h2>`+g.map(row).join('')}
+  else h=p.sort(c).map(row).join('')}
  $('list').innerHTML=h||'<p class="no">条件に合うものがありません。絞り込みを緩めてください。</p>';
  if(fo&&document.activeElement?.id!==fo)$(fo)?.focus({preventScroll:true})}
 // 納品一覧では、隠れている状態の絞り込みを効かせない
@@ -147,7 +159,7 @@ $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;let d;try{d
  $('file').value='';const p=norm(d);put(p,`完了 ${Object.keys(p.done).length} 件の進捗を復元しました`)};
 addEventListener('storage',e=>{if(e.key===KEY&&T.length){load();fill();draw()}});
 (async()=>{load();let D;try{const r=await fetch('tasks.json');if(!r.ok)throw 0;D=await r.json()}catch{$('sum').textContent='タスクデータを読み込めませんでした。通信できる場所で開き直してください。';return}
- T=D.tasks;$('ver').textContent=`パッチ ${D.patch} のタスク ${T.length} 件(${D.date} 確認、PvP)。Arenaで進めるタスク、デイリー/ウィークリー、ストーリーチャプターは含みません。`;
+ T=D.tasks;LV=obj(D.ll);$('ver').textContent=`パッチ ${D.patch} のタスク ${T.length} 件(${D.date} 確認、PvP)。Arenaで進めるタスク、デイリー/ウィークリー、ストーリーチャプターは含みません。`;
  for(const t of T){by[t.id]=t;t.s=[t.n,t.e,t.tn,t.tag,...t.m,...t.o.flatMap(o=>[o.d,o.e]),...t.i.map(i=>i[0])].join(' ').toLowerCase();for(const[p]of t.p)(next[p]||=[]).push(t.id)}
  for(const t of T)if(t.was&&P.done[t.was]){P.done[t.id]=1;delete P.done[t.was]}
  $('mp').insertAdjacentHTML('beforeend',[...new Set(T.flatMap(t=>t.m))].sort((a,b)=>a.localeCompare(b,'ja')).map(m=>`<option>${esc(m)}</option>`).join('')+'<option value="-">マップ指定なし</option>');

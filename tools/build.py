@@ -44,7 +44,8 @@ def merge(api):
 def main():
     with ThreadPoolExecutor(8) as ex: D = dict(zip(FILES, ex.map(get, FILES)))
     ja, en, items = D['tasks_ja'], D['tasks_en'], D['items_ja']
-    txt = lambda k: ja.get(k) or en.get(k) or k
+    # 日本語名の欄にIDだけが入っていることがあるので、そのときは英語を使う
+    txt = lambda k: next((v for v in (ja.get(k), en.get(k)) if v and not re.fullmatch('[0-9a-f]{24}', v)), k)
     trader = lambda i: D['traders_ja'][D['traders'][i]['name']]
     slug = lambda i: D['traders'][i]['normalizedName']
     mapname = lambda i: D['maps_ja'][D['maps']['maps'][i]['name']]
@@ -71,7 +72,9 @@ def main():
     out = merge(out)
     assert len(out) > 200, len(out)
     p = os.path.join(HERE, '..', 'tasks.json')
-    head = json.dumps({'patch': WIKI['version'], 'date': WIKI['checked']}, ensure_ascii=False)[:-1]
+    # LL1〜4に必要なPMCレベル(解放順の計算に使う)
+    ll = {t['normalizedName']: [l['requiredPlayerLevel'] for l in t['levels']] for t in D['traders'].values() if [l['level'] for l in t['levels']] == [1, 2, 3, 4]}
+    head = json.dumps({'patch': WIKI['version'], 'date': WIKI['checked'], 'll': ll}, ensure_ascii=False)[:-1]
     with open(p, 'w', encoding='utf-8') as f:
         f.write(head + ', "tasks": [\n' + ',\n'.join(json.dumps(t, ensure_ascii=False, separators=(',', ':')) for t in out) + '\n]}\n')
     print(len(out), 'tasks', os.path.getsize(p), 'bytes')
