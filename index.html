@@ -76,6 +76,9 @@ nav [aria-pressed=true]{color:var(--bone);border-top-color:#ff7061;font-weight:7
 .mb{margin:6px 8px 0 0}.df{margin:8px 0;font-size:15px;border-left:3px solid var(--acc);padding-left:10px}
 @media(max-height:480px){.map header{display:none}.map #map{padding-top:max(8px,env(safe-area-inset-top))}}
 @media(min-width:760px){.nm{grid-column:auto}.h>button{grid-template-columns:minmax(0,1fr) minmax(0,220px) 76px}.st{text-align:right}.d{grid-template-columns:3fr 2fr;padding-left:52px}#fl{grid-template-columns:repeat(3,1fr)}#set{grid-template-columns:1fr 1fr}#set .btns{grid-template-columns:1fr 1fr}}
+#dg{position:fixed;inset:0;z-index:5;width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;background:var(--bg);color:var(--ink);overflow-y:auto;padding:calc(12px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}#dg:not([open]){display:none}
+#dg>*{max-width:520px;margin-inline:auto}.dh{display:flex;gap:12px;align-items:center;justify-content:space-between}.dh h2{margin:0;outline:0}#dx{flex:none}#db p,#db ol{margin:10px 0}#db ol{padding-left:24px}#db .btns{display:grid;gap:8px;margin-top:14px}#db table{width:100%;border-collapse:collapse;margin:12px 0}#db th,#db td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;font-weight:500;line-height:1.35}#db td,#db thead th{white-space:nowrap}#db td b{color:var(--acc)}
+#qr{display:block;margin:12px auto;background:#fff}#cam{display:block;width:min(100%,58vh);aspect-ratio:1;object-fit:cover;background:#121311;margin:12px auto}.warn{border-left:3px solid var(--acc);padding-left:10px}#db .main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style></head><body>
 <header><div class="in"><h1>タルコフ タスク一覧</h1><p class="sum" id="sum">タスクを読み込んでいます</p>
 <div class="scroll" id="tr" role="group" aria-label="トレーダー"></div></div></header>
@@ -91,10 +94,12 @@ nav [aria-pressed=true]{color:var(--bone);border-top-color:#ff7061;font-weight:7
 <div id="set" hidden>
 <section><h2>キャラクター</h2><div class="g"><label class="f">PMCレベル<input id="lv" type="number" inputmode="numeric" min="1" max="79"></label><label class="f">陣営<select id="fac"><option>USEC</option><option>BEAR</option></select></label><label class="f">エディション<select id="eod"><option value="">未設定</option><option value="yes">Edge of Darkness</option><option value="no">それ以外</option></select></label></div><p id="en" class="dim"></p></section>
 <section><h2>トレーダーのLL</h2><div class="g" id="ll"></div></section>
+<section><h2>別の端末へ移す</h2><p>この端末の進捗をQRコードで表示し、もう一方の端末で読み取ると、同じ状態にできます。自動では同期しないので、端末を持ち替えるときに使ってください。進捗がインターネットに送られることはありません。</p><div class="btns"><button id="qs">QRコードを表示</button><button id="qg">QRコードを読み取る</button></div></section>
 <section><h2>進捗のバックアップ</h2><p>進捗はこの端末の中だけに保存されます。機種変更やデータ消去に備えて、ときどき保存してください。</p><div class="btns"><button id="backup">バックアップを保存</button><button id="restore">バックアップから復元</button><button id="wipe">完了のチェックをすべて外す</button><button id="zero">ハイドアウトの手持ちをすべて0にする</button></div><input id="file" type="file" accept=".json,application/json" aria-label="バックアップファイル" hidden></section>
 <section><h2>このアプリについて</h2><p id="ver"></p><p>受注可否は、レベル・LL・陣営・前提タスク・同じLLのタスクの完了数・商人の解放状況から判定した目安です。「要確認」は、ストーリーの進行やプレステージなど、このアプリでは判定できない条件が残っているタスクです。</p><p>解放順は、前提タスク・LL・レベル・同じLLのタスクの完了数から計算した目安です。LLは、必要なPMCレベルに達すれば上がるものとして数えています(信頼度と取引額は含みません)。</p><p>公式の日本語訳がない目標と、訳に誤りや不足がある目標は、AIが訳して英語の原文を添えています。</p><p>データ: <a href="https://tarkov.dev/">tarkov.dev</a>、<a href="https://escapefromtarkov.fandom.com/wiki/Quests">Escape from Tarkov Wiki</a>(<a href="https://www.fandom.com/licensing">CC BY-NC-SA</a>、翻訳・編集あり)。地図: Shebukaほか <a href="https://github.com/the-hideout/tarkov-dev-svg-maps">tarkov-dev-svg-maps</a>(<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja">CC BY-NC-SA 4.0</a>)。The Labは位置を独自に合わせたため、数mずれることがあります。ボスの出現率と出現位置、鍵の扉の位置はtarkov.devのデータで、公式の発表ではありません。非公式のファンツールで、Battlestate Gamesとは関係ありません。</p><p>ハイドアウト: 素材と前提はtarkov.devと<a href="https://escapefromtarkov.fandom.com/wiki/Hideout">Wiki</a>で照合しています。レベルと手持ちの数は進捗と一緒にこの端末に保存され、バックアップにも入ります。</p></section>
 </div></main>
 <nav id="nav" aria-label="画面"><button data-v="tasks">タスク</button><button data-v="map">マップ</button><button data-v="items">納品</button><button data-v="hide">ハイドアウト</button><button data-v="set">設定</button></nav>
+<dialog id="dg" aria-labelledby="dt"><div class="dh"><h2 id="dt" tabindex="-1"></h2><button id="dx">閉じる</button></div><div id="db"></div><input id="ph" type="file" accept="image/*" aria-label="QRコードの写真" hidden></dialog>
 <div id="toast" role="status" hidden><span></span><button></button></div>
 <script>
 {
@@ -293,6 +298,63 @@ $('backup').onclick=async()=>{const d=new Date(),name=`タルコフ進捗-${d.ge
 $('restore').onclick=()=>$('file').click();
 $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;let d;try{d=JSON.parse(await f.text());if(d?.app!=='tarkov-tasks'||!d.done)throw 0}catch{$('file').value='';return toast('このファイルは復元に使えません。バックアップで保存したファイルを選んでください。')}
  $('file').value='';const p=moved(norm(d));if(!d.hide)p.hide=P.hide;if(!d.own)p.own=P.own;if(!('eod'in d))p.eod=P.eod;put(p,`完了 ${Object.keys(p.done).length} 件の進捗を復元しました`)};
+// QRコードで別の端末へ進捗を移す。中身は「アプリのURL#p=進捗」で、# より後ろはサーバーに送られない。
+// 進捗は番号表(ids.json)の順に詰める。詰め方を変えるときは先頭の 1 を変える
+const EO=['','yes','no'],libs={};let IDS=null,cam=null,camT=0,got=null;
+const lib=f=>libs[f]||=new Promise((ok,ng)=>{const s=document.createElement('script');s.src=f;s.onload=ok;s.onerror=()=>{delete libs[f];s.remove();ng(Error(f))};document.head.append(s)});
+const ids=async()=>IDS||=await fetch('ids.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+const chk=b=>b.reduce(([a,c],x)=>[(a+x)%255,(a+c+x)%255],[0,0]);
+// g(n) は、小さい数ほど短くなる書き方(ガンマ符号)。QRコードが細かくなると読み取りにくいので、できるだけ短くする
+function pack(){let s='';const w=(n,k)=>{s+=n.toString(2).padStart(k,'0')},g=n=>{const x=(n+1).toString(2);s+='0'.repeat(x.length-1)+x};
+ w(1,8);w(P.lv,7);w(P.fac==='BEAR'?1:0,1);w(EO.indexOf(P.eod),2);g(IDS.t.length);for(const k of IDS.t)w(P.done[k]?1:0,1);
+ g(ORD.length);for(const k of ORD)w((P.ll[k]||1)-1,2);g(IDS.h.length);for(const k of IDS.h)g(P.hide[k]||0);
+ g(IDS.i.length);for(const k of IDS.i){const o=P.own[k];w(o?1:0,1);if(o){g(o[0]);g(o[1])}}
+ const b=s.match(/.{1,8}/g).map(x=>parseInt(x.padEnd(8,'0'),2));return btoa(String.fromCharCode(...b,...chk(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+// 読み取った進捗を返す。相手のアプリが古くて知らないタスクや素材は、この端末の記録を残す。この端末のほうが古くて受け取れないものがあれば 'old' を投げる
+function unpack(c){let a;try{a=[...atob(c.replace(/-/g,'+').replace(/_/g,'/'))].map(x=>x.charCodeAt())}catch{throw 'bad'}
+ const e=a.splice(-2);if(a.length<8||String(chk(a))!==String(e))throw 'bad';if(a[0]!==1)throw 'old';
+ const s=a.map(x=>x.toString(2).padStart(8,'0')).join('');let i=8;const w=k=>{if(i+k>s.length)throw 'bad';i+=k;return parseInt(s.slice(i-k,i),2)},g=()=>{let k=0;while(s[i]==='0'){k++;i++}if(k>14)throw 'bad';return w(k+1)-1};
+ const p={lv:w(7),fac:w(1)?'BEAR':'USEC',eod:EO[w(2)],done:{},ll:{},hide:{},own:{}};
+ const each=(l,to,from,f)=>{const n=g();for(let j=0;j<n;j++){const x=f();if(x){if(j>=l.length)throw 'old';to[l[j]]=x}}for(const k in from){const j=l.indexOf(k);if(j<0||j>=n)to[k]=from[k]}};
+ each(IDS.t,p.done,P.done,()=>w(1));each(ORD,p.ll,P.ll,()=>{const x=w(2);return x&&x+1});each(IDS.h,p.hide,P.hide,g);each(IDS.i,p.own,P.own,()=>w(1)&&[g(),g()]);return moved(norm(p))}
+const top=(a,b)=>{const r={...a};for(const k in b)r[k]=Math.max(r[k]||0,b[k]);return r};
+const both=p=>norm({...p,done:{...P.done,...p.done},lv:Math.max(P.lv,p.lv),ll:top(P.ll,p.ll),hide:top(P.hide,p.hide),own:{...P.own,...p.own},eod:p.eod||P.eod});
+const look=p=>JSON.stringify([p.lv,p.fac,p.eod,Object.keys(p.done).sort(),...[p.ll,p.hide,p.own].map(o=>Object.entries(o).filter(x=>x[1]!==1||o!==p.ll).sort())]);
+const total=o=>Object.values(o).reduce((a,x)=>a+x,0),brief=p=>[['完了したタスク',Object.keys(p.done).filter(k=>by[k]).length+' 件'],['PMCレベル',p.lv],['陣営',p.fac],['エディション',{yes:'EoD',no:'EoD以外'}[p.eod]||'未設定'],['LLの合計',ORD.reduce((a,k)=>a+(p.ll[k]||1),0)],['設備の合計','Lv.'+total(p.hide)],['手持ちの素材',Object.keys(p.own).length+' 種類']];
+function off(){clearTimeout(camT);camT=0;cam?.getTracks().forEach(t=>t.stop());cam=null}
+function page(t,h){off();$('dt').textContent=t;$('db').innerHTML=h;const d=$('dg');if(!d.open)d.showModal?d.showModal():d.setAttribute('open','');d.scrollTop=0;$('dt').focus()}
+function closeDg(){off();got=null;const d=$('dg');d.close?d.close():d.removeAttribute('open');$('db').textContent=''}
+const LOST='読み込めませんでした。通信できる場所でアプリを開き直してください。';
+async function showQR(){try{await Promise.all([ids(),lib('lib/qrcode.js')])}catch{return toast(LOST)}
+ const q=qrcode(0,'L');q.addData(new URL('./',location.href).href+'#p='+pack(),'Byte');q.make();
+ page('この端末の進捗',`<canvas id="qr" role="img" aria-label="この端末の進捗のQRコード"></canvas><p>${brief(P).slice(0,3).map(x=>`${x[0]} <b>${esc(x[1])}</b>`).join(' ・ ')}</p><ol><li>もう一方の端末で、このアプリを開く</li><li>「設定」の「QRコードを読み取る」を押す</li><li>この画面をカメラに写す</li></ol><p class="dim">読み取りにくいときは、この画面を明るくしてください。</p>`);
+ const n=q.getModuleCount()+8,r=devicePixelRatio||1,w=Math.min($('db').clientWidth,Math.max(260,innerHeight-240),480),m=Math.max(2,Math.floor(w*r/n)),c=$('qr'),x=c.getContext('2d');c.width=c.height=n*m;c.style.width=c.style.height=n*m/r+'px';x.fillStyle='#fff';x.fillRect(0,0,n*m,n*m);x.fillStyle='#000';for(let i=0;i<n-8;i++)for(let j=0;j<n-8;j++)if(q.isDark(i,j))x.fillRect((j+4)*m,(i+4)*m,m,m)}
+const cv=document.createElement('canvas');
+// 画像の (x,y) から w×h を、長いほうが size になるまで縮めてQRコードを探す
+function find(src,x,y,w,h,size){const k=Math.min(1,size/Math.max(w,h));cv.width=Math.round(w*k);cv.height=Math.round(h*k);const c=cv.getContext('2d',{willReadFrequently:true});c.drawImage(src,x,y,w,h,0,0,cv.width,cv.height);return jsQR(c.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:'dontInvert'})?.data||''}
+const code=s=>/#p=([\w-]+)$/.exec(s)?.[1],say=m=>{const e=$('sy');if(e&&e.textContent!==m)e.textContent=m},NOT='このアプリの進捗のQRコードではありません。';
+async function scan(){page('QRコードを読み取る','<video id="cam" playsinline muted></video><p id="sy" role="status">カメラを準備しています…</p><p class="dim">もう一方の端末の「設定」で「QRコードを表示」を押し、枠いっぱいに写してください。</p><div class="btns"><button id="pb">写真から読み取る</button></div>');
+ const v=$('cam');try{await Promise.all([ids(),lib('lib/jsQR.js')])}catch{return say(LOST)}
+ let s;try{s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}})}catch(e){if(v.isConnected){v.hidden=true;say(e?.name==='NotAllowedError'?'カメラの使用が許可されていません。端末の設定で許可するか、QRコードを撮った写真を選んでください。':'カメラを使えませんでした。QRコードを撮った写真を選んでください。')}return}
+ if(!v.isConnected||!$('dg').open)return s.getTracks().forEach(t=>t.stop());
+ cam=s;v.srcObject=s;v.play().catch(()=>{});say('QRコードを探しています…');let n=0;   // ぼけや暗さによって読める大きさが違うので、縮め方を変えながら探す
+ const go=()=>{if(cam!==s)return;const w=v.videoWidth,h=v.videoHeight,m=Math.min(w,h);if(m){const r=find(v,(w-m)/2,(h-m)/2,m,m,[520,800,420,640][n++%4]);if(r){if(code(r))return take(code(r));say(NOT)}}camT=setTimeout(go,120)};go()}
+async function photo(f){try{await Promise.all([ids(),lib('lib/jsQR.js')])}catch{return say(LOST)}
+ const u=URL.createObjectURL(f),i=new Image;i.src=u;try{await i.decode();let r='';for(const z of[1000,1600,600,2400])if(r=find(i,0,0,i.naturalWidth,i.naturalHeight,z))break;if(code(r))take(code(r));else say(r?NOT:'写真からQRコードが見つかりませんでした。QRコードを大きく、まっすぐ撮ってください。')}catch{say('この写真は開けませんでした。')}finally{URL.revokeObjectURL(u)}}
+async function take(s,link){try{await ids()}catch{return toast(LOST)}
+ let p;try{p=unpack(s)}catch(e){return page('読み取れませんでした',e==='old'?'<p>もう一方の端末のほうが、アプリが新しいようです。この端末のアプリを開き直して更新してから、もう一度読み取ってください。</p>':'<p>QRコードの中身が壊れているか、途中で切れています。もう一方の端末でQRコードを表示し直してください。</p>')}
+ // iPhoneとiPadでは、Safariとホーム画面のアプリで進捗が別々になる
+ const ios=link&&!navigator.standalone&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),note=ios?'<p class="warn">ホーム画面のアプリを使っている場合は、ここでは反映せず、アプリの「設定」→「QRコードを読み取る」から読み取ってください。Safariとアプリでは、進捗が別々に保存されます。</p>':'';
+ if(look(p)===look(P))return page('同じ内容です',note+'<p>この端末の進捗は、読み取った進捗とすでに同じです。</p>');
+ got=p;const a=brief(P),b=brief(p),n=Object.keys(P.done).filter(k=>by[k]&&!p.done[k]).length;
+ page('進捗を読み取りました',note+`<table><thead><tr><th></th><th>この端末</th><th>読み取り</th></tr></thead><tbody>${a.map((x,i)=>`<tr><th>${x[0]}</th><td>${esc(x[1])}</td><td>${x[1]===b[i][1]?esc(b[i][1]):`<b>${esc(b[i][1])}</b>`}</td></tr>`).join('')}</tbody></table>${n?`<p class="warn">この端末だけで完了にしているタスクが ${n} 件あります。「置き換える」を選ぶと未完了に戻ります。</p>`:''}<div class="btns"><button id="qa" class="main">読み取った進捗に置き換える</button><button id="qb">両方を合わせる</button></div><p class="dim">「両方を合わせる」は、どちらかで完了にしたタスクをすべて残し、レベルは高いほう、素材の数は読み取ったほうを優先します。</p>`);navigator.vibrate?.(60)}
+$('qs').onclick=showQR;$('qg').onclick=scan;$('dx').onclick=closeDg;
+$('dg').addEventListener('close',()=>{off();got=null;$('db').textContent=''});
+$('db').onclick=e=>{const i=e.target.id;if(i==='pb')return $('ph').click();if((i==='qa'||i==='qb')&&got){const p=i==='qa'?got:both(got);closeDg();put(p,i==='qa'?'読み取った進捗に置き換えました':'両方の進捗を合わせました')}};
+$('ph').onchange=()=>{const f=$('ph').files[0];$('ph').value='';if(f){say('写真を調べています…');photo(f)}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&cam){off();say('カメラを止めました。「閉じる」を押して、もう一度読み取ってください。')}});
+const fromURL=()=>{const s=code(location.hash);if(s){history.replaceState(null,'',location.pathname+location.search);take(s,true)}};
+addEventListener('hashchange',()=>{if(T.length)fromURL()});
 addEventListener('storage',e=>{if(e.key===KEY&&T.length){load();moved(P);fill();draw()}});
 (async()=>{load();const mp=fetch('maps.json').then(r=>r.ok?r.json():[]).catch(()=>[]),hp=fetch('hideout.json').then(r=>r.ok?r.json():null).catch(()=>null);let D;try{const r=await fetch('tasks.json');if(!r.ok)throw 0;D=await r.json()}catch{$('sum').textContent='タスクデータを読み込めませんでした。通信できる場所で開き直してください。';return}
  T=D.tasks;LV=obj(D.ll);$('ver').textContent=`パッチ ${D.patch} のタスク ${T.length} 件(${D.date} 確認、PvP)。Arenaで進めるタスク、デイリー/ウィークリー、ストーリーチャプターは含みません。`;$('en').textContent=`Edge of Darkness の購入者だけが受けられるタスクが ${T.filter(t=>t.ed).length} 件あります。「それ以外」にすると隠し、「未設定」では「要確認」と表示します。`;
@@ -300,7 +362,7 @@ addEventListener('storage',e=>{if(e.key===KEY&&T.length){load();moved(P);fill();
  moved(P);if(F.mp&&F.mp!=='-'&&!T.some(t=>t.m.includes(F.mp)))F.mp='';if(F.tr&&!T.some(t=>t.t===F.tr))F.tr='';
  $('mp').insertAdjacentHTML('beforeend',[...new Set(T.flatMap(t=>t.m))].sort((a,b)=>a.localeCompare(b,'ja')).map(m=>`<option>${esc(m)}</option>`).join('')+'<option value="-">マップ指定なし</option>');
  $('ll').innerHTML=[...new Map(T.flatMap(t=>t.q.filter(q=>q[2]==='level')).map(q=>[q[0],q[1]]))].sort((a,b)=>rank(a[0])-rank(b[0])).map(([i,n])=>`<label class="f">${esc(n)}<select id="ll-${esc(i)}" data-l="${esc(i)}">${[1,2,3,4].map(v=>`<option value="${v}">LL${v}</option>`).join('')}</select></label>`).join('');
- M=await mp;for(const m of M)for(const k of['b','br','d','du'])m[k]||=[];HO=await hp;if(HO)HO.fir=new Set(HO.st.flatMap(h=>h.lv.flatMap(l=>l.i.filter(x=>x[2]).map(x=>x[0]))));fill();draw()})();
+ M=await mp;for(const m of M)for(const k of['b','br','d','du'])m[k]||=[];HO=await hp;if(HO)HO.fir=new Set(HO.st.flatMap(h=>h.lv.flatMap(l=>l.i.filter(x=>x[2]).map(x=>x[0]))));fill();draw();fromURL()})();
 if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
  navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='updated')toast('新しい版があります','更新',()=>location.reload())})}
 }

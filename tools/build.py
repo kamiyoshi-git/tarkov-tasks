@@ -109,8 +109,7 @@ MOB = {'bossBully': ('Reshala', 'boss', ''), 'bossKilla': ('Killa', 'boss', ''),
 ALSO = {'ExUsec': 'exUsecFree', 'sectantWarrior': 'sectantPriest'}   # タスクの対象名では別名になっているもの
 VARIANT = {'factory': '昼', 'night-factory': '夜', 'ground-zero-21': 'レベル21以上'}
 PLACE = {('reserve', 'Glukhar'): 'Wikiでは White Queen にも出現(位置のデータなし)', ('factory', 'Tagilla'): 'マップのどこにでもいる可能性がある',
-         ('factory', 'カルト'): 'マップのどこにでもいる可能性がある', ('ground-zero', 'カルト'): 'マップのどこにでもいる可能性がある',
-         ('terminal', 'Glukhar'): '護衛はWikiでは3人'}   # マップごとの補足(Wikiによる)
+         ('factory', 'カルト'): 'マップのどこにでもいる可能性がある', ('ground-zero', 'カルト'): 'マップのどこにでもいる可能性がある'}   # マップごとの補足(Wikiによる)
 NAMED = ('followerBigPipe', 'followerBirdEye', 'followerBoarClose1', 'followerBoarClose2')
 def leaders(api):
     """タスクで倒す相手の内部名 → 地図での表示名。護衛は、そのボスの名前にする"""
@@ -225,6 +224,15 @@ def write_hideout(D, item, slug, trader):
     with open(os.path.join(HERE, '..', 'hideout.json'), 'w', encoding='utf-8') as f:
         f.write('{"items":' + J(items) + ',"st":[\n' + ',\n'.join(map(J, out)) + '\n]}\n')
     print(len(out), 'hideout stations', sum(len(s['lv']) for s in out), 'levels')
+    return [s['k'] for s in out], [i for i in items if i not in MONEY]
+def write_ids(new):
+    """ids.json: 進捗をQRコードに詰めるときの番号表(t タスク、h 設備、i 素材)。番号は端末どうしで共通なので、並びは変えず、増えた分を後ろに足すだけにする"""
+    p = os.path.join(HERE, '..', 'ids.json')
+    ids = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+    ids = {k: list(dict.fromkeys(ids.get(k, []) + v)) for k, v in new.items()}
+    with open(p, 'w', encoding='utf-8') as f:
+        f.write('{' + ',\n'.join(json.dumps(k) + ':' + json.dumps(v, separators=(',', ':')) for k, v in ids.items()) + '}\n')
+    print('ids', {k: len(v) for k, v in ids.items()})
 def main():
     with ThreadPoolExecutor(8) as ex: D = dict(zip(FILES, ex.map(get, FILES)))
     ja, en, items = D['tasks_ja'], D['tasks_en'], D['items_ja']
@@ -277,6 +285,7 @@ def main():
     print(len(out), 'tasks', os.path.getsize(p), 'bytes')
     for d in set(WIKI['ja']) - set(ja.values()): print('不要になった訳の訂正:', d)
     write_maps(charts, api, base, D, mapname, item)
-    write_hideout(D, item, slug, trader)
+    h, i = write_hideout(D, item, slug, trader)
+    write_ids(dict(t=[t['id'] for t in out], h=h, i=i))
     for d in {o['d'] for t in out for o in t['o'] if not re.search('[ぁ-んァ-ヶ一-龠]', o['d'])}: print('未翻訳:', d)
 main()
