@@ -24,8 +24,10 @@ python3 tools/build.py
 
 `json.tarkov.dev` から最新のデータを取り、次の2つを重ねて `tasks.json` を作り直します。地図(`maps.json` と `maps/*.svg`)とハイドアウト(`hideout.json`)も最新のものに置き換えます。
 
-- `tools/wiki.json`:tarkov.devにまだないタスク、廃止されたタスク、受注条件の補足、使える脱出地点の名前(`exits`)、マップごとの鍵(`keys`)、ハイドアウトの補足(`hideout`)(Wikiで確認した日付は `checked`)。`lo`(最低限のPMCレベル)と`af`(先に並べるタスク)は、解放順の計算だけに使います
+- `tools/wiki.json`:tarkov.devにまだないタスク、廃止されたタスク、受注条件の補足、使える脱出地点の名前(`exits`)、マップごとの鍵(`keys`)、ハイドアウトの補足(`hideout`)、Edge of Darkness限定のタスク(`eod`)、公式の日本語文の訂正(`ja` と `text`)、出典どうしの食い違い(`diff`)(Wikiで確認した日付は `checked`)。`lo`(最低限のPMCレベル)と`af`(先に並べるタスク)は、解放順の計算だけに使います
 - `tools/objectives_ja.json`:tarkov.devに日本語がない目標の訳(AIによる非公式訳)
+
+「不要になった訳の訂正」と出たら、公式の日本語文が変わっています。`wiki.json` の `ja` からその行を消すか、新しい文に合わせてください。
 
 ## 出典とライセンス
 

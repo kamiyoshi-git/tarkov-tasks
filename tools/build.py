@@ -48,9 +48,13 @@ class Map:
         return s.at(p) + [i, n]
 def inside(p):
     return -30 <= p[1] <= 1030 and -30 <= p[2] <= 1030
-def objective(o, d, maps, item, foes):
-    r = dict(d=TR.get(d, d), c=o.get('count') or 0, q=o['optional'])
-    if r['d'] != d: r['e'] = d
+VAGUE = re.compile(r'(アイテム|注射器|生地|装備品|テープ|ナイフ) を渡す')
+def objective(o, d, en, maps, item, foes):
+    # wiki.json の ja は、公式の日本語文の誤りや不足を直したもの。直したときも原文(英語)を添える
+    r = dict(d=WIKI['ja'].get(d) or TR.get(d, d), c=o.get('count') or 0, q=o['optional'])
+    if r['d'] != d: r['e'] = en if d in WIKI['ja'] and en else d
+    # 「アイテム を渡す」だけでは何か分からないので、品物が1つに決まっていれば名前を入れる
+    if VAGUE.fullmatch(d) and len(o.get('items') or []) == 1: r['d'] = item(o['items'][0]) + ' を渡す'
     # 地図上の位置: [地図, 横, 縦, 階の番号, 階の名前]
     z = [[z['map'], z['position']] for z in o.get('zones') or []] + [[l['map'], p] for l in o.get('possibleLocations') or [] for p in l['positions']]
     z = [[maps[i].key] + maps[i].pin(p) for i, p in z if i in maps]
@@ -62,7 +66,7 @@ def objective(o, d, maps, item, foes):
     foe = list(dict.fromkeys(foes[n] for n in who if n in foes))
     if foe and not {'Marksman', 'Savage'} & set(who): r['b'] = foe
     return r
-def merge(api):
+def merge(api, item):
     W = WIKI
     out = [t for t in api if t['id'] not in W['removed']]
     for t in out:
@@ -76,6 +80,11 @@ def merge(api):
         if not t['p']: t['p'] = W['prev'].get(t['id'], [])
         if t['id'] in W['note']: t['nt'] = W['note'][t['id']]
         t.update(W['override'].get(t['id'], {}))
+        for i, (d, e) in W['text'].get(t['id'], {}).items(): t['o'][int(i)].update(d=d, e=e)   # 目標の文の訂正(目標の番号ごと)
+        for i, n in W['more'].get(t['id'], []):   # tarkov.dev にまだない納品アイテム(レイド内発見が1個ずつ)
+            if all(x[0] != item(i) for x in t['i']):
+                t['o'].append(dict(d=f'レイド内で見つけた {item(i)} を渡す', c=1, q=False, e=f'Hand over the found in raid item: {n}')); t['i'].append([item(i), 1, 1, True])
+        if t['id'] in W['eod']: t.update(ed=1, tag='EoD限定')
         for i, z in W['pos'].get(t['id'], {}).items(): t['o'][int(i)]['z'] = z   # 地図上の位置の訂正(目標の番号ごと)
         m = re.search(r'New_Beginning_\(Prestige_(\d)\)', urllib.parse.unquote(t['w']))
         if m: t['n'] = t['e'] = f'New Beginning (Prestige {m[1]})'
@@ -87,6 +96,7 @@ def merge(api):
             by[a['e']]['was'] = a['id']; alias[a['id']] = by[a['e']]['id']
         else: out.append(a)
     for t in out:
+        if t['id'] in W['diff']: t['df'] = W['diff'][t['id']]   # 出典どうしで食い違う点や、未確認の点
         t['p'] = [[alias.get(i, i), s] for i, s in t['p']]
         t['a'] = [alias.get(i, i) for i in t['a'] if i not in W['removed']]
     return out
@@ -222,8 +232,10 @@ def main():
     txt = lambda k: next((v for v in (ja.get(k), en.get(k)) if v and not re.fullmatch('[0-9a-f]{24}', v)), k)
     trader = lambda i: D['traders_ja'][D['traders'][i]['name']]
     slug = lambda i: D['traders'][i]['normalizedName']
-    mapname = lambda i: D['maps_ja'][D['maps']['maps'][i]['name']]
-    item = lambda i: items.get(i + ' Name') or D['items_en'].get(i + ' Name', i)
+    # チュートリアル用の Ground Zero は、別のマップとして扱わない
+    mapname = lambda i: D['maps_ja'][D['maps']['maps'][i]['name']].replace(' チュートリアル', '')
+    # 武器の標準構成の名前に付く「デフォルト」は、ゲーム内の表記にないので省く
+    item = lambda i: re.sub(r' (デフォルト|Default)$', '', items.get(i + ' Name') or D['items_en'].get(i + ' Name', i))
     api = D['maps']['maps']
     base = {m['normalizedName']: i for i, m in api.items()}
     chart, charts, foes = {}, [], leaders(api)
@@ -247,14 +259,14 @@ def main():
             q=[[slug(r['trader']), trader(r['trader']), r['requirementType'], r['compareMethod'], r['value']] for r in t['traderRequirements']],
             g=next((o['type'] for o in t.get('otherRequirements') or []), ''), pr=bool(t.get('requiredPrestige')),
             a=[c['task'] for c in t['failConditions'] if c['type'] == 'taskStatus' and 'complete' in c['status']],
-            o=[objective(o, txt(o['description']), chart, item, foes) for o in ob],
+            o=[objective(o, txt(o['description']), en.get(o['description'], ''), chart, item, foes) for o in ob],
             i=[[item(o['items'][0]), len(o['items']), o['count'], o['foundInRaid']] for o in ob if o['type'] == 'giveItem' and o['items'] and not o['optional']],
             r=dict(s=[[trader(s['trader']), s['standing']] for s in fr.get('traderStanding') or []],
                    i=[[item(i['item']), i['count']] for i in fr.get('items') or []],
                    u=[[trader(u['trader']), u['level'], item(u['item'])] for u in fr.get('offerUnlock') or []],
                    t=[trader(i) for i in fr.get('traderUnlock') or []],
                    c=[item(c['item']) for c in fr.get('craftUnlock') or []])))
-    out = merge(out)
+    out = merge(out, item)
     assert len(out) > 200, len(out)
     p = os.path.join(HERE, '..', 'tasks.json')
     # LL1〜4に必要なPMCレベル(解放順の計算に使う)
@@ -263,6 +275,7 @@ def main():
     with open(p, 'w', encoding='utf-8') as f:
         f.write(head + ', "tasks": [\n' + ',\n'.join(json.dumps(t, ensure_ascii=False, separators=(',', ':')) for t in out) + '\n]}\n')
     print(len(out), 'tasks', os.path.getsize(p), 'bytes')
+    for d in set(WIKI['ja']) - set(ja.values()): print('不要になった訳の訂正:', d)
     write_maps(charts, api, base, D, mapname, item)
     write_hideout(D, item, slug, trader)
     for d in {o['d'] for t in out for o in t['o'] if not re.search('[ぁ-んァ-ヶ一-龠]', o['d'])}: print('未翻訳:', d)
